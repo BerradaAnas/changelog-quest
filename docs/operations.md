@@ -3,7 +3,21 @@
 How to run the parts that need an account or a person. Design and rules are in
 `conception.md`; this file is the checklist.
 
-## Draft and approve summaries (ADR 0010)
+## Drafting bot (ADR 0018)
+
+The daily ingest also drafts and approves summaries for new releases, so its pull request is
+ready to merge. Setup, once:
+
+1. On your own machine run `claude setup-token` and sign in. Keep the printed token private.
+2. Run `gh secret set CLAUDE_CODE_OAUTH_TOKEN` in this repository and paste it when asked.
+3. Optional: run the Ingest workflow by hand (Actions > Ingest > Run workflow).
+
+Each time: read the summary lines in the pull request description, edit or close if needed,
+then merge. Merging is the approval. Merge before the next run (06:17 UTC), which rebuilds the
+branch. To rotate the token, repeat steps 1 and 2. Without the secret the workflow skips
+drafting. If drafting fails, the description says so: draft in a session as below.
+
+## Draft and approve summaries in a session (ADR 0010)
 
 1. In a Claude Code session, ask for the next batch ("draft the next summaries"). The
    `draft-summary` skill runs `pnpm summaries pending`, reads each release with

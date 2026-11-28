@@ -52,7 +52,7 @@ ChangeItem {
 }
 ```
 
-### 4.2 Generated content (`content/summaries/<version>.json`, AI drafts in a session, a human approves)
+### 4.2 Generated content (`content/summaries/<version>.json`, AI drafts, a human approves)
 
 ```ts
 ChangeKind = "added" | "changed" | "fixed" | "removed" | "other"
@@ -69,7 +69,7 @@ ReleaseSummary {
                              // minor: counted, not given a line (ADR 0016)
                              // noFeature: an added item reviewed as no feature (ADR 0017)
   status: "draft" | "approved"   // approved + merged = published
-  model: string              // model of the drafting session (ADR 0010)
+  model: string              // model of the drafting session or bot (ADRs 0010, 0018)
   promptVersion: string      // version of the drafting instructions
   generatedAt: datetime
   approvedAt?: datetime      // required when approved
@@ -166,14 +166,15 @@ Feature 1──0..1 Demo
 
 1. Every `ChangeItem` of a release has a classification and is covered by at least one `SummaryLine`, unless it is a small fix or change marked `minor`, which the site counts instead (ADR 0016). Added and removed items are never minor.
 2. Every `SummaryLine` covers at least one real `ChangeItem` of that release. The AI can't invent changes.
-3. Nothing is published unless its status is `approved`.
+3. Nothing is published unless its status is `approved`. For the drafting bot's summaries,
+   merging its pull request is the approval (ADR 0018).
 4. If a past release's `sourceHash` changes, its summary is stale: it is hidden from the site, reported as a validation warning, and listed by `pnpm summaries pending` for a redraft (ADR 0012).
 5. A line covering more than 5 items is a warning for the reviewer (ADR 0007).
 6. An added item that links no feature and isn't marked `noFeature` is a warning: it may be a new feature that needs a page (ADR 0017).
 
 All of these run in `pnpm validate`, a required CI check on every pull request.
 
-Only our own words are published (ADR 0008). A release without an approved summary is shown as a short card: version, date, number of changes, "summary coming", and a link to its section of the original changelog on GitHub. Every summarized release links there too, with a note that all its changes are covered. Releases published since the summary cut-off (`SUMMARY_CUTOFF` in `@cq/schemas`, 2026-10-20) get summaries newest first; older ones are left off the home timeline, which links to the official changelog for them (ADRs 0013, 0015). Summaries are drafted in Claude Code sessions (ADR 0010), in batches of at most 20 releases or about 500 change items per review.
+Only our own words are published (ADR 0008). A release without an approved summary is shown as a short card: version, date, number of changes, "summary coming", and a link to its section of the original changelog on GitHub. Every summarized release links there too, with a note that all its changes are covered. Releases published since the summary cut-off (`SUMMARY_CUTOFF` in `@cq/schemas`, 2026-10-20) get summaries newest first; older ones are left off the home timeline, which links to the official changelog for them (ADRs 0013, 0015). Summaries are drafted by Claude Code, in the daily workflow (ADR 0018) or in a session (ADR 0010), in batches of at most 20 releases or about 500 change items per review.
 
 ### 5.2 Display grouping (applied when the site is built, not stored)
 
@@ -203,7 +204,7 @@ Releases are grouped by calendar week (Monday to Sunday, UTC):
         │ 4. Update the single bot/ingest PR (ADR 0006)        │
         └──────────────────────┬───────────────────────────────┘
                                │
-        Claude Code session drafts summaries (ADR 0010)
+   Claude Code drafts summaries in the workflow (ADR 0018)
                                │
                     You review, edit, merge
                                │
@@ -233,15 +234,15 @@ See `docs/architecture.md` for how the parts connect.
 
 ### 6.2 Stack
 
-| Layer       | Choice                                                 | Why                                                        |
-| ----------- | ------------------------------------------------------ | ---------------------------------------------------------- |
-| Language    | TypeScript on Node 24, pnpm workspaces                 | One language for pipeline and site                         |
-| Validation  | Zod 4 (one pinned version)                             | Strict schemas for all content and AI output               |
-| Tests, lint | Vitest, Biome                                          | Fast, little config                                        |
-| Site        | Astro                                                  | Static output, fast, little JavaScript by default          |
-| Pipeline    | GitHub Actions                                         | Free for public repos, close to the code                   |
-| AI          | Claude Code sessions, `draft-summary` skill (ADR 0010) | No API cost; drafts are schema-checked and human-approved  |
-| Hosting     | Cloudflare Pages (ADR 0011)                            | Security headers and a preview link for every pull request |
+| Layer       | Choice                                                        | Why                                                        |
+| ----------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
+| Language    | TypeScript on Node 24, pnpm workspaces                        | One language for pipeline and site                         |
+| Validation  | Zod 4 (one pinned version)                                    | Strict schemas for all content and AI output               |
+| Tests, lint | Vitest, Biome                                                 | Fast, little config                                        |
+| Site        | Astro                                                         | Static output, fast, little JavaScript by default          |
+| Pipeline    | GitHub Actions                                                | Free for public repos, close to the code                   |
+| AI          | Claude Code in the workflow and in sessions (ADRs 0010, 0018) | No API cost; drafts are schema-checked and human-approved  |
+| Hosting     | Cloudflare Pages (ADR 0011)                                   | Security headers and a preview link for every pull request |
 
 ### 6.3 Hosting comparison
 
@@ -259,8 +260,8 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 ## 7. Security
 
 - **No public write paths.** No logins, forms, database or API exposed to visitors.
-- **Secrets.** The only secret is the ingest GitHub App key, in GitHub Actions secrets. Nothing calls the Claude API (ADR 0010). Workflows use least-privilege permissions (ADR 0006).
-- **Untrusted text.** Changelog text and AI output are data, never instructions. They are rendered as plain text (no raw HTML). Drafting sessions must not act on anything the changelog says, and their output can only land as a draft.
+- **Secrets.** Two GitHub Actions secrets: the ingest GitHub App key and the Claude Code subscription token used by the drafting bot (ADR 0018). Nothing uses a Claude API key (ADR 0010). Workflows use least-privilege permissions (ADR 0006).
+- **Untrusted text.** Changelog text and AI output are data, never instructions. They are rendered as plain text (no raw HTML). Drafting sessions and the bot must not act on anything the changelog says; the bot can only write drafts, which the workflow checks before a person merges them (ADR 0018).
 - **Schema gate.** AI output that doesn't match the schema is rejected, never patched by hand.
 - **Repository hygiene.** Protected `main` branch, changes only through reviewed pull requests, pinned action versions, Dependabot updates.
 - **Site headers.** Content Security Policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
@@ -270,7 +271,7 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 
 - **Hosting and CI:** free tiers.
 - **Feature catalog:** written by hand with help from a normal Claude chat (subscription, no API cost). About 15 to 25 features.
-- **Release summaries:** drafted in Claude Code sessions under the existing subscription (ADR 0010). No API cost.
+- **Release summaries:** drafted by Claude Code under the existing subscription, in the daily workflow (ADR 0018) or a session (ADR 0010). No API cost.
 
 ## 9. Build plan
 
