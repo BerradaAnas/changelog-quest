@@ -1,8 +1,10 @@
 import type { Release, ReleaseSummary } from "@cq/schemas";
 import { describe, expect, it } from "vitest";
 import {
+  approveSummary,
   type BatchLimits,
   buildSummary,
+  describeSummary,
   pendingSummaries,
   type SummaryDraft,
 } from "../src/summaries.ts";
@@ -133,5 +135,38 @@ describe("buildSummary", () => {
 
   it("rejects a draft written for another version", () => {
     expect(() => buildSummary(release("1.0.3", "03"), draft(), meta)).toThrow(/draft is for/);
+  });
+});
+
+describe("approveSummary and describeSummary (ADR 0018)", () => {
+  const d: SummaryDraft = { ...draft(), minor: undefined };
+  const summary = () => buildSummary(release("1.0.2", "02"), d, meta);
+
+  it("approves a draft with a timestamp and leaves an approved summary alone", () => {
+    const approved = approveSummary(summary(), "2026-02-03T00:00:00.000Z");
+    expect(approved.status).toBe("approved");
+    expect(approved.approvedAt).toBe("2026-02-03T00:00:00.000Z");
+    expect(approveSummary(approved, "2026-03-01T00:00:00.000Z").approvedAt).toBe(
+      "2026-02-03T00:00:00.000Z",
+    );
+  });
+
+  it("lists the title, headline and every line, and counts minor items", () => {
+    const text = describeSummary(summary());
+    expect(text).toContain("### 1.0.2: Sample title");
+    expect(text).toContain("A sample headline.");
+    expect(text).toContain("- **Added:** Adds a sample thing.");
+    expect(text).toContain("- **Fixed:** Fixes two sample bugs.");
+    expect(text).not.toContain("minor");
+    const withMinor: SummaryDraft = {
+      ...draft(),
+      lines: [
+        { kind: "added", text: "Adds a sample thing.", covers: ["11111111"], noFeature: true },
+      ],
+      minor: { fixed: ["22222222"] },
+    };
+    expect(describeSummary(buildSummary(release("1.0.2", "02"), withMinor, meta))).toContain(
+      "1 minor change(s)",
+    );
   });
 });

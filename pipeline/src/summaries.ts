@@ -19,6 +19,9 @@ import { readCollection } from "./content.ts";
  * Summary drafting support (ADR 0010). Drafts are written in a Claude Code session with the
  * `draft-summary` skill, not by an API call. This module picks the next batch and turns a
  * compact draft into a validated `ReleaseSummary` file with status "draft".
+ *
+ * The drafting bot (ADR 0018) uses the same commands in CI, then `approve` and `describe`:
+ * merging its pull request is the approval.
  */
 
 export interface BatchLimits {
@@ -152,6 +155,29 @@ export function buildSummary(release: Release, draft: SummaryDraft, meta: DraftM
   return summary;
 }
 
+/** Marks a draft approved (ADR 0018: the bot's PR merge is the human approval). */
+export function approveSummary(summary: ReleaseSummary, approvedAt: string): ReleaseSummary {
+  if (summary.status === "approved") return summary;
+  return ReleaseSummary.parse({ ...summary, status: "approved", approvedAt });
+}
+
+const KIND_LABELS: Record<ChangeKind, string> = {
+  added: "Added",
+  changed: "Changed",
+  fixed: "Fixed",
+  removed: "Removed",
+  other: "Other",
+};
+
+/** Markdown for a review pull request: our own lines only, never upstream text (ADR 0008). */
+export function describeSummary(summary: ReleaseSummary): string {
+  const minor = Object.values(summary.classifications).filter((c) => c.minor).length;
+  const out = [`### ${summary.version}: ${summary.title}`, "", summary.headline, ""];
+  for (const line of summary.lines) out.push(`- **${KIND_LABELS[line.kind]}:** ${line.text}`);
+  if (minor > 0) out.push("", `${minor} minor change(s) counted without a line.`);
+  return out.join("\n");
+}
+
 async function load(root: string) {
   const releases = (await readCollection(root, "releases")).map((f) => Release.parse(f.data));
   const summaries = new Map(
@@ -226,6 +252,31 @@ async function write(
   }
 }
 
+async function approve(root: string, versions: string[]): Promise<void> {
+  const { summaries } = await load(root);
+  const now = new Date().toISOString();
+  for (const version of versions) {
+    const summary = summaries.get(version);
+    if (!summary) throw new Error(`no summary for ${version}`);
+    const approved = approveSummary(summary, now);
+    await writeFile(
+      join(root, "summaries", `${version}.json`),
+      `${JSON.stringify(approved, null, 2)}\n`,
+    );
+    console.log(`${version}: approved`);
+  }
+}
+
+async function describe(root: string, versions: string[]): Promise<void> {
+  const { summaries } = await load(root);
+  const parts = versions.map((version) => {
+    const summary = summaries.get(version);
+    if (!summary) throw new Error(`no summary for ${version}`);
+    return describeSummary(summary);
+  });
+  console.log(parts.join("\n\n"));
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -235,13 +286,16 @@ async function main() {
       content: { type: "string", default: "../content" },
     },
   });
-  const [command, arg] = positionals;
+  const [command, arg, ...rest] = positionals;
+  const versions = arg ? [arg, ...rest] : [];
   if (command === "pending") await pending(values.content);
   else if (command === "write" && arg && values.model)
     await write(values.content, arg, values.model, values.replace);
+  else if (command === "approve" && versions.length > 0) await approve(values.content, versions);
+  else if (command === "describe" && versions.length > 0) await describe(values.content, versions);
   else {
     console.error(
-      "usage: pnpm summaries pending | pnpm summaries write <draft.json> --model <model id> [--replace]",
+      "usage: pnpm summaries pending | write <draft.json> --model <model id> [--replace] | approve <version...> | describe <version...>",
     );
     process.exitCode = 2;
   }
