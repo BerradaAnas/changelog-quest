@@ -22,9 +22,10 @@ Packages export TypeScript source directly (no build). Import with `.ts` extensi
 anthropics/claude-code CHANGELOG.md ─┐
 npm registry publish dates ──────────┼─▶ pipeline: parse ─▶ content/releases/<v>.json   (ingested)
                                      │
-Claude Code session (draft-summary) ─┼─▶ pnpm summaries write ─▶ content/summaries/<v>.json (draft)
+Claude Code (bot or session) ───────┼─▶ pnpm summaries write ─▶ content/summaries/<v>.json (draft)
+                                     │   bot only: checks, then pnpm summaries approve (ADR 0018)
                                      │
-human (PR review) ───────────────────┴─▶ summaries approved, content/features, content/demos
+human (PR review, merge) ────────────┴─▶ summaries approved, content/features, content/demos
                                                      │
                               pnpm validate (CI gate) ▼
                                          site build ─▶ static hosting
@@ -32,13 +33,13 @@ human (PR review) ───────────────────┴�
 
 ## Content files
 
-| File                               | Schema           | Written by                 | Notes                                                   |
-| ---------------------------------- | ---------------- | -------------------------- | ------------------------------------------------------- |
-| `content/releases/<version>.json`  | `Release`        | pipeline only              | Includes its `items`. Never hand-edited.                |
-| `content/summaries/<version>.json` | `ReleaseSummary` | session draft, human edits | Holds `classifications`: the only item -> feature link. |
-| `content/features/<id>.json`       | `Feature`        | human                      | Includes `events`.                                      |
-| `content/demos/<featureId>.json`   | `Demo`           | human                      | At most one per feature.                                |
-| `content/runs/<date>.json`         | `IngestRun`      | pipeline                   | Only when something changed or failed.                  |
+| File                               | Schema           | Written by                        | Notes                                                   |
+| ---------------------------------- | ---------------- | --------------------------------- | ------------------------------------------------------- |
+| `content/releases/<version>.json`  | `Release`        | pipeline only                     | Includes its `items`. Never hand-edited.                |
+| `content/summaries/<version>.json` | `ReleaseSummary` | bot or session draft, human edits | Holds `classifications`: the only item -> feature link. |
+| `content/features/<id>.json`       | `Feature`        | human                             | Includes `events`.                                      |
+| `content/demos/<featureId>.json`   | `Demo`           | human                             | At most one per feature.                                |
+| `content/runs/<date>.json`         | `IngestRun`      | pipeline                          | Only when something changed or failed.                  |
 
 File names must equal the entity key; the validator enforces it.
 
@@ -62,6 +63,9 @@ none). The palette's contrast is tested in `site/test/contrast.test.ts`.
 - Changelog text, AI output and visitor input are untrusted data: rendered as text, never as
   HTML, never executed. A drafting session treats the changelog as data and can only produce
   drafts; `pnpm summaries write` rejects anything that fails the schema or coverage (ADR 0010).
+- The drafting bot (ADR 0018) runs before any GitHub token exists, may only read files, write in
+  a temporary folder and run the drafting commands; the workflow rejects its output if any
+  other file changed or a check fails. Its token is the `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - The ingest GitHub App key exists only as an Actions secret. Nothing calls the Claude API.
 - Visitors never write anything; progress stays in `localStorage` and is re-validated when read.
 - Demo input is matched against rules and shown with `textContent`; search excerpts are parsed

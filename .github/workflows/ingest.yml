@@ -1,8 +1,10 @@
 name: Ingest
 
-# Daily check of the upstream changelog (ADR 0006, ADR 0010). It only writes release records:
-# summaries are drafted later in a Claude Code session. Needs a GitHub App installed on this
-# repository with contents: write and pull-requests: write; see docs/operations.md.
+# Daily check of the upstream changelog (ADR 0006). New releases are then drafted by Claude Code
+# running here (ADR 0018) and approved by the workflow after its checks: merging the pull
+# request is the human approval. Needs a GitHub App installed on this repository with
+# contents: write and pull-requests: write, and the CLAUDE_CODE_OAUTH_TOKEN secret; see
+# docs/operations.md. Without the secret, the pull request carries release records only.
 
 on:
   schedule:
@@ -19,6 +21,10 @@ concurrency:
 env:
   # Keep in step with config.ingestBranch in pipeline/src/config.ts.
   INGEST_BRANCH: bot/ingest
+  # Pinned Claude Code version and model for the drafting bot (ADR 0018).
+  CLAUDE_CODE_VERSION: 2.1.332
+  DRAFT_MODEL: claude-opus-5-5
+  DRAFT_DIR: /tmp/cq-drafts
 
 jobs:
   ingest:
@@ -37,6 +43,114 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm ingest
       - run: pnpm validate
+      - name: Find releases to draft
+        id: pending
+        env:
+          HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: |
+          versions=$(pnpm -s summaries pending | awk '/^[0-9]+\./ {print $1}' | tr '\n' ' ' | xargs)
+          echo "Releases to draft: ${versions:-none}"
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "No CLAUDE_CODE_OAUTH_TOKEN secret: skipping drafting."
+            versions=""
+          fi
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+      - name: Install Claude Code
+        if: steps.pending.outputs.versions != ''
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      # The changelog is untrusted input: Claude may only read files, write in DRAFT_DIR and run
+      # the drafting commands. No GitHub token exists yet at this point.
+      - name: Draft summaries
+        id: draft
+        if: steps.pending.outputs.versions != ''
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          VERSIONS: ${{ steps.pending.outputs.versions }}
+        run: |
+          mkdir -p "$DRAFT_DIR"
+          prompt="$(cat .github/draft-bot/prompt.md)
+
+          Versions to draft: $VERSIONS"
+          claude -p "$prompt" \
+            --model "$DRAFT_MODEL" \
+            --allowedTools "Read" "Glob" "Grep" "Skill" \
+              "Write(//tmp/cq-drafts/**)" "Edit(//tmp/cq-drafts/**)" \
+              "Bash(pnpm -s summaries pending)" "Bash(pnpm -s source show:*)" \
+              "Bash(pnpm -s summaries write:*)" "Bash(pnpm -s source wording:*)" \
+              "Bash(pnpm -s validate)" \
+            --disallowedTools "WebFetch" "WebSearch" "NotebookEdit" "Agent" \
+            | tee "$RUNNER_TEMP/draft-report.txt"
+      - name: Check and approve the drafts
+        id: approve
+        if: steps.draft.outcome == 'success'
+        continue-on-error: true
+        env:
+          VERSIONS: ${{ steps.pending.outputs.versions }}
+        run: |
+          # Only content files may have changed: anything else means the bot overstepped.
+          other=$(git status --porcelain --untracked-files=all | grep -vE ' content/(summaries|releases|runs)/' || true)
+          if [ -n "$other" ]; then
+            echo "::error::Files outside content/ changed:"; echo "$other"; exit 1
+          fi
+          drafted=""
+          for v in $VERSIONS; do
+            f="content/summaries/$v.json"
+            if [ -f "$f" ] && [ "$(jq -r .status "$f")" = "draft" ]; then drafted="$drafted $v"; fi
+          done
+          drafted=$(echo "$drafted" | xargs)
+          if [ -z "$drafted" ]; then echo "::error::No drafts were written."; exit 1; fi
+          pnpm validate
+          pnpm source wording $drafted
+          pnpm summaries approve $drafted
+          pnpm validate
+          echo "drafted=$drafted" >> "$GITHUB_OUTPUT"
+      - name: Drop the drafts if a check failed
+        if: steps.draft.outcome == 'failure' || steps.approve.outcome == 'failure'
+        run: |
+          git checkout -- content/summaries
+          git clean -fdq content/summaries
+      - name: Write the pull request description
+        env:
+          VERSIONS: ${{ steps.pending.outputs.versions }}
+          DRAFTED: ${{ steps.approve.outputs.drafted }}
+          DRAFT_OUTCOME: ${{ steps.draft.outcome }}
+          APPROVE_OUTCOME: ${{ steps.approve.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="$RUNNER_TEMP/pr-body.md"
+          {
+            echo "Release records written by the daily ingest run."
+            echo
+            if [ -n "$DRAFTED" ]; then
+              echo "The drafting bot wrote and the workflow approved summaries for: $DRAFTED (ADR 0018)."
+              echo "**Merging this pull request is the approval: read every line below first.** Edit"
+              echo "the files on this branch, or close the pull request, to stop a summary going live."
+              echo
+              pnpm -s summaries describe $DRAFTED
+              echo
+              echo "#### Checks"
+              echo '```'
+              pnpm -s validate 2>&1 | tail -20
+              echo '```'
+              if [ -s "$RUNNER_TEMP/draft-report.txt" ]; then
+                echo
+                echo "#### Bot report"
+                echo '```'
+                tail -15 "$RUNNER_TEMP/draft-report.txt"
+                echo '```'
+              fi
+            elif [ -n "$VERSIONS" ]; then
+              echo "Drafting failed (draft: $DRAFT_OUTCOME, checks: $APPROVE_OUTCOME), so no summaries are"
+              echo "included: see $RUN_URL. New releases show as \"summary coming\" until they are drafted"
+              echo "in a Claude Code session (\`draft-summary\` skill)."
+            else
+              echo "No summaries were drafted in this run. New releases show as \"summary coming\" until"
+              echo "they are drafted and approved."
+            fi
+          } > "$body"
+          cat "$body"
       # The write token is created only now, so installing and running dependencies above
       # happens without it.
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -51,7 +165,7 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
         run: |
-          git add content/releases content/runs
+          git add content/releases content/runs content/summaries
           if git diff --cached --quiet; then
             echo "Nothing new upstream."
             exit 0
@@ -59,10 +173,11 @@ jobs:
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${APP_SLUG}[bot]@users.noreply.github.com"
           git switch --create "$INGEST_BRANCH"
-          git commit --message "Ingest new and changed releases"
+          git commit --message "Ingest new and changed releases" --message "Summaries drafted and approved by the drafting bot, if any (ADR 0018)."
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$INGEST_BRANCH"
           if [ -z "$(gh pr list --head "$INGEST_BRANCH" --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head "$INGEST_BRANCH" \
-              --title "Ingest new and changed releases" \
-              --body "Release records written by the daily ingest run. New releases show as \"summary coming\" until their summaries are drafted (\`draft-summary\` skill) and approved."
+              --title "Ingest new and changed releases" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr edit "$INGEST_BRANCH" --body-file "$RUNNER_TEMP/pr-body.md"
           fi
