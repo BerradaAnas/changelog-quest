@@ -1168,8 +1168,9 @@
       "minor": true
     }
   },
-  "status": "draft",
+  "status": "approved",
   "model": "claude-opus-5-5",
   "promptVersion": "draft-summary-v3",
-  "generatedAt": "2026-11-28T17:18:33.731Z"
+  "generatedAt": "2026-11-28T17:18:33.731Z",
+  "approvedAt": "2026-11-28T17:38:27.007Z"
 }
