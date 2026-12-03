@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-03-c154b0f",
+  "startedAt": "2026-12-03T07:21:46.647Z",
+  "sourceCommit": "c154b0f86e6c25a5881b5ead2ad883bc33051f6d",
+  "newVersions": [
+    "2.1.335",
+    "2.1.334",
+    "2.1.333"
+  ],
+  "changedVersions": [],
+  "status": "ok",
+  "errors": []
+}
