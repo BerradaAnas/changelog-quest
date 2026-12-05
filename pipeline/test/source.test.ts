@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseChangelog, toRelease } from "../src/parse-changelog.ts";
-import { verifyReleases } from "../src/source.ts";
+import { githubHeaders, verifyReleases } from "../src/source.ts";
 
 const COMMIT = "c".repeat(40);
 const v1 = "# Changelog\n\n## 1.0.1\n\n- Added sample A\n- Fixed sample B\n\n## 1.0.0\n\n- First\n";
@@ -26,5 +26,12 @@ describe("verifyReleases", () => {
       "1.0.1: item ids differ",
       `1.0.0: not in the changelog at ${COMMIT}`,
     ]);
+  });
+});
+
+describe("githubHeaders", () => {
+  it("adds a bearer token only when one is given", () => {
+    expect(githubHeaders("")).toEqual({ accept: "application/vnd.github.sha" });
+    expect(githubHeaders("t0ken").authorization).toBe("Bearer t0ken");
   });
 });

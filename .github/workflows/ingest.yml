@@ -41,7 +41,11 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The workflow's own token is read-only here (contents: read). It only lifts the GitHub
+      # API rate limit for unauthenticated calls, and is not passed to the drafting step.
       - run: pnpm ingest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: pnpm validate
       - name: Find releases to draft
         id: pending

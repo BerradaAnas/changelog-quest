@@ -13,9 +13,19 @@ import { closeLines } from "./wording.ts";
  * repository or the site (ADR 0008).
  */
 
+/**
+ * Headers for the GitHub API. Unauthenticated calls share a small hourly limit per address,
+ * which CI runners often exhaust; the workflow passes its read-only token as GITHUB_TOKEN.
+ */
+export function githubHeaders(token = process.env.GITHUB_TOKEN): Record<string, string> {
+  const headers: Record<string, string> = { accept: "application/vnd.github.sha" };
+  if (token) headers.authorization = `Bearer ${token}`;
+  return headers;
+}
+
 export async function latestCommit(): Promise<string> {
   const res = await fetch(`https://api.github.com/repos/${config.changelogRepo}/commits/HEAD`, {
-    headers: { accept: "application/vnd.github.sha" },
+    headers: githubHeaders(),
   });
   if (!res.ok) throw new Error(`GitHub API: ${res.status} ${res.statusText}`);
   return (await res.text()).trim();
