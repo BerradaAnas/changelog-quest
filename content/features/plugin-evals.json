@@ -1,0 +1,40 @@
+{
+  "id": "plugin-evals",
+  "name": "Plugin evals",
+  "area": "extend",
+  "summary": "Check how well a plugin works by running test prompts against it and scoring what Claude produces.",
+  "what": "claude plugin eval is a shell command for plugin and skill authors. You keep test cases in an evals folder inside the plugin: each case is a request a user might type plus one or more pass/fail checks, called graders. Claude Code runs every case in fresh, isolated sessions with only your plugin loaded, scores the results, and by default runs the same cases again without the plugin, so you can see what the plugin really adds.",
+  "impact": [
+    {
+      "title": "See what the plugin adds",
+      "detail": "Each case gets a score with the plugin and one without it. The gap between the two is the plugin's contribution."
+    },
+    {
+      "title": "Catch regressions",
+      "detail": "Run the same suite again after you change the plugin or when a new model comes out, and compare."
+    },
+    {
+      "title": "Gate CI on quality",
+      "detail": "With --threshold, any case scoring below the bar makes the command exit with 1, so a build can fail on it."
+    }
+  ],
+  "howItWorks": [
+    "From the plugin's root folder, run claude plugin eval init. Claude asks what a good result looks like and writes the cases for you.",
+    "Each case is a folder under evals/ holding a prompt.md and its graders, such as a regex, a check that a tool was called, or a rubric that a judge model scores.",
+    "Run claude plugin eval . to run every case, three times with the plugin and three times without it by default.",
+    "Read the summary table: the WITH and W/OUT scores, the difference between them, the estimated cost, and a link to an HTML report.",
+    "Every run and every judge grader is a real model call on your account, so it counts against your plan or API bill.",
+    "Needs Claude Code v2.1.269 or later."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/plugin-evals"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.269",
+      "type": "introduced",
+      "note": "The claude plugin eval command was added to run a plugin's test cases and score the results."
+    }
+  ]
+}

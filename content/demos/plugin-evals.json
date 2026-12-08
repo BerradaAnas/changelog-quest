@@ -1,0 +1,135 @@
+{
+  "featureId": "plugin-evals",
+  "title": "Run a plugin's evals",
+  "intro": "Your plugin already has an evals folder with a few cases. Pick how you want to run them.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "run",
+      "label": "Run",
+      "options": [
+        "Run the whole suite",
+        "Skip the no-plugin baseline",
+        "CI at 0.8, one case scores 0.67",
+        "CI at 0.8, every case scores 0.9"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "run",
+          "equals": "Run the whole suite"
+        }
+      ],
+      "show": {
+        "title": "Runs with and without the plugin",
+        "detail": "Each case runs three times with your plugin and three times without it, so you get two scores and the difference between them.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "claude plugin eval .",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Runs every case in fresh, isolated sessions and grades each run."
+          },
+          {
+            "who": "Claude Code",
+            "text": "Prints a table with WITH, W/OUT and Δ for each case, then the path to report.html."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "run",
+          "equals": "Skip the no-plugin baseline"
+        }
+      ],
+      "show": {
+        "title": "One arm only",
+        "detail": "With --ablation none, each case runs only with the plugin. It halves the cost, but you get no W/OUT score and no Δ.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "You",
+            "text": "claude plugin eval . --ablation none",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Runs each case with the plugin only and shows SCORE and PASS% columns."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "run",
+          "equals": "CI at 0.8, one case scores 0.67"
+        }
+      ],
+      "show": {
+        "title": "The build fails",
+        "detail": "A case below the --threshold value makes the command exit with 1, so the CI job fails.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "CI",
+            "text": "claude plugin eval . --trust-plugin --json results.json --threshold 0.8 --no-publish",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "One case scores 0.67, below 0.8. Writes results.json and exits with 1."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "run",
+          "equals": "CI at 0.8, every case scores 0.9"
+        }
+      ],
+      "show": {
+        "title": "The build passes",
+        "detail": "Every case met the threshold and nothing else went wrong, so the command exits with 0. The Δ is reported but never changes the exit code.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "CI",
+            "text": "claude plugin eval . --trust-plugin --json results.json --threshold 0.8 --no-publish",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "All cases at or above 0.8. Writes results.json and exits with 0."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the runs listed above."
+  },
+  "quiz": {
+    "question": "What does the Δ column in the summary table tell you?",
+    "options": [
+      "How long the case took to run",
+      "How much the score changed between the run with the plugin and the run without it",
+      "How many graders failed"
+    ],
+    "answerIndex": 1,
+    "explanation": "Δ is the with-plugin score minus the no-plugin score: what the plugin contributed."
+  },
+  "status": "draft"
+}

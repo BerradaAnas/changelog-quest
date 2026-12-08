@@ -1,0 +1,40 @@
+{
+  "id": "skill-doctor",
+  "name": "Skill doctor (/skill-doctor)",
+  "area": "extend",
+  "summary": "See how much context each of your skills costs and how often it is used, so you can turn off the ones you don't need.",
+  "what": "Every skill in Claude's skill listing takes up some context on every turn, even if Claude never uses it. /skill-doctor reports on the skills in your session, apart from bundled and enterprise skills: what each one costs in context, how often it is used, which ones have never been invoked, and where to turn them off. It also lists plugins you haven't used lately.",
+  "impact": [
+    {
+      "title": "Leaner context",
+      "detail": "Turning off skills you never use frees space that they take on every turn."
+    },
+    {
+      "title": "Know where to start",
+      "detail": "Begin with the never-used skills that cost the most context."
+    },
+    {
+      "title": "Spot idle plugins",
+      "detail": "The report also names plugins you haven't used recently."
+    }
+  ],
+  "howItWorks": [
+    "Run /skill-doctor in a Claude Code session.",
+    "In an interactive session the report opens in the Stats tab of the /plugin manager; in non-interactive mode with -p it is printed as text.",
+    "Look for skills flagged as never invoked, and start with the ones with the highest context cost.",
+    "Turn a skill off where the report tells you to.",
+    "Needs Claude Code v2.1.252 or later and feature-flag fetching. It doesn't work over Remote Control: run it in the terminal on the machine where the session runs."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/skills",
+    "https://code.claude.com/docs/en/commands"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.252",
+      "type": "introduced",
+      "note": "The /skill-doctor command became available to report skill context cost and use."
+    }
+  ]
+}

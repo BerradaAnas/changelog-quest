@@ -983,7 +983,8 @@
     "2.1.337#05456429": {
       "kind": "fixed",
       "featureIds": [
-        "plugins"
+        "plugins",
+        "skill-doctor"
       ]
     },
     "2.1.337#d4d3c27e": {
