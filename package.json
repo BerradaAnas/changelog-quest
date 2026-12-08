@@ -17,6 +17,7 @@
     "source": "pnpm --filter @cq/pipeline run source",
     "ingest": "pnpm --filter @cq/pipeline run ingest",
     "summaries": "pnpm --filter @cq/pipeline run summaries",
+    "features": "pnpm --filter @cq/pipeline run features",
     "build": "pnpm --filter @cq/site build",
     "dev": "pnpm --filter @cq/site dev",
     "dev:drafts": "pnpm --filter @cq/site dev:drafts",

@@ -37,6 +37,10 @@ pnpm summaries pending                       # next batch of releases to summari
 pnpm summaries write <draft.json> --model <id>   # build a draft summary file from a session draft
 pnpm summaries approve <version...>          # mark drafts approved (the bot's step, ADR 0018)
 pnpm summaries describe <version...>         # Markdown of summaries for a PR description
+pnpm features pending                        # added items that link no feature (ADR 0017)
+pnpm features uncovered                      # docs pages no feature cites (network, ADR 0019)
+pnpm features check <base content dir>       # what the feature bot may change (ADR 0019)
+pnpm features describe <id...>               # Markdown of feature pages for a PR description
 pnpm format                                  # Biome autofix
 pnpm dev                                     # site dev server (Astro)
 pnpm dev:drafts                              # same, also showing draft summaries and demos
@@ -48,7 +52,7 @@ npx serve mockup                             # view the design mock-up
 ## Architecture in brief
 
 - `@cq/schemas` (Zod 4) is the single source of truth for every content shape, plus pure shared rules: the "nothing lost" coverage check and the demo engine. The pipeline and the site import it; never redefine schemas elsewhere. It must stay free of Node APIs.
-- `@cq/pipeline` holds Node scripts: the strict changelog parser, the content validator, hash-based item ids, config (batch sizes, bot branch), `source.ts` (reads the upstream changelog at run time), `ingest.ts` (npm dates, writes release records) and `summaries.ts` (next batch, draft builder). Summaries are drafted by Claude Code, never through the API (ADR 0010): daily by the drafting bot in `ingest.yml`, whose pull request merge is the approval (ADR 0018), or in a session.
+- `@cq/pipeline` holds Node scripts: the strict changelog parser, the content validator, hash-based item ids, config (batch sizes, bot branch), `source.ts` (reads the upstream changelog at run time), `ingest.ts` (npm dates, writes release records) and `summaries.ts` (next batch, draft builder) and `features.ts` (feature bot candidates and checks). Summaries are drafted by Claude Code, never through the API (ADR 0010): daily by the drafting bot in `ingest.yml`, whose pull request merge is the approval (ADR 0018), or in a session. Missing feature pages are drafted by the feature bot in `features.yml` (ADR 0019); its demos stay drafts.
 - Packages export TypeScript source directly (no build step); imports use `.ts` extensions.
 - Key data rules (ADRs 0001 to 0003):
   - Item ids are text hashes (`2.0.14#0a1b2c3d`), not positions.

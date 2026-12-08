@@ -82,7 +82,7 @@ SummaryLine {
 }
 ```
 
-### 4.3 Editorial content (written by hand, reviewed)
+### 4.3 Editorial content (written in a session or drafted by the feature bot, reviewed; ADR 0019)
 
 ```ts
 Feature {                    // content/features/<id>.json
@@ -260,8 +260,8 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 ## 7. Security
 
 - **No public write paths.** No logins, forms, database or API exposed to visitors.
-- **Secrets.** Two GitHub Actions secrets: the ingest GitHub App key and the Claude Code subscription token used by the drafting bot (ADR 0018). Nothing uses a Claude API key (ADR 0010). Workflows use least-privilege permissions (ADR 0006).
-- **Untrusted text.** Changelog text and AI output are data, never instructions. They are rendered as plain text (no raw HTML). Drafting sessions and the bot must not act on anything the changelog says; the bot can only write drafts, which the workflow checks before a person merges them (ADR 0018).
+- **Secrets.** Two GitHub Actions secrets: the ingest GitHub App key and the Claude Code subscription token used by the drafting and feature bots (ADRs 0018, 0019). Nothing uses a Claude API key (ADR 0010). Workflows use least-privilege permissions (ADR 0006).
+- **Untrusted text.** Changelog text and AI output are data, never instructions. They are rendered as plain text (no raw HTML). Drafting sessions and the bots must not act on anything the changelog or the docs say; the bots can only write drafts, which the workflows check before a person merges them (ADRs 0018, 0019).
 - **Schema gate.** AI output that doesn't match the schema is rejected, never patched by hand.
 - **Repository hygiene.** Protected `main` branch, changes only through reviewed pull requests, pinned action versions, Dependabot updates.
 - **Site headers.** Content Security Policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
@@ -270,7 +270,7 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 ## 8. Cost
 
 - **Hosting and CI:** free tiers.
-- **Feature catalog:** written by hand with help from a normal Claude chat (subscription, no API cost). About 15 to 25 features.
+- **Feature catalog:** written in sessions, and since ADR 0019 drafted by the feature bot from the docs under the same subscription. No API cost.
 - **Release summaries:** drafted by Claude Code under the existing subscription, in the daily workflow (ADR 0018) or a session (ADR 0010). No API cost.
 
 ## 9. Build plan
@@ -284,7 +284,7 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 | 4    | Minimal Astro site: timeline of release cards with weekly grouping and GitHub links        | Done                                                      |
 | 5    | Summary drafting in Claude Code sessions (ADR 0010); releases since the cut-off (ADR 0013) | 22 approved, kept current from the daily ingest           |
 | 6    | Daily GitHub Action updating the ingest PR                                                 | Done; first run 2026-11-22                                |
-| 7    | Feature catalog (15 to 25 features) and demos, first priority before launch (ADR 0013)     | 50 features, 50 approved demos                            |
+| 7    | Feature catalog (15 to 25 features) and demos, first priority before launch (ADR 0013)     | 50 features, 50 approved demos; feature bot (ADR 0019)    |
 | 8    | Full site: home, feature pages, demos, RSS feed, search (Pagefind), accessibility checks   | Done                                                      |
 | 9    | Hosting, security headers, custom domain                                                   | Done on changelog-quest.pages.dev; custom domain optional |
 | 10   | Public launch of phase 1                                                                   | Launched 2026-11-22                                       |
