@@ -282,7 +282,7 @@ flowchart LR
 ```
 
 **Navigation.** Features are grouped like the sections of the official Claude Code docs
-(`site/src/lib/sections.ts`). A left sidebar lists them on the home, features, feature and
+(`content/sections.json`, ADR 0019). A left sidebar lists them on the home, features, feature and
 release pages; feature pages also have an "On this page" list and previous and next links. On
 phones the sidebar becomes a "Browse all features" toggle.
 

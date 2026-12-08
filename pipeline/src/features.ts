@@ -1,7 +1,8 @@
-import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { Demo, Feature, Release, ReleaseSummary } from "@cq/schemas";
+import { Demo, Feature, Release, ReleaseSummary, type Section, Sections } from "@cq/schemas";
 import type { z } from "zod";
 import { config } from "./config.ts";
 import { readCollection } from "./content.ts";
@@ -17,6 +18,7 @@ export interface Content {
   summaries: ReleaseSummary[];
   features: Feature[];
   demos: Demo[];
+  sections: Section[];
 }
 
 export interface Addition {
@@ -109,8 +111,8 @@ export interface RunCheck {
 /**
  * Compares content before and after a feature bot run. The bot may only add features (at most
  * `limit`, documented on code.claude.com), add draft demos for them, link summary items to
- * them, and add doc pages to existing features. Anything else is an error, and the workflow
- * then drops the run.
+ * them, place them in a section, and add doc pages to existing features. Anything else is an
+ * error, and the workflow then drops the run.
  */
 export function checkFeatureRun(before: Content, after: Content, limit: number): RunCheck {
   const errors: string[] = [];
@@ -202,6 +204,15 @@ export function checkFeatureRun(before: Content, after: Content, limit: number):
     if (!versions.has(v)) errors.push(`summary ${v} was removed`);
   }
 
+  // Sections may only gain the new features.
+  const withoutNew = after.sections.map((s) => ({
+    ...s,
+    featureIds: s.featureIds.filter((id) => !fresh.has(id)),
+  }));
+  if (canonical(withoutNew) !== canonical(before.sections)) {
+    errors.push("sections may only gain new features");
+  }
+
   return { errors, newFeatures };
 }
 
@@ -249,6 +260,7 @@ async function loadContent(root: string): Promise<Content> {
     summaries: await parse("summaries", ReleaseSummary),
     features: await parse("features", Feature),
     demos: await parse("demos", Demo),
+    sections: Sections.parse(JSON.parse(await readFile(join(root, "sections.json"), "utf8"))),
   };
 }
 
@@ -275,10 +287,12 @@ async function main() {
     const list = uncoveredPages(await fetchDocPages(), features, config.notFeaturePages);
     for (const p of list) console.log(`${p.url}  ${p.title}`);
     console.log(`${list.length} doc page(s) no feature cites`);
-  } else if (command === "check" && args[0]) {
-    // pnpm runs this from pipeline/; INIT_CWD is where the command was typed.
-    const base = await loadContent(resolve(process.env.INIT_CWD ?? process.cwd(), args[0]));
-    if (base.releases.length === 0) throw new Error(`${args[0]} holds no content`);
+  } else if (command === "check" && (args[0] ?? process.env.BASE_CONTENT)) {
+    // pnpm runs this from pipeline/; INIT_CWD is where the command was typed. The feature bot
+    // runs it without an argument: the workflow sets BASE_CONTENT.
+    const dir = args[0] ?? process.env.BASE_CONTENT ?? "";
+    const base = await loadContent(resolve(process.env.INIT_CWD ?? process.cwd(), dir));
+    if (base.releases.length === 0) throw new Error(`${dir} holds no content`);
     const result = checkFeatureRun(base, await loadContent(root), config.featureBatchSize);
     for (const e of result.errors) console.log(`✗ ${e}`);
     console.log(`new features: ${result.newFeatures.join(" ") || "none"}`);
@@ -296,7 +310,7 @@ async function main() {
     console.log(parts.join("\n\n"));
   } else {
     console.error(
-      "usage: pnpm features pending | uncovered | check <base content dir> | describe <feature id...>",
+      "usage: pnpm features pending | uncovered | check [base content dir] | describe <feature id...>",
     );
     process.exitCode = 2;
   }
