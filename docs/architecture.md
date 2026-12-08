@@ -9,7 +9,7 @@ invariant changes.
 | Path        | Package        | Role                                                                                                                                                                                                                                                                                                                                                                                     |
 | ----------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `schemas/`  | `@cq/schemas`  | Zod schemas for every content file, plus pure rules shared by pipeline and site: coverage check (`coverage.ts`), demo engine (`demo-engine.ts`). No Node APIs, so the site can import it in the browser.                                                                                                                                                                                 |
-| `pipeline/` | `@cq/pipeline` | Node scripts: changelog parser (`parse-changelog.ts`), upstream reader and verifier (`source.ts`), ingest with npm dates (`ingest.ts`, `npm.ts`), summary batches and draft builder (`summaries.ts`), content validator (`validate.ts`), id hashing (`ids.ts`), config.                                                                                                                  |
+| `pipeline/` | `@cq/pipeline` | Node scripts: changelog parser (`parse-changelog.ts`), upstream reader and verifier (`source.ts`), ingest with npm dates (`ingest.ts`, `npm.ts`), summary batches and draft builder (`summaries.ts`), feature bot support (`features.ts`), content validator (`validate.ts`), id hashing (`ids.ts`), config.                                                                             |
 | `site/`     | `@cq/site`     | Astro static site. `src/lib/content.ts` loads and re-validates `content/` at build time; pure, tested modules build the timeline (`timeline.ts`), feature pages (`features.ts`), the RSS feed (`rss.ts`) and visitor progress (`progress.ts`). Small client scripts in `src/scripts/` run demos, search (Pagefind) and the theme switch. `scripts/check-dist.ts` checks the built pages. |
 | `content/`  | data           | The database. JSON only, validated in CI.                                                                                                                                                                                                                                                                                                                                                |
 | `mockup/`   | prototype      | Design reference only; not shared with the real site.                                                                                                                                                                                                                                                                                                                                    |
@@ -24,6 +24,8 @@ npm registry publish dates ──────────┼─▶ pipeline: par
                                      │
 Claude Code (bot or session) ───────┼─▶ pnpm summaries write ─▶ content/summaries/<v>.json (draft)
                                      │   bot only: checks, then pnpm summaries approve (ADR 0018)
+code.claude.com docs ────────────────┼─▶ feature bot ─▶ content/features, demos (draft) (ADR 0019)
+                                     │   pnpm features check, pnpm validate
                                      │
 human (PR review, merge) ────────────┴─▶ summaries approved, content/features, content/demos
                                                      │
@@ -37,8 +39,8 @@ human (PR review, merge) ────────────┴─▶ summaries
 | ---------------------------------- | ---------------- | --------------------------------- | ------------------------------------------------------- |
 | `content/releases/<version>.json`  | `Release`        | pipeline only                     | Includes its `items`. Never hand-edited.                |
 | `content/summaries/<version>.json` | `ReleaseSummary` | bot or session draft, human edits | Holds `classifications`: the only item -> feature link. |
-| `content/features/<id>.json`       | `Feature`        | human                             | Includes `events`.                                      |
-| `content/demos/<featureId>.json`   | `Demo`           | human                             | At most one per feature.                                |
+| `content/features/<id>.json`       | `Feature`        | session or feature bot, human     | Includes `events`. Bot drafts: ADR 0019.                |
+| `content/demos/<featureId>.json`   | `Demo`           | session or feature bot, human     | At most one per feature. Bot demos stay draft.          |
 | `content/runs/<date>.json`         | `IngestRun`      | pipeline                          | Only when something changed or failed.                  |
 
 File names must equal the entity key; the validator enforces it.
@@ -66,6 +68,10 @@ none). The palette's contrast is tested in `site/test/contrast.test.ts`.
 - The drafting bot (ADR 0018) runs before any GitHub token exists, may only read files, write in
   a temporary folder and run the drafting commands; the workflow rejects its output if any
   other file changed or a check fails. Its token is the `CLAUDE_CODE_OAUTH_TOKEN` secret.
+- The feature bot (ADR 0019) also runs before any GitHub token exists. It may fetch only
+  `code.claude.com` and write only in `content/features`, `content/demos` and
+  `content/summaries`; `pnpm features check` rejects anything beyond new features, draft demos,
+  links to them and extra doc pages for existing features.
 - The ingest GitHub App key exists only as an Actions secret. Nothing calls the Claude API.
 - Visitors never write anything; progress stays in `localStorage` and is re-validated when read.
 - Demo input is matched against rules and shown with `textContent`; search excerpts are parsed
