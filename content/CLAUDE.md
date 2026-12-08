@@ -8,5 +8,6 @@ The database. JSON files only; `pnpm validate` must pass after any change.
   `status` is `draft`. Approving means setting `status: "approved"` and `approvedAt`. Use the
   `review-summary` skill.
 - `features/` and `demos/` are editorial. Use the `add-feature` and `write-demo` skills.
+- `sections.json` is the feature navigation: put every new feature in exactly one section.
 - Every factual claim in a feature or demo must match the official docs linked in `docUrls`.
 - File name = entity key (`<version>.json`, `<feature id>.json`).

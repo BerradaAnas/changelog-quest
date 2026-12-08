@@ -1,4 +1,5 @@
-import { relative } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   checkSummary,
@@ -10,6 +11,7 @@ import {
   outcomePlaceholders,
   Release,
   ReleaseSummary,
+  Sections,
 } from "@cq/schemas";
 import type { z } from "zod";
 import { readCollection } from "./content.ts";
@@ -143,6 +145,38 @@ export async function validateContent(root: string): Promise<FileIssue[]> {
     }
     for (const p of configPreviewPlaceholders(d.configPreview ?? "")) {
       if (!inputs.has(p)) error(`configPreview uses unknown input ${p}`);
+    }
+  }
+
+  // Feature navigation: every feature in exactly one section (content/sections.json).
+  const sections = at("sections.json");
+  let sectionData: unknown;
+  try {
+    sectionData = JSON.parse(await readFile(join(root, "sections.json"), "utf8"));
+  } catch (e) {
+    sectionData = undefined;
+    if (features.length > 0) sections.error(`can't read: ${(e as Error).message}`);
+  }
+  if (sectionData !== undefined) {
+    const parsed = Sections.safeParse(sectionData);
+    if (!parsed.success) {
+      for (const i of parsed.error.issues)
+        sections.error(`${i.path.join(".") || "(root)"}: ${i.message}`);
+    } else {
+      const placed = new Map<string, number>();
+      const sectionIds = new Set<string>();
+      for (const s of parsed.data) {
+        if (sectionIds.has(s.id)) sections.error(`section ${s.id} appears twice`);
+        sectionIds.add(s.id);
+        for (const id of s.featureIds) {
+          placed.set(id, (placed.get(id) ?? 0) + 1);
+          if (!featureIds.has(id)) sections.error(`section ${s.id} lists unknown feature ${id}`);
+        }
+      }
+      for (const id of featureIds) {
+        const n = placed.get(id) ?? 0;
+        if (n !== 1) sections.error(`feature ${id} is in ${n} sections; it needs exactly one`);
+      }
     }
   }
 
