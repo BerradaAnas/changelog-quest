@@ -566,7 +566,8 @@
     "2.1.318#b8acc7fd": {
       "kind": "fixed",
       "featureIds": [
-        "remote-control"
+        "remote-control",
+        "design"
       ]
     },
     "2.1.318#5cd2b72d": {

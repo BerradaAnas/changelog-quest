@@ -1407,7 +1407,8 @@
     "2.1.327#fba74b05": {
       "kind": "fixed",
       "featureIds": [
-        "worktrees"
+        "worktrees",
+        "design"
       ]
     },
     "2.1.327#357a877a": {
@@ -1711,7 +1712,8 @@
       "kind": "changed",
       "featureIds": [
         "plugins",
-        "hooks"
+        "hooks",
+        "plugin-evals"
       ]
     },
     "2.1.327#fdc91dcc": {

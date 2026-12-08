@@ -1,0 +1,110 @@
+{
+  "featureId": "design",
+  "title": "Draft a design",
+  "intro": "You type /design a settings screen for a mobile banking app. Pick the situation of your session.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "session",
+      "label": "Your session",
+      "options": [
+        "Signed in with claude.ai, Design template on",
+        "Running on Amazon Bedrock",
+        "Organization turned the Design template off"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "session",
+          "equals": "Signed in with claude.ai, Design template on"
+        }
+      ],
+      "show": {
+        "title": "A canvas is published",
+        "detail": "Claude draws the screen as artboards on one canvas and publishes it as a Claude Design artifact that you can edit and export.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/design a settings screen for a mobile banking app",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Drafts the artboards and publishes the canvas, then gives you the link."
+          },
+          {
+            "who": "You",
+            "text": "Open it in a desktop browser, change an element, and export an artboard as PNG or PDF."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "session",
+          "equals": "Running on Amazon Bedrock"
+        }
+      ],
+      "show": {
+        "title": "Not available here",
+        "detail": "Artifacts don't work on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry or Claude Platform on AWS, so /design is unavailable there.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/design a settings screen for a mobile banking app",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "No design canvas: this session can't publish artifacts."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "session",
+          "equals": "Organization turned the Design template off"
+        }
+      ],
+      "show": {
+        "title": "No design is drafted",
+        "detail": "/design needs the Design template. On Team and Enterprise plans, an Owner can turn it back on in the organization's artifact settings.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/design a settings screen for a mobile banking app",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Doesn't draft a design, because the template is off."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the situations listed above."
+  },
+  "quiz": {
+    "question": "Where do you edit the artboards that /design produces?",
+    "options": [
+      "In the terminal",
+      "In a desktop browser, on the published artifact",
+      "In a local HTML file"
+    ],
+    "answerIndex": 1,
+    "explanation": "The canvas is a Claude Design artifact on claude.ai; you open it in a desktop browser and your edits save automatically."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "design",
+  "name": "Design canvases (/design)",
+  "area": "core",
+  "summary": "Turn a short brief into UI mockups, screen flows, landing pages or posters on an editable canvas.",
+  "what": "/design is a skill that ships with Claude Code. You describe what you want drawn, and Claude lays it out as several artboards on one canvas, then publishes the canvas as a Claude Design artifact on claude.ai. You open it in a desktop browser, change elements by hand, and export each artboard. It is for showing how something should look, not for building the working page.",
+  "impact": [
+    {
+      "title": "From idea to mockup in one line",
+      "detail": "Describe a screen in a sentence and get artboards you can look at and talk about."
+    },
+    {
+      "title": "Edit by hand",
+      "detail": "Select an element on an artboard and change it; your edits save on their own."
+    },
+    {
+      "title": "Easy to hand off",
+      "detail": "Export any artboard as a PNG image or a PDF."
+    }
+  ],
+  "howItWorks": [
+    "Type /design followed by your brief, for example /design a sign-up screen for a recipe app.",
+    "Claude drafts the design as artboards on a single canvas and publishes it as a Claude Design artifact.",
+    "Open the link in a desktop browser to review the artboards and edit them directly.",
+    "Export each artboard as PNG or PDF.",
+    "Needs Claude Code v2.1.265 or later, a session where artifacts work (signed in with a claude.ai account, on the Anthropic API) and the Design template available to your account.",
+    "Run /design consent to give Claude access to Claude Design, or /design revoke to take it back."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/artifacts",
+    "https://code.claude.com/docs/en/commands"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.265",
+      "type": "introduced",
+      "note": "The /design command became available for drafting design canvases."
+    }
+  ]
+}

@@ -987,7 +987,8 @@
       "kind": "fixed",
       "featureIds": [
         "plugins",
-        "status-line"
+        "status-line",
+        "plugin-evals"
       ]
     },
     "2.1.319#09cd0cde": {

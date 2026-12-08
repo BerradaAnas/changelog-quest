@@ -1,0 +1,110 @@
+{
+  "featureId": "skill-doctor",
+  "title": "Check your skills",
+  "intro": "You have a dozen skills installed and want to know which ones are worth keeping. Pick where you run /skill-doctor.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "where",
+      "label": "Where",
+      "options": [
+        "Interactive terminal session",
+        "Non-interactive, with -p",
+        "Remote Control, from your phone"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "where",
+          "equals": "Interactive terminal session"
+        }
+      ],
+      "show": {
+        "title": "The report opens in /plugin",
+        "detail": "The report shows each skill's context cost and use, flags skills never invoked, and says where to turn them off.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/skill-doctor",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Opens the report in the Stats tab of the /plugin manager."
+          },
+          {
+            "who": "You",
+            "text": "Turn off the never-used skills with the highest context cost first."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "where",
+          "equals": "Non-interactive, with -p"
+        }
+      ],
+      "show": {
+        "title": "Printed as text",
+        "detail": "In non-interactive mode there is no /plugin screen, so the same report is printed as text.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "You",
+            "text": "claude -p \"/skill-doctor\"",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Prints the skill usage report."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "where",
+          "equals": "Remote Control, from your phone"
+        }
+      ],
+      "show": {
+        "title": "Not over Remote Control",
+        "detail": "Run /skill-doctor in the terminal on the machine where the session is running instead.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/skill-doctor",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Skill usage reports are not available on this connection."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the places listed above."
+  },
+  "quiz": {
+    "question": "Why can an unused skill still cost you something?",
+    "options": [
+      "It runs on every prompt",
+      "Its entry in the skill listing takes up context on every turn",
+      "It slows down Claude Code's start"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every listed skill adds to context each turn, whether or not Claude uses it."
+  },
+  "status": "draft"
+}
