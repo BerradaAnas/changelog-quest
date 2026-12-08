@@ -837,7 +837,8 @@
     "2.1.336#dff9a3cd": {
       "kind": "fixed",
       "featureIds": [
-        "plugins"
+        "plugins",
+        "plugin-evals"
       ]
     },
     "2.1.336#d3d47e62": {
