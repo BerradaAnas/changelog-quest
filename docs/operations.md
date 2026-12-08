@@ -17,6 +17,21 @@ then merge. Merging is the approval. Merge before the next run (06:17 UTC), whic
 branch. To rotate the token, repeat steps 1 and 2. Without the secret the workflow skips
 drafting. If drafting fails, the description says so: draft in a session as below.
 
+## Feature bot (ADR 0019)
+
+`.github/workflows/features.yml` runs daily at 07:47 UTC with the same app and token. When
+docs pages or added changelog items have no feature page, it opens one pull request on
+`bot/features` with up to three new feature pages and draft demos. It waits while that pull
+request is open.
+
+Each time: read the pages in the description and check them against the linked docs, edit or
+close if needed, then merge. Merging publishes the pages. The demos stay drafts: approve them
+in a session ("approve the demos for ...", `write-demo` skill). If the bot's report lists pages
+under "Not features", add the ones you agree with to `notFeaturePages` in
+`pipeline/src/config.ts` so they stop coming back.
+
+To ask for a specific feature: Actions > Features > Run workflow, and type it in "requests".
+
 ## Draft and approve summaries in a session (ADR 0010)
 
 1. In a Claude Code session, ask for the next batch ("draft the next summaries"). The

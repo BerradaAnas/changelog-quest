@@ -1,0 +1,183 @@
+name: Features
+
+# Daily search for Claude Code features with no page (ADR 0019). Claude Code drafts up to
+# three feature pages with draft demos and opens one pull request on bot/features; merging it
+# publishes the pages, and the demos stay drafts until approved. Skipped while that pull
+# request is open. Uses the same GitHub App and CLAUDE_CODE_OAUTH_TOKEN as the ingest workflow.
+
+on:
+  schedule:
+    - cron: "47 7 * * *"
+  workflow_dispatch:
+    inputs:
+      requests:
+        description: "Features to add even if nothing flags them (e.g. claude plugin eval; /design)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: features
+  cancel-in-progress: false
+
+env:
+  # Keep in step with config.featureBranch in pipeline/src/config.ts.
+  FEATURE_BRANCH: bot/features
+  # Pinned Claude Code version and model, as in ingest.yml (ADR 0018).
+  CLAUDE_CODE_VERSION: 2.1.332
+  DRAFT_MODEL: claude-opus-5-5
+
+jobs:
+  features:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Find candidates
+        id: candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+          REQUESTS: ${{ inputs.requests }}
+        run: |
+          run=true
+          if [ -n "$(gh pr list --head "$FEATURE_BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "A feature pull request is open: merge or close it first."; run=false
+          fi
+          pnpm -s features pending | tee "$RUNNER_TEMP/additions.txt"
+          pnpm -s features uncovered | tee "$RUNNER_TEMP/pages.txt"
+          additions=$(grep -c '#' "$RUNNER_TEMP/additions.txt" || true)
+          pages=$(grep -c '^https://' "$RUNNER_TEMP/pages.txt" || true)
+          if [ "$additions" = 0 ] && [ "$pages" = 0 ] && [ -z "$REQUESTS" ]; then
+            echo "Nothing to add."; run=false
+          fi
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "No CLAUDE_CODE_OAUTH_TOKEN secret: skipping."; run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - name: Install Claude Code
+        if: steps.candidates.outputs.run == 'true'
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      # Docs pages and changelog text are untrusted input: Claude may only read files, fetch
+      # code.claude.com, write in three content folders and run the checks. No GitHub token
+      # exists in this step.
+      - name: Draft features
+        id: draft
+        if: steps.candidates.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          REQUESTS: ${{ inputs.requests }}
+          BASE_CONTENT: ${{ runner.temp }}/base-content
+        run: |
+          cp -R content "$BASE_CONTENT"
+          prompt="$(cat .github/feature-bot/prompt.md)
+
+          Maintainer's requests: ${REQUESTS:-none}
+
+          Added changelog items that link no feature:
+          $(cat "$RUNNER_TEMP/additions.txt")
+
+          Doc pages no feature cites (add .md to fetch one):
+          $(cat "$RUNNER_TEMP/pages.txt")"
+          ws="/$GITHUB_WORKSPACE"
+          claude -p "$prompt" \
+            --model "$DRAFT_MODEL" \
+            --allowedTools "Read" "Glob" "Grep" "WebFetch(domain:code.claude.com)" \
+              "Write($ws/content/features/**)" "Edit($ws/content/features/**)" \
+              "Write($ws/content/demos/**)" "Edit($ws/content/demos/**)" \
+              "Edit($ws/content/summaries/**)" \
+              "Bash(pnpm -s source show:*)" "Bash(pnpm -s validate)" \
+              "Bash(pnpm -s features check:*)" \
+            --disallowedTools "WebSearch" "NotebookEdit" "Agent" "Skill" \
+            | tee "$RUNNER_TEMP/feature-report.txt"
+      - name: Check the drafts
+        id: check
+        if: steps.draft.outcome == 'success'
+        continue-on-error: true
+        env:
+          BASE_CONTENT: ${{ runner.temp }}/base-content
+        run: |
+          # Only these folders may have changed: anything else means the bot overstepped.
+          other=$(git status --porcelain --untracked-files=all | grep -vE ' content/(features|demos|summaries)/' || true)
+          if [ -n "$other" ]; then
+            echo "::error::Other files changed:"; echo "$other"; exit 1
+          fi
+          if [ -z "$(git status --porcelain --untracked-files=all)" ]; then
+            echo "The bot added nothing."; exit 0
+          fi
+          pnpm features check "$BASE_CONTENT" | tee "$RUNNER_TEMP/check.txt"
+          pnpm validate
+          features=$(sed -n 's/^new features: //p' "$RUNNER_TEMP/check.txt" | sed 's/^none$//')
+          echo "features=$features" >> "$GITHUB_OUTPUT"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Drop the drafts if a check failed
+        if: steps.draft.outcome == 'failure' || steps.check.outcome == 'failure'
+        run: |
+          git checkout -- content
+          git clean -fdq content
+          echo "::error::The feature bot's run was dropped; see the steps above."
+          exit 1
+      - name: Write the pull request description
+        if: steps.check.outputs.changed == 'true'
+        env:
+          FEATURES: ${{ steps.check.outputs.features }}
+        run: |
+          body="$RUNNER_TEMP/pr-body.md"
+          {
+            echo "Feature pages drafted by the feature bot (ADR 0019) from the Claude Code docs."
+            echo
+            echo "**Merging this pull request publishes the pages: read them first.** Demos stay"
+            echo "drafts until approved in a session. Edit the files on this branch, or close the"
+            echo "pull request, to stop a page going live."
+            echo
+            if [ -n "$FEATURES" ]; then pnpm -s features describe $FEATURES; echo; fi
+            echo "#### Files"
+            echo '```'
+            git status --short content
+            echo '```'
+            echo
+            echo "#### Bot report"
+            echo '```'
+            tail -20 "$RUNNER_TEMP/feature-report.txt"
+            echo '```'
+          } > "$body"
+          cat "$body"
+      # The write token is created only now, after the bot has finished.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        if: steps.check.outputs.changed == 'true'
+        id: app
+        with:
+          client-id: ${{ vars.INGEST_APP_CLIENT_ID }}
+          private-key: ${{ secrets.INGEST_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open the feature pull request
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          FEATURES: ${{ steps.check.outputs.features }}
+        run: |
+          git add content/features content/demos content/summaries
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${APP_SLUG}[bot]@users.noreply.github.com"
+          git switch --create "$FEATURE_BRANCH"
+          title="Add feature pages: ${FEATURES:-doc links only}"
+          git commit --message "$title" --message "Drafted by the feature bot (ADR 0019)."
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$FEATURE_BRANCH"
+          gh pr create --base main --head "$FEATURE_BRANCH" \
+            --title "$title" --body-file "$RUNNER_TEMP/pr-body.md"

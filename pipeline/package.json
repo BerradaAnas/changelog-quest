@@ -9,7 +9,8 @@
     "validate": "tsx src/validate.ts ../content",
     "source": "tsx src/source.ts",
     "ingest": "tsx src/ingest.ts",
-    "summaries": "tsx src/summaries.ts"
+    "summaries": "tsx src/summaries.ts",
+    "features": "tsx src/features.ts"
   },
   "dependencies": {
     "@cq/schemas": "workspace:*",
