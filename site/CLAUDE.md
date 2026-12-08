@@ -9,8 +9,8 @@ also builds the Pagefind search index; `pnpm check:dist` then checks the built p
 - Display logic lives in pure, tested modules in `src/lib/` (`timeline.ts`: weekly grouping,
   summary visibility; `features.ts`: feature history; `rss.ts`; `progress.ts`). Keep `.astro`
   files to markup; test new logic in `test/`.
-- Features are grouped like the official docs' sections (`src/lib/sections.ts`, tested so every
-  feature sits in exactly one section); feature pages show that sidebar, an "On this page" list
+- Features are grouped like the official docs' sections (`content/sections.json`, read by
+  `src/lib/sections.ts`; `pnpm validate` checks every feature sits in exactly one section); feature pages show that sidebar, an "On this page" list
   and previous/next links.
 - Features introduced in the last 30 days (`FRESH_DAYS` in `features.ts`) get a "New" badge and
   a "New features" section; older ones updated in that window get "Updated". The window is

@@ -42,6 +42,7 @@ human (PR review, merge) ────────────┴─▶ summaries
 | `content/features/<id>.json`       | `Feature`        | session or feature bot, human     | Includes `events`. Bot drafts: ADR 0019.                |
 | `content/demos/<featureId>.json`   | `Demo`           | session or feature bot, human     | At most one per feature. Bot demos stay draft.          |
 | `content/runs/<date>.json`         | `IngestRun`      | pipeline                          | Only when something changed or failed.                  |
+| `content/sections.json`            | `Sections`       | session or feature bot, human     | Feature navigation; every feature in exactly one.       |
 
 File names must equal the entity key; the validator enforces it.
 
@@ -55,6 +56,7 @@ File names must equal the entity key; the validator enforces it.
 - A summary whose `sourceHash` differs from its release's is stale: a warning here, hidden on
   the site, and not checked for coverage (5.1.4, ADR 0012).
 - Feature, release and input references resolve; demo regexes compile.
+- Every feature sits in exactly one section of `content/sections.json`.
 
 Enforced on the built site by `pnpm check:dist`: axe-core accessibility rules, and no inline
 script, style or event handler (the Content Security Policy in `site/public/_headers` allows

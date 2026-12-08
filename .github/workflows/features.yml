@@ -71,7 +71,7 @@ jobs:
         if: steps.candidates.outputs.run == 'true'
         run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
       # Docs pages and changelog text are untrusted input: Claude may only read files, fetch
-      # code.claude.com, write in three content folders and run the checks. No GitHub token
+      # code.claude.com, write in three content folders and the sections file, and run the checks. No GitHub token
       # exists in this step.
       - name: Draft features
         id: draft
@@ -99,9 +99,9 @@ jobs:
             --allowedTools "Read" "Glob" "Grep" "WebFetch(domain:code.claude.com)" \
               "Write($ws/content/features/**)" "Edit($ws/content/features/**)" \
               "Write($ws/content/demos/**)" "Edit($ws/content/demos/**)" \
-              "Edit($ws/content/summaries/**)" \
+              "Edit($ws/content/summaries/**)" "Edit($ws/content/sections.json)" \
               "Bash(pnpm -s source show:*)" "Bash(pnpm -s validate)" \
-              "Bash(pnpm -s features check:*)" \
+              "Bash(pnpm -s features check)" \
             --disallowedTools "WebSearch" "NotebookEdit" "Agent" "Skill" \
             | tee "$RUNNER_TEMP/feature-report.txt"
       - name: Check the drafts
@@ -112,7 +112,7 @@ jobs:
           BASE_CONTENT: ${{ runner.temp }}/base-content
         run: |
           # Only these folders may have changed: anything else means the bot overstepped.
-          other=$(git status --porcelain --untracked-files=all | grep -vE ' content/(features|demos|summaries)/' || true)
+          other=$(git status --porcelain --untracked-files=all | grep -vE ' content/((features|demos|summaries)/|sections\.json$)' || true)
           if [ -n "$other" ]; then
             echo "::error::Other files changed:"; echo "$other"; exit 1
           fi
@@ -172,7 +172,7 @@ jobs:
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
           FEATURES: ${{ steps.check.outputs.features }}
         run: |
-          git add content/features content/demos content/summaries
+          git add content/features content/demos content/summaries content/sections.json
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${APP_SLUG}[bot]@users.noreply.github.com"
           git switch --create "$FEATURE_BRANCH"

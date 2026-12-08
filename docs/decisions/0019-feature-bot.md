@@ -25,9 +25,13 @@ evals, Claude Approvals and PR Steward.
   pages on `code.claude.com` only, write only in `content/features`, `content/demos` and
   `content/summaries`, and run `pnpm -s validate`, `pnpm -s source show` and
   `pnpm -s features check`. No GitHub token exists while it runs.
+- Feature navigation moves from site code to `content/sections.json` (schema `Sections`), so
+  the bot can place a new feature in a section. `pnpm validate` checks that every feature is in
+  exactly one section.
 - `pnpm features check <base>` compares the result with a copy taken before the run. The bot
   may add at most 3 features (`featureBatchSize`) citing only `code.claude.com/docs/en/`, add
-  draft demos for them, link summary items to them, and append doc pages to existing features.
+  draft demos for them, link summary items to them, place them in a section, and append doc
+  pages to existing features.
   Any other change, or a failed `pnpm validate`, drops the whole run.
 - The workflow opens a pull request on `bot/features` whose description holds every new
   page's text (`pnpm features describe`). **Merging it publishes the feature pages.** Demos

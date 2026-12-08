@@ -51,6 +51,7 @@ function content() {
       status: "active",
       events: [{ version: "2.0.14", type: "introduced", note: "n" }],
     },
+    "sections.json": [{ id: "build", label: "Build", blurb: "b", featureIds: ["hooks"] }],
   } as Record<string, unknown>;
 }
 
@@ -99,6 +100,21 @@ describe("validateContent", () => {
     const messages = (await run(files)).map((i) => i.message);
     expect(messages).toContain(`${crashId} links unknown feature nope`);
     expect(messages).toContain("no release 9.9.9");
+  });
+
+  it("places every feature in exactly one section", async () => {
+    const files = content();
+    files["sections.json"] = [
+      { id: "a", label: "A", blurb: "b", featureIds: ["ghost"] },
+      { id: "a", label: "A", blurb: "b", featureIds: [] },
+    ];
+    expect((await run(files)).map((i) => i.message)).toEqual([
+      "section a lists unknown feature ghost",
+      "section a appears twice",
+      "feature hooks is in 0 sections; it needs exactly one",
+    ]);
+    delete files["sections.json"];
+    expect((await run(files))[0]?.message).toMatch(/^can't read/);
   });
 
   it("validates demo rules against inputs", async () => {

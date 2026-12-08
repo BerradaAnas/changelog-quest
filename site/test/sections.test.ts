@@ -6,14 +6,6 @@ const featureIds = readdirSync(new URL("../../content/features/", import.meta.ur
   .filter((f) => f.endsWith(".json"))
   .map((f) => f.replace(/\.json$/, ""));
 
-describe("SECTIONS", () => {
-  it("places every feature in exactly one section", () => {
-    const listed = SECTIONS.flatMap((s) => s.featureIds);
-    expect([...listed].sort()).toEqual([...featureIds].sort());
-    expect(new Set(listed).size).toBe(listed.length);
-  });
-});
-
 describe("placeOf", () => {
   const known = new Set(featureIds);
   it("finds the section and neighbours, across section boundaries", () => {

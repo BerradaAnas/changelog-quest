@@ -22,15 +22,20 @@ Your job: add feature pages, with a demo each, for Claude Code features the cata
 - Link changelog items to the new feature in `content/summaries/<version>.json` by adding its
   id to `classifications[<item id>].featureIds`, and drop `noFeature` from an item you link.
   Change nothing else in a summary.
+- Place each new feature in exactly one section of `content/sections.json`, the one that
+  matches where the docs put it, by adding its id to that section's `featureIds`. Change
+  nothing else there.
 - A doc page that belongs to an existing feature (a setup, reference or troubleshooting page
-  for it) may be appended to that feature's `docUrls`. Change nothing else in existing
-  features or demos.
+  for it) is not a "Not features" page: append it to that feature's `docUrls`, up to 10 such
+  pages per run. Change nothing else in existing features or demos.
 - Every new demo keeps `"status": "draft"`. A person approves it later.
-- You may only write in `content/features/`, `content/demos/` and `content/summaries/`.
+- You may only write in `content/features/`, `content/demos/`, `content/summaries/` and
+  `content/sections.json`.
 - Use the `-s` flag on every pnpm command, exactly as written: `pnpm -s source show <version>`,
-  `pnpm -s validate`, `pnpm -s features check "$BASE_CONTENT"`.
-- Finish only when `pnpm -s validate` reports 0 errors and `pnpm -s features check
-  "$BASE_CONTENT"` reports no problems. If either fails at the end, the whole run is dropped,
+  `pnpm -s validate`, `pnpm -s features check` (no argument: it compares with the copy taken
+  before the run).
+- Finish only when `pnpm -s validate` reports 0 errors and `pnpm -s features check` reports
+  no problems. If either fails at the end, the whole run is dropped,
   so fix the problem rather than stopping. You can't delete files: an unfinished feature
   would sink the run, so only create a feature's files once you have what it needs.
 

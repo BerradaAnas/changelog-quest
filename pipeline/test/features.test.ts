@@ -78,6 +78,7 @@ const base: Content = {
   summaries: [summary],
   features: [feature("old")],
   demos: [demo("old", "approved")],
+  sections: [{ id: "core", label: "Core", blurb: "b", featureIds: ["old"] }],
 };
 
 const withLink = (id: string, featureIds: string[], extra = {}): ReleaseSummary => ({
@@ -134,6 +135,7 @@ describe("checkFeatureRun", () => {
       summaries: [withLink("1.0.0#33333333", ["new"])],
       features: [feature("old", [`${DOCS_PREFIX}old`, `${DOCS_PREFIX}old-setup`]), feature("new")],
       demos: [...base.demos, demo("new")],
+      sections: [{ id: "core", label: "Core", blurb: "b", featureIds: ["new", "old"] }],
     };
     expect(checkFeatureRun(base, after, 3)).toEqual({ errors: [], newFeatures: ["new"] });
   });
@@ -145,11 +147,13 @@ describe("checkFeatureRun", () => {
       summaries: [{ ...summary, title: "Changed" }],
       features: [changed],
       demos: [],
+      sections: [{ id: "core", label: "Renamed", blurb: "b", featureIds: ["old"] }],
     };
     expect(checkFeatureRun(base, after, 3).errors).toEqual([
       "feature old was changed",
       "demo old was removed",
       "summary 1.0.0: only feature links may change",
+      "sections may only gain new features",
     ]);
   });
 

@@ -6,4 +6,5 @@ export * from "./feature.ts";
 export * from "./ops.ts";
 export * from "./progress.ts";
 export * from "./release.ts";
+export * from "./section.ts";
 export * from "./summary.ts";

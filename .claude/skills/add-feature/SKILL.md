@@ -23,6 +23,7 @@ model: sonnet
 5. Link the matching changelog items: in each relevant `content/summaries/<version>.json`, add
    the feature id to the items' `classifications[...].featureIds`. This is the only place
    item-to-feature links live (ADR 0002).
+   For a new feature, also add its id to one section of `content/sections.json`.
 6. If you added an `updated`, `deprecated` or `removed` event and the feature has a demo, set
    the demo's `status` to `draft` and say so (ADR 0007).
 7. Run `pnpm validate`. Warnings about events with no linked items mean step 5 is incomplete.
