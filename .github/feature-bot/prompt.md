@@ -28,9 +28,13 @@ Your job: add feature pages, with a demo each, for Claude Code features the cata
 - A doc page that belongs to an existing feature (a setup, reference or troubleshooting page
   for it) is not a "Not features" page: append it to that feature's `docUrls`, up to 10 such
   pages per run. Change nothing else in existing features or demos.
-- Every new demo keeps `"status": "draft"`. A person approves it later.
-- You may only write in `content/features/`, `content/demos/`, `content/summaries/` and
-  `content/sections.json`.
+- Every new demo keeps `"status": "draft"`. The workflow approves it after its checks, and
+  the person who merges the pull request is the reviewer, so every outcome must match the docs.
+- Append the slugs of listed doc pages that are not a feature of their own and belong to no
+  existing feature (overviews, general guides, references, admin setup) to the end of
+  `content/not-features.json`, at most 40 per run, so they aren't proposed again.
+- You may only write in `content/features/`, `content/demos/`, `content/summaries/`,
+  `content/sections.json` and `content/not-features.json`.
 - Use the `-s` flag on every pnpm command, exactly as written: `pnpm -s source show <version>`,
   `pnpm -s validate`, `pnpm -s features check` (no argument: it compares with the copy taken
   before the run).
@@ -40,6 +44,5 @@ Your job: add feature pages, with a demo each, for Claude Code features the cata
   would sink the run, so only create a feature's files once you have what it needs.
 
 End with a short plain-text report, at most 20 lines: each feature added (id, introduced
-version and why), doc pages appended to existing features, and under "Not features" the slugs
-of listed doc pages you judged not to be a feature of their own (guides, references, setup),
-so a maintainer can add them to `notFeaturePages` in `pipeline/src/config.ts`.
+version and why), doc pages appended to existing features, and pages added to
+`content/not-features.json`.
