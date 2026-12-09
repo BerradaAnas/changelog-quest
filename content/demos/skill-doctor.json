@@ -106,5 +106,5 @@
     "answerIndex": 1,
     "explanation": "Every listed skill adds to context each turn, whether or not Claude uses it."
   },
-  "status": "draft"
+  "status": "approved"
 }
