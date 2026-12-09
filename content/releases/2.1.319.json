@@ -2,10 +2,10 @@
   "version": "2.1.319",
   "publishedAt": "2026-11-06T00:58:56.366Z",
   "dateSource": "npm",
-  "sourceUrl": "https://github.com/anthropics/claude-code/blob/156bf9546ab895101fafb4c28129d286756ea7d9/CHANGELOG.md#21319",
-  "sourceCommit": "156bf9546ab895101fafb4c28129d286756ea7d9",
-  "sourceHash": "a16287616dda1c0c5d6c3dd4b4d04e186a22dd032418b3ad22cf687fb203e8f6",
-  "fetchedAt": "2026-11-15T01:07:44.353Z",
+  "sourceUrl": "https://github.com/anthropics/claude-code/blob/f22c11b67e7ab33cc4efbfb4e9703e0802508e9e/CHANGELOG.md#21319",
+  "sourceCommit": "f22c11b67e7ab33cc4efbfb4e9703e0802508e9e",
+  "sourceHash": "b113ee2696c8b19d3a1d7e7a89c874963d7b1efaaad848b103693900e42ea05d",
+  "fetchedAt": "2026-12-09T20:59:11.277Z",
   "items": [
     {
       "id": "2.1.319#e6fe8a37",
@@ -456,7 +456,7 @@
       "position": 111
     },
     {
-      "id": "2.1.319#a63bf208",
+      "id": "2.1.319#bdb1939a",
       "position": 112
     },
     {

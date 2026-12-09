@@ -1,6 +1,6 @@
 {
   "version": "2.1.319",
-  "sourceHash": "a16287616dda1c0c5d6c3dd4b4d04e186a22dd032418b3ad22cf687fb203e8f6",
+  "sourceHash": "b113ee2696c8b19d3a1d7e7a89c874963d7b1efaaad848b103693900e42ea05d",
   "title": "MCP tasks in the terminal, deny instead of prompting, auto mode changes",
   "headline": "MCP tool calls run as background tasks in the terminal, a new setting denies calls instead of prompting, auto mode tightens behind gateways, and many permission and sandbox gaps are closed.",
   "lines": [
@@ -519,9 +519,9 @@
     },
     {
       "kind": "changed",
-      "text": "--add-dir directories register plugin marketplaces only after their own trust dialog is accepted.",
+      "text": "A directory added with --add-dir only brings in its plugin marketplaces (extraKnownMarketplaces) and, in interactive sessions, its enabledPlugins after you accept that directory's own trust dialog.",
       "covers": [
-        "2.1.319#a63bf208"
+        "2.1.319#bdb1939a"
       ]
     },
     {
@@ -1011,11 +1011,6 @@
         "status-line"
       ]
     },
-    "2.1.319#b4daff08": {
-      "kind": "fixed",
-      "featureIds": [],
-      "minor": true
-    },
     "2.1.319#09480951": {
       "kind": "fixed",
       "featureIds": [
@@ -1041,11 +1036,6 @@
         "checkpointing",
         "sessions"
       ]
-    },
-    "2.1.319#81ad59a4": {
-      "kind": "fixed",
-      "featureIds": [],
-      "minor": true
     },
     "2.1.319#712545fa": {
       "kind": "fixed",
@@ -1235,11 +1225,6 @@
         "cloud-providers"
       ]
     },
-    "2.1.319#fe6375a4": {
-      "kind": "fixed",
-      "featureIds": [],
-      "minor": true
-    },
     "2.1.319#5e9596c6": {
       "kind": "fixed",
       "featureIds": []
@@ -1302,11 +1287,6 @@
         "permissions"
       ]
     },
-    "2.1.319#f120aef2": {
-      "kind": "changed",
-      "featureIds": [],
-      "minor": true
-    },
     "2.1.319#a8ce0a67": {
       "kind": "changed",
       "featureIds": [
@@ -1344,11 +1324,6 @@
         "web"
       ]
     },
-    "2.1.319#d80d6f8d": {
-      "kind": "changed",
-      "featureIds": [],
-      "minor": true
-    },
     "2.1.319#3154cffd": {
       "kind": "changed",
       "featureIds": [
@@ -1384,7 +1359,7 @@
         "permissions"
       ]
     },
-    "2.1.319#a63bf208": {
+    "2.1.319#bdb1939a": {
       "kind": "changed",
       "featureIds": [
         "plugins"
@@ -1570,11 +1545,36 @@
       "featureIds": [
         "slack"
       ]
+    },
+    "2.1.319#f120aef2": {
+      "kind": "changed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.319#d80d6f8d": {
+      "kind": "changed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.319#b4daff08": {
+      "kind": "fixed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.319#81ad59a4": {
+      "kind": "fixed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.319#fe6375a4": {
+      "kind": "fixed",
+      "featureIds": [],
+      "minor": true
     }
   },
   "status": "approved",
   "model": "claude-opus-5-5",
-  "promptVersion": "draft-summary-v1",
-  "generatedAt": "2026-11-22T20:05:00.080Z",
-  "approvedAt": "2026-11-22T20:10:29.000Z"
+  "promptVersion": "draft-summary-v3",
+  "generatedAt": "2026-12-09T21:00:51.355Z",
+  "approvedAt": "2026-12-09T21:02:45.192Z"
 }
