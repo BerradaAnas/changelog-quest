@@ -1,8 +1,16 @@
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { Demo, Feature, Release, ReleaseSummary, type Section, Sections } from "@cq/schemas";
+import {
+  Demo,
+  Feature,
+  NotFeaturePages,
+  Release,
+  ReleaseSummary,
+  type Section,
+  Sections,
+} from "@cq/schemas";
 import type { z } from "zod";
 import { config } from "./config.ts";
 import { readCollection } from "./content.ts";
@@ -19,6 +27,7 @@ export interface Content {
   features: Feature[];
   demos: Demo[];
   sections: Section[];
+  notFeatures: string[];
 }
 
 export interface Addition {
@@ -103,6 +112,9 @@ function canonical(value: unknown): string {
   );
 }
 
+/** Most doc pages a run may add to content/not-features.json. */
+export const NOT_FEATURES_PER_RUN = 40;
+
 export interface RunCheck {
   errors: string[];
   newFeatures: string[];
@@ -111,7 +123,8 @@ export interface RunCheck {
 /**
  * Compares content before and after a feature bot run. The bot may only add features (at most
  * `limit`, documented on code.claude.com), add draft demos for them, link summary items to
- * them, place them in a section, and add doc pages to existing features. Anything else is an
+ * them, place them in a section, add doc pages to existing features, and list pages that
+ * aren't features. Anything else is an
  * error, and the workflow then drops the run.
  */
 export function checkFeatureRun(before: Content, after: Content, limit: number): RunCheck {
@@ -204,6 +217,16 @@ export function checkFeatureRun(before: Content, after: Content, limit: number):
     if (!versions.has(v)) errors.push(`summary ${v} was removed`);
   }
 
+  // The list of pages that aren't features may only grow, a little at a time.
+  const grown = after.notFeatures.slice(before.notFeatures.length);
+  if (before.notFeatures.some((slug, n) => after.notFeatures[n] !== slug)) {
+    errors.push("not-features.json may only gain entries at its end");
+  } else if (grown.length > NOT_FEATURES_PER_RUN) {
+    errors.push(
+      `${grown.length} pages added to not-features.json; at most ${NOT_FEATURES_PER_RUN}`,
+    );
+  }
+
   // Sections may only gain the new features.
   const withoutNew = after.sections.map((s) => ({
     ...s,
@@ -239,7 +262,12 @@ export function describeFeature(feature: Feature, demo?: Demo): string {
   if (demo) {
     lines.push(
       "",
-      `**Demo (draft):** ${demo.title}: ${demo.rules.length} scripted outcome(s), ${demo.kind} input.`,
+      `**Demo:** ${demo.title} (${demo.kind}): ${demo.intro}`,
+      ...demo.rules.map(
+        (r) =>
+          `- ${r.when.map((w) => w.equals ?? `/${w.matches}/`).join(" + ")} → **${r.show.title}** (${r.show.outcome}): ${r.show.detail}`,
+      ),
+      `- Quiz: ${demo.quiz.question} → ${demo.quiz.options[demo.quiz.answerIndex] ?? "?"}`,
     );
   }
   return lines.join("\n");
@@ -261,6 +289,9 @@ async function loadContent(root: string): Promise<Content> {
     features: await parse("features", Feature),
     demos: await parse("demos", Demo),
     sections: Sections.parse(JSON.parse(await readFile(join(root, "sections.json"), "utf8"))),
+    notFeatures: NotFeaturePages.parse(
+      JSON.parse(await readFile(join(root, "not-features.json"), "utf8")),
+    ),
   };
 }
 
@@ -283,8 +314,8 @@ async function main() {
     for (const a of list) console.log(`${a.version}  ${a.itemId}`);
     console.log(`${list.length} added item(s) link no feature`);
   } else if (command === "uncovered") {
-    const { features } = await loadContent(root);
-    const list = uncoveredPages(await fetchDocPages(), features, config.notFeaturePages);
+    const { features, notFeatures } = await loadContent(root);
+    const list = uncoveredPages(await fetchDocPages(), features, notFeatures);
     for (const p of list) console.log(`${p.url}  ${p.title}`);
     console.log(`${list.length} doc page(s) no feature cites`);
   } else if (command === "check" && (args[0] ?? process.env.BASE_CONTENT)) {
@@ -297,6 +328,14 @@ async function main() {
     for (const e of result.errors) console.log(`✗ ${e}`);
     console.log(`new features: ${result.newFeatures.join(" ") || "none"}`);
     if (result.errors.length > 0) process.exitCode = 1;
+  } else if (command === "approve-demos" && args.length > 0) {
+    // The workflow's step after its checks: merging the pull request is the approval (ADR 0020).
+    for (const id of args) {
+      const path = join(root, "demos", `${id}.json`);
+      const demo = Demo.parse(JSON.parse(await readFile(path, "utf8")));
+      await writeFile(path, `${JSON.stringify({ ...demo, status: "approved" }, null, 2)}\n`);
+      console.log(`${id}: demo approved`);
+    }
   } else if (command === "describe" && args.length > 0) {
     const { features, demos } = await loadContent(root);
     const parts = args.map((id) => {
@@ -310,7 +349,7 @@ async function main() {
     console.log(parts.join("\n\n"));
   } else {
     console.error(
-      "usage: pnpm features pending | uncovered | check [base content dir] | describe <feature id...>",
+      "usage: pnpm features pending | uncovered | check [base content dir] | approve-demos <feature id...> | describe <feature id...>",
     );
     process.exitCode = 2;
   }

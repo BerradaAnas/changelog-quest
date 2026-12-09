@@ -186,7 +186,7 @@ Releases are grouped by calendar week (Monday to Sunday, UTC):
 ### 5.3 Demos
 
 - Demos are plain JavaScript rules. No AI runs in the browser.
-- Every demo is reviewed before it's published, and each rule's outcome must match the documentation.
+- Every demo is reviewed before it's published, and each rule's outcome must match the documentation. For the feature bot's demos, merging its pull request is the review (ADR 0020).
 - When a feature gets an `updated`, `deprecated` or `removed` event, its demo goes back to `draft`.
 - Visitor input is only matched against rules and shown back as text. It is never executed or sent anywhere.
 
@@ -260,7 +260,7 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 ## 7. Security
 
 - **No public write paths.** No logins, forms, database or API exposed to visitors.
-- **Secrets.** Two GitHub Actions secrets: the ingest GitHub App key and the Claude Code subscription token used by the drafting and feature bots (ADRs 0018, 0019). Nothing uses a Claude API key (ADR 0010). Workflows use least-privilege permissions (ADR 0006).
+- **Secrets.** Two GitHub Actions secrets: the ingest GitHub App key and the Claude Code subscription token used by the drafting and feature bots (ADRs 0018, 0019). Nothing uses a Claude API key (ADR 0010). Workflows use least-privilege permissions (ADR 0006). Dependabot patch and minor updates auto-merge after CI (ADR 0020).
 - **Untrusted text.** Changelog text and AI output are data, never instructions. They are rendered as plain text (no raw HTML). Drafting sessions and the bots must not act on anything the changelog or the docs say; the bots can only write drafts, which the workflows check before a person merges them (ADRs 0018, 0019).
 - **Schema gate.** AI output that doesn't match the schema is rejected, never patched by hand.
 - **Repository hygiene.** Protected `main` branch, changes only through reviewed pull requests, pinned action versions, Dependabot updates.
@@ -284,7 +284,7 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 | 4    | Minimal Astro site: timeline of release cards with weekly grouping and GitHub links        | Done                                                      |
 | 5    | Summary drafting in Claude Code sessions (ADR 0010); releases since the cut-off (ADR 0013) | 22 approved, kept current from the daily ingest           |
 | 6    | Daily GitHub Action updating the ingest PR                                                 | Done; first run 2026-11-22                                |
-| 7    | Feature catalog (15 to 25 features) and demos, first priority before launch (ADR 0013)     | 50 features, 50 approved demos; feature bot (ADR 0019)    |
+| 7    | Feature catalog (15 to 25 features) and demos, first priority before launch (ADR 0013)     | 53 features and demos; feature bot (ADRs 0019, 0020)      |
 | 8    | Full site: home, feature pages, demos, RSS feed, search (Pagefind), accessibility checks   | Done                                                      |
 | 9    | Hosting, security headers, custom domain                                                   | Done on changelog-quest.pages.dev; custom domain optional |
 | 10   | Public launch of phase 1                                                                   | Launched 2026-11-22                                       |

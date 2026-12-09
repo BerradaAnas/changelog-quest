@@ -32,6 +32,13 @@ export const Feature = z
   });
 export type Feature = z.infer<typeof Feature>;
 
+/**
+ * content/not-features.json — slugs of doc pages reviewed as not being a feature of their own
+ * (guides, references, setup). The feature bot never proposes them (ADRs 0019, 0020).
+ */
+export const NotFeaturePages = z.array(Slug);
+export type NotFeaturePages = z.infer<typeof NotFeaturePages>;
+
 /** Derived: the version a feature was introduced in. */
 export function introducedIn(feature: Feature): string {
   const event = feature.events.find((e) => e.type === "introduced");

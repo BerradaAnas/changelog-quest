@@ -8,6 +8,7 @@ import {
   Feature,
   IngestRun,
   type Issue,
+  NotFeaturePages,
   outcomePlaceholders,
   Release,
   ReleaseSummary,
@@ -177,6 +178,24 @@ export async function validateContent(root: string): Promise<FileIssue[]> {
         const n = placed.get(id) ?? 0;
         if (n !== 1) sections.error(`feature ${id} is in ${n} sections; it needs exactly one`);
       }
+    }
+  }
+
+  // Doc pages reviewed as not being features (ADR 0020). Optional file.
+  const notFeatures = at("not-features.json");
+  let notFeatureData: unknown;
+  try {
+    notFeatureData = JSON.parse(await readFile(join(root, "not-features.json"), "utf8"));
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") notFeatures.error(`can't read: ${e}`);
+  }
+  if (notFeatureData !== undefined) {
+    const parsed = NotFeaturePages.safeParse(notFeatureData);
+    if (!parsed.success) {
+      for (const i of parsed.error.issues)
+        notFeatures.error(`${i.path.join(".") || "(root)"}: ${i.message}`);
+    } else if (new Set(parsed.data).size !== parsed.data.length) {
+      notFeatures.error("a page is listed twice");
     }
   }
 

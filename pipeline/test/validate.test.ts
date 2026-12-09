@@ -117,6 +117,14 @@ describe("validateContent", () => {
     expect((await run(files))[0]?.message).toMatch(/^can't read/);
   });
 
+  it("checks the list of pages that aren't features", async () => {
+    const files = content();
+    files["not-features.json"] = ["guide", "guide"];
+    expect((await run(files)).map((i) => i.message)).toEqual(["a page is listed twice"]);
+    files["not-features.json"] = ["Not A Slug"];
+    expect(await run(files)).toHaveLength(1);
+  });
+
   it("validates demo rules against inputs", async () => {
     const files = content();
     files["demos/hooks.json"] = {

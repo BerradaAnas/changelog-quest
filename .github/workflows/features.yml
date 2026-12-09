@@ -1,9 +1,10 @@
 name: Features
 
 # Daily search for Claude Code features with no page (ADR 0019). Claude Code drafts up to
-# three feature pages with draft demos and opens one pull request on bot/features; merging it
-# publishes the pages, and the demos stay drafts until approved. Skipped while that pull
-# request is open. Uses the same GitHub App and CLAUDE_CODE_OAUTH_TOKEN as the ingest workflow.
+# three feature pages with demos and opens one pull request on bot/features. The workflow
+# approves the demos after its checks, so merging the pull request publishes pages and demos
+# (ADR 0020). Skipped while that pull request is open; a failed run is retried the next day.
+# Uses the same GitHub App and CLAUDE_CODE_OAUTH_TOKEN as the ingest workflow.
 
 on:
   schedule:
@@ -100,6 +101,7 @@ jobs:
               "Write($ws/content/features/**)" "Edit($ws/content/features/**)" \
               "Write($ws/content/demos/**)" "Edit($ws/content/demos/**)" \
               "Edit($ws/content/summaries/**)" "Edit($ws/content/sections.json)" \
+              "Edit($ws/content/not-features.json)" \
               "Bash(pnpm -s source show:*)" "Bash(pnpm -s validate)" \
               "Bash(pnpm -s features check)" \
             --disallowedTools "WebSearch" "NotebookEdit" "Agent" "Skill" \
@@ -112,7 +114,7 @@ jobs:
           BASE_CONTENT: ${{ runner.temp }}/base-content
         run: |
           # Only these folders may have changed: anything else means the bot overstepped.
-          other=$(git status --porcelain --untracked-files=all | grep -vE ' content/((features|demos|summaries)/|sections\.json$)' || true)
+          other=$(git status --porcelain --untracked-files=all | grep -vE ' content/((features|demos|summaries)/|(sections|not-features)\.json$)' || true)
           if [ -n "$other" ]; then
             echo "::error::Other files changed:"; echo "$other"; exit 1
           fi
@@ -122,6 +124,10 @@ jobs:
           pnpm features check "$BASE_CONTENT" | tee "$RUNNER_TEMP/check.txt"
           pnpm validate
           features=$(sed -n 's/^new features: //p' "$RUNNER_TEMP/check.txt" | sed 's/^none$//')
+          # Merging the pull request is the approval (ADR 0020).
+          demos=""
+          for f in $features; do [ -f "content/demos/$f.json" ] && demos="$demos $f"; done
+          if [ -n "$demos" ]; then pnpm features approve-demos $demos; pnpm validate; fi
           echo "features=$features" >> "$GITHUB_OUTPUT"
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Drop the drafts if a check failed
@@ -140,9 +146,8 @@ jobs:
           {
             echo "Feature pages drafted by the feature bot (ADR 0019) from the Claude Code docs."
             echo
-            echo "**Merging this pull request publishes the pages: read them first.** Demos stay"
-            echo "drafts until approved in a session. Edit the files on this branch, or close the"
-            echo "pull request, to stop a page going live."
+            echo "**Merging this pull request publishes the pages and their demos: read them first**"
+            echo "(ADR 0020). Edit the files on this branch, or close the pull request, to stop them."
             echo
             if [ -n "$FEATURES" ]; then pnpm -s features describe $FEATURES; echo; fi
             echo "#### Files"
@@ -172,11 +177,11 @@ jobs:
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
           FEATURES: ${{ steps.check.outputs.features }}
         run: |
-          git add content/features content/demos content/summaries content/sections.json
+          git add content/features content/demos content/summaries content/sections.json content/not-features.json
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${APP_SLUG}[bot]@users.noreply.github.com"
           git switch --create "$FEATURE_BRANCH"
-          title="Add feature pages: ${FEATURES:-doc links only}"
+          title="Add feature pages: ${FEATURES:-doc links and skip list only}"
           git commit --message "$title" --message "Drafted by the feature bot (ADR 0019)."
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$FEATURE_BRANCH"
           gh pr create --base main --head "$FEATURE_BRANCH" \

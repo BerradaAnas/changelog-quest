@@ -16,9 +16,9 @@ Node scripts that write and check `content/`. Run with `tsx`, no build.
   `draft` summary file from a session's compact draft (ADR 0010); `approve` and `describe` serve
   the drafting bot (ADR 0018). Nothing here calls an API.
 - `pnpm features` (`src/features.ts`) serves the feature bot (ADR 0019): `pending` and
-  `uncovered` list candidates, `check <base>` limits what a run may change, `describe` writes
-  the pull request text. `notFeaturePages` in `config.ts` lists doc pages reviewed as not
-  being features.
+  `uncovered` list candidates, `check <base>` limits what a run may change, `approve-demos` runs
+  after the workflow's checks (ADR 0020), `describe` writes the pull request text.
+  `content/not-features.json` lists doc pages reviewed as not being features.
 - Upstream wording is read at run time (`src/source.ts`) and must never be written to
   `content/`, logs committed to the repo, or fixtures (ADR 0008). `toRelease()` keeps only the
   hash and item ids.

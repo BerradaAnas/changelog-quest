@@ -24,11 +24,16 @@ docs pages or added changelog items have no feature page, it opens one pull requ
 `bot/features` with up to three new feature pages and draft demos. It waits while that pull
 request is open.
 
-Each time: read the pages in the description and check them against the linked docs, edit or
-close if needed, then merge. Merging publishes the pages. The demos stay drafts: approve them
-in a session ("approve the demos for ...", `write-demo` skill). If the bot's report lists pages
-under "Not features", add the ones you agree with to `notFeaturePages` in
-`pipeline/src/config.ts` so they stop coming back.
+Each time: read the pages and demo outcomes in the description and check them against the
+linked docs, edit or close if needed, then merge. Merging publishes the pages and their demos
+(ADR 0020). Doc pages the bot judged not to be features are appended to
+`content/not-features.json`; remove one there if it should be proposed again.
+
+## Routine (ADR 0020)
+
+Merge the "Ingest new and changed releases" and "Add feature pages" pull requests after reading
+them. Dependabot patch and minor updates merge themselves once CI passes; major updates wait
+for you. Failed bot runs are retried the next day. No session is needed for upkeep.
 
 To ask for a specific feature: Actions > Features > Run workflow, and type it in "requests".
 

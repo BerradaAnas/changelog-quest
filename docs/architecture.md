@@ -24,7 +24,7 @@ npm registry publish dates ──────────┼─▶ pipeline: par
                                      │
 Claude Code (bot or session) ───────┼─▶ pnpm summaries write ─▶ content/summaries/<v>.json (draft)
                                      │   bot only: checks, then pnpm summaries approve (ADR 0018)
-code.claude.com docs ────────────────┼─▶ feature bot ─▶ content/features, demos (draft) (ADR 0019)
+code.claude.com docs ────────────────┼─▶ feature bot ─▶ content/features, demos (ADRs 0019, 0020)
                                      │   pnpm features check, pnpm validate
                                      │
 human (PR review, merge) ────────────┴─▶ summaries approved, content/features, content/demos
@@ -35,14 +35,15 @@ human (PR review, merge) ────────────┴─▶ summaries
 
 ## Content files
 
-| File                               | Schema           | Written by                        | Notes                                                   |
-| ---------------------------------- | ---------------- | --------------------------------- | ------------------------------------------------------- |
-| `content/releases/<version>.json`  | `Release`        | pipeline only                     | Includes its `items`. Never hand-edited.                |
-| `content/summaries/<version>.json` | `ReleaseSummary` | bot or session draft, human edits | Holds `classifications`: the only item -> feature link. |
-| `content/features/<id>.json`       | `Feature`        | session or feature bot, human     | Includes `events`. Bot drafts: ADR 0019.                |
-| `content/demos/<featureId>.json`   | `Demo`           | session or feature bot, human     | At most one per feature. Bot demos stay draft.          |
-| `content/runs/<date>.json`         | `IngestRun`      | pipeline                          | Only when something changed or failed.                  |
-| `content/sections.json`            | `Sections`       | session or feature bot, human     | Feature navigation; every feature in exactly one.       |
+| File                               | Schema            | Written by                        | Notes                                                   |
+| ---------------------------------- | ----------------- | --------------------------------- | ------------------------------------------------------- |
+| `content/releases/<version>.json`  | `Release`         | pipeline only                     | Includes its `items`. Never hand-edited.                |
+| `content/summaries/<version>.json` | `ReleaseSummary`  | bot or session draft, human edits | Holds `classifications`: the only item -> feature link. |
+| `content/features/<id>.json`       | `Feature`         | session or feature bot, human     | Includes `events`. Bot drafts: ADR 0019.                |
+| `content/demos/<featureId>.json`   | `Demo`            | session or feature bot, human     | At most one per feature. Bot demos: merge approves.     |
+| `content/runs/<date>.json`         | `IngestRun`       | pipeline                          | Only when something changed or failed.                  |
+| `content/sections.json`            | `Sections`        | session or feature bot, human     | Feature navigation; every feature in exactly one.       |
+| `content/not-features.json`        | `NotFeaturePages` | feature bot or human              | Doc pages the feature bot skips (ADR 0020).             |
 
 File names must equal the entity key; the validator enforces it.
 
