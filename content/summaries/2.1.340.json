@@ -1,0 +1,818 @@
+{
+  "version": "2.1.340",
+  "sourceHash": "41d8da971932a0ae6f314d5cc283653a6b82fdd52d06f550f8667c8023543ad1",
+  "title": "Locked effort level, Vertex Google sign-in, stricter accept edits mode",
+  "headline": "Admins can lock the effort level, Vertex organizations can sign in with Google, accept edits mode now asks before mv, and many hangs, crashes and lost-message bugs are fixed.",
+  "lines": [
+    {
+      "kind": "added",
+      "text": "Admins can pin the effort level for the whole organization with the lockedEffortLevel managed setting.",
+      "covers": [
+        "2.1.340#c8433684"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "Organizations on Vertex AI managed in the Enterprise Admin Console can sign in through Google in /login, which replaces personal gcloud credentials.",
+      "covers": [
+        "2.1.340#696ba9a1"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "You now get a warning if a plugin set up by your organization fails to install, or if claude -p can't save its transcript.",
+      "covers": [
+        "2.1.340#0f9970d2"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "Gateway: the new managed.require_loaded_settings option rejects requests from clients that haven't loaded the organization's settings, audit events now record sign-ins plus each request's IP address and user agent, and startup warns about four settings (chatTabEnabled among them) that Claude Desktop drops on December 17, 2026.",
+      "covers": [
+        "2.1.340#30c1d2c4",
+        "2.1.340#6b690a3f",
+        "2.1.340#d77e358d"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Crashes: Intel (x64) Linux containers on Apple silicon Macs, an invalid value in ~/.claude.json, and a NODE_OPTIONS containing --inspect no longer stop Claude Code.",
+      "covers": [
+        "2.1.340#c55c78f0",
+        "2.1.340#8879d0e7",
+        "2.1.340#56d80908"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Resuming a conversation after Claude Code was killed mid-response keeps all its messages.",
+      "covers": [
+        "2.1.340#36e81fc4"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "An unresponsive git no longer freezes Claude Code when you quit, resume or work in a worktree.",
+      "covers": [
+        "2.1.340#48d2fe10"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Two quick pastes in a row both arrive, and some non-English characters are no longer garbled.",
+      "covers": [
+        "2.1.340#7aecf4c3"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Remote Control: something you type at startup isn't treated as your reply to its question, and messages Claude hadn't read yet survive Claude Code closing or restarting.",
+      "covers": [
+        "2.1.340#ee2357a5",
+        "2.1.340#6f5dd4d2"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Computer use is available right after you sign in, without a restart.",
+      "covers": [
+        "2.1.340#3b316eaf"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Code Mode: questions and permission prompts stay open until you answer, your messages aren't held back while a background agent works, and slow file reads or edits get up to 5 minutes instead of stopping after 20 seconds.",
+      "covers": [
+        "2.1.340#0b35fdc1",
+        "2.1.340#d3d40c4f"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "With telemetry off, an API error no longer leaves a long wait with a blank screen.",
+      "covers": [
+        "2.1.340#5a124a6b"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Auto mode stops refusing many actions after one of your hooks changed them.",
+      "covers": [
+        "2.1.340#32420d48"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "MCP: a slow remote server no longer leaves its tools unavailable, a malformed reply no longer hangs the call, and results with many images arrive whole.",
+      "covers": [
+        "2.1.340#711eff6d"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "HTTP hooks pointing at localhost work on every computer, and in the desktop app SessionStart hook output still reaches Claude after you edit an earlier message.",
+      "covers": [
+        "2.1.340#4c1b7df6"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Artifacts can be published after /clear, a rewind or a fork, open after an account switch, and are no longer reported missing when they exist.",
+      "covers": [
+        "2.1.340#cb5ee321"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Desktop app: pkill or kill run by Claude no longer crashes the app or ends its own session, side chats and forks aren't told running background commands stopped, and /goal clear works while Claude is busy.",
+      "covers": [
+        "2.1.340#efaa1f8b",
+        "2.1.340#f3eddf69",
+        "2.1.340#fbcc57bc"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "When a grep or diff gets killed, Claude no longer reads that as no matches or as differing files.",
+      "covers": [
+        "2.1.340#70d142f4"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "In a cloud session, Esc stops only the current turn and leaves background agents running.",
+      "covers": [
+        "2.1.340#e119dec3"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Where an organization enables the security-guidance plugin, you can message a running subagent again.",
+      "covers": [
+        "2.1.340#f5567667"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Plugins that the 2.1.339 update switched off stay on.",
+      "covers": [
+        "2.1.340#fbcfce3f"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "claude respawn --all doesn't rerun shell commands that already ran, and finished background sessions move to the new version after an update.",
+      "covers": [
+        "2.1.340#77bb6f3f"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Ctrl+C and Ctrl+D work again at prompts such as the Chrome and Remote Control questions.",
+      "covers": [
+        "2.1.340#4bfa414e"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "A typo in maxEffortLevel or forceLoginMethod in managed settings now produces a warning instead of being silently skipped.",
+      "covers": [
+        "2.1.340#12849e86"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Organizations on Bedrock, Vertex or Foundry managed in the Enterprise Admin Console can use /logout.",
+      "covers": [
+        "2.1.340#3e03d84b"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Workflows no longer halt with a \"bad file descriptor\" error.",
+      "covers": [
+        "2.1.340#9d299836"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Showing a long file or notebook cell in a very narrow window no longer freezes the terminal.",
+      "covers": [
+        "2.1.340#79c04395"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Windows: local Python MCP servers whose tools launch another program, such as Git, no longer hang, and commands on an unreachable network drive or over SSH stop when you stop them.",
+      "covers": [
+        "2.1.340#73213c34",
+        "2.1.340#01068781"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Diffs of small edits to very large files are faster, and on Windows each session uses about a quarter less memory, with hooks starting sooner on Bedrock, Vertex and Foundry.",
+      "covers": [
+        "2.1.340#2be3313a",
+        "2.1.340#8240be38"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "When nobody answers Claude's request to open a web page in a cloud scheduled task, it searches for the page instead.",
+      "covers": [
+        "2.1.340#12686e07"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Moving files with mv is no longer automatic in accept edits mode: you get a prompt every time, so unattended runs (headless, background, scheduled) using that mode must add a rule like Bash(mv *).",
+      "covers": [
+        "2.1.340#19986e11"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "In auto mode, an allow rule no longer overrides the safety check for MCP tools that drive a browser or simulator (Playwright clicks, for example): if the check objects, the action is stopped.",
+      "covers": [
+        "2.1.340#5c17ea6a"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "On macOS 15 and later, computer use runs in the background so you can keep working on your Mac; the old way is a /config choice under \"How Claude uses the apps you allow\".",
+      "covers": [
+        "2.1.340#16b86102"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Sign-in: an expired Team or Enterprise login usually stops Claude Code instead of falling back to a saved Console login, and Remote Control stops when the computer switches accounts, with the desktop app leaving out earlier messages from the other account.",
+      "covers": [
+        "2.1.340#e8875515",
+        "2.1.340#2a8af1b3"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Plugins: for third-party marketplaces, most listing edits only reach you with a new version or a reinstall, and downloads fail if git can't apply an insteadOf rewrite from your git template.",
+      "covers": [
+        "2.1.340#a95ee99c",
+        "2.1.340#ab6c6ab6"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Project and plugin skills, commands and agents whose frontmatter exceeds 64 KB are skipped, and /status shows which file.",
+      "covers": [
+        "2.1.340#bed86e78"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Esc also cancels a workflow you asked to resume while Claude was busy.",
+      "covers": [
+        "2.1.340#87baebbb"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Windows: Bash now handles backslashes the way Git Bash does, so review skills and instructions that use doubled backslashes.",
+      "covers": [
+        "2.1.340#a6215f02"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Self-hosted runner (breaking): sessions take their cloud provider and sign-in command from managed-settings.json and bill your cloud account, so remove unwanted entries before updating; the orchestrator also cleans up its --debug-dir files on exit.",
+      "covers": [
+        "2.1.340#fa87f018",
+        "2.1.340#c6646d77"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "VS Code: typing and clicks in the chat panel aren't lost, shortcuts no longer hit the open file after you answer a prompt, deleted sessions leave the list, Web sessions load, and suggested tasks start in their session's mode.",
+      "covers": [
+        "2.1.340#5df1d843",
+        "2.1.340#ff053b8e",
+        "2.1.340#3a02a132"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "VS Code: lower memory use in long sessions with no brief freeze when a very long one opens, and a quicker first start after installing on macOS 14 or later.",
+      "covers": [
+        "2.1.340#45390eb1",
+        "2.1.340#dac33198"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "Claude Code on the web: some cloud sessions stream the output of more commands as they run.",
+      "covers": [
+        "2.1.340#e5d20ff3"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Claude Code on the web: Claude stays stopped after you press Stop, long command output and files in sessions with no repository open, and /output-style works in cloud and Remote Control sessions.",
+      "covers": [
+        "2.1.340#b62e0d87",
+        "2.1.340#335639b5",
+        "2.1.340#becaf3e6"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Scheduled tasks on draft pull requests run reliably, one-time tasks appear on the Scheduled tasks page while running, and tasks blocked by a missing GitHub connection usually say so.",
+      "covers": [
+        "2.1.340#45802561",
+        "2.1.340#ac534847"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Claude Code on the web: open files usually refresh while Claude is still editing them, a message can carry more images, and archiving an idle session with running background tasks usually skips the confirmation and may stop them.",
+      "covers": [
+        "2.1.340#5127517b",
+        "2.1.340#b8c1bd9d",
+        "2.1.340#7e70510e"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Remote Control: a session waiting for an answer only your computer can give now says so (needs v2.1.326 or later), Open in Terminal and /teleport give a command that opens the right session, and claude.ai/code shows real costs for terminal sessions and lets you expand unchanged lines.",
+      "covers": [
+        "2.1.340#f16b5456",
+        "2.1.340#8f47b79f",
+        "2.1.340#693fd8c7"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "Claude Tag: on Enterprise plans the Compliance API logs, with Slack IDs, the first time Claude is added to or used in a Slack channel.",
+      "covers": [
+        "2.1.340#79852e7b"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Claude Tag: most new Slack threads skip rerunning the environment's setup script, so Claude starts sooner, and channels' GitHub repositories work in environments with limited network access.",
+      "covers": [
+        "2.1.340#4be52552",
+        "2.1.340#3f3e6641"
+      ]
+    }
+  ],
+  "classifications": {
+    "2.1.340#c8433684": {
+      "kind": "added",
+      "featureIds": [
+        "settings",
+        "models"
+      ]
+    },
+    "2.1.340#696ba9a1": {
+      "kind": "added",
+      "featureIds": [
+        "cloud-providers"
+      ]
+    },
+    "2.1.340#0f9970d2": {
+      "kind": "added",
+      "featureIds": [
+        "plugins",
+        "headless"
+      ]
+    },
+    "2.1.340#30c1d2c4": {
+      "kind": "added",
+      "featureIds": [
+        "cloud-providers",
+        "desktop"
+      ]
+    },
+    "2.1.340#6b690a3f": {
+      "kind": "added",
+      "featureIds": [
+        "cloud-providers",
+        "desktop"
+      ]
+    },
+    "2.1.340#d77e358d": {
+      "kind": "added",
+      "featureIds": [
+        "cloud-providers",
+        "desktop"
+      ]
+    },
+    "2.1.340#c55c78f0": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#8879d0e7": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#56d80908": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#36e81fc4": {
+      "kind": "fixed",
+      "featureIds": [
+        "sessions"
+      ]
+    },
+    "2.1.340#48d2fe10": {
+      "kind": "fixed",
+      "featureIds": [
+        "worktrees"
+      ]
+    },
+    "2.1.340#7aecf4c3": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#ee2357a5": {
+      "kind": "fixed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.340#6f5dd4d2": {
+      "kind": "fixed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.340#3b316eaf": {
+      "kind": "fixed",
+      "featureIds": [
+        "computer-use"
+      ]
+    },
+    "2.1.340#0b35fdc1": {
+      "kind": "fixed",
+      "featureIds": [
+        "code-mode"
+      ]
+    },
+    "2.1.340#d3d40c4f": {
+      "kind": "fixed",
+      "featureIds": [
+        "code-mode"
+      ]
+    },
+    "2.1.340#5a124a6b": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#32420d48": {
+      "kind": "fixed",
+      "featureIds": [
+        "auto-mode",
+        "hooks"
+      ]
+    },
+    "2.1.340#711eff6d": {
+      "kind": "fixed",
+      "featureIds": [
+        "mcp"
+      ]
+    },
+    "2.1.340#4c1b7df6": {
+      "kind": "fixed",
+      "featureIds": [
+        "hooks",
+        "desktop"
+      ]
+    },
+    "2.1.340#cb5ee321": {
+      "kind": "fixed",
+      "featureIds": [
+        "artifacts"
+      ]
+    },
+    "2.1.340#efaa1f8b": {
+      "kind": "fixed",
+      "featureIds": [
+        "desktop",
+        "goal"
+      ]
+    },
+    "2.1.340#f3eddf69": {
+      "kind": "fixed",
+      "featureIds": [
+        "desktop",
+        "goal"
+      ]
+    },
+    "2.1.340#fbcc57bc": {
+      "kind": "fixed",
+      "featureIds": [
+        "desktop",
+        "goal"
+      ]
+    },
+    "2.1.340#70d142f4": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#e119dec3": {
+      "kind": "fixed",
+      "featureIds": [
+        "web",
+        "sub-agents"
+      ]
+    },
+    "2.1.340#f5567667": {
+      "kind": "fixed",
+      "featureIds": [
+        "sub-agents",
+        "plugins"
+      ]
+    },
+    "2.1.340#fbcfce3f": {
+      "kind": "fixed",
+      "featureIds": [
+        "plugins"
+      ]
+    },
+    "2.1.340#77bb6f3f": {
+      "kind": "fixed",
+      "featureIds": [
+        "agent-view"
+      ]
+    },
+    "2.1.340#4bfa414e": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#12849e86": {
+      "kind": "fixed",
+      "featureIds": [
+        "settings"
+      ]
+    },
+    "2.1.340#3e03d84b": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-providers"
+      ]
+    },
+    "2.1.340#9d299836": {
+      "kind": "fixed",
+      "featureIds": [
+        "workflows"
+      ]
+    },
+    "2.1.340#79c04395": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.340#73213c34": {
+      "kind": "fixed",
+      "featureIds": [
+        "mcp"
+      ]
+    },
+    "2.1.340#01068781": {
+      "kind": "fixed",
+      "featureIds": [
+        "mcp"
+      ]
+    },
+    "2.1.340#2be3313a": {
+      "kind": "changed",
+      "featureIds": []
+    },
+    "2.1.340#8240be38": {
+      "kind": "changed",
+      "featureIds": []
+    },
+    "2.1.340#12686e07": {
+      "kind": "changed",
+      "featureIds": [
+        "cloud-scheduled-tasks"
+      ]
+    },
+    "2.1.340#19986e11": {
+      "kind": "changed",
+      "featureIds": [
+        "permissions"
+      ]
+    },
+    "2.1.340#5c17ea6a": {
+      "kind": "changed",
+      "featureIds": [
+        "auto-mode",
+        "mcp"
+      ]
+    },
+    "2.1.340#16b86102": {
+      "kind": "changed",
+      "featureIds": [
+        "computer-use"
+      ]
+    },
+    "2.1.340#e8875515": {
+      "kind": "changed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.340#2a8af1b3": {
+      "kind": "changed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.340#a95ee99c": {
+      "kind": "changed",
+      "featureIds": [
+        "plugins"
+      ]
+    },
+    "2.1.340#ab6c6ab6": {
+      "kind": "changed",
+      "featureIds": [
+        "plugins"
+      ]
+    },
+    "2.1.340#bed86e78": {
+      "kind": "changed",
+      "featureIds": [
+        "skills",
+        "plugins",
+        "sub-agents"
+      ]
+    },
+    "2.1.340#87baebbb": {
+      "kind": "changed",
+      "featureIds": [
+        "workflows"
+      ]
+    },
+    "2.1.340#a6215f02": {
+      "kind": "changed",
+      "featureIds": []
+    },
+    "2.1.340#fa87f018": {
+      "kind": "changed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.340#c6646d77": {
+      "kind": "changed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.340#5df1d843": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.340#ff053b8e": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.340#3a02a132": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.340#45390eb1": {
+      "kind": "changed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.340#dac33198": {
+      "kind": "changed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.340#e5d20ff3": {
+      "kind": "added",
+      "featureIds": [
+        "web"
+      ]
+    },
+    "2.1.340#b62e0d87": {
+      "kind": "fixed",
+      "featureIds": [
+        "web",
+        "output-styles"
+      ]
+    },
+    "2.1.340#335639b5": {
+      "kind": "fixed",
+      "featureIds": [
+        "web",
+        "output-styles"
+      ]
+    },
+    "2.1.340#becaf3e6": {
+      "kind": "fixed",
+      "featureIds": [
+        "web",
+        "output-styles"
+      ]
+    },
+    "2.1.340#45802561": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-scheduled-tasks"
+      ]
+    },
+    "2.1.340#ac534847": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-scheduled-tasks"
+      ]
+    },
+    "2.1.340#5127517b": {
+      "kind": "changed",
+      "featureIds": [
+        "web"
+      ]
+    },
+    "2.1.340#b8c1bd9d": {
+      "kind": "changed",
+      "featureIds": [
+        "web"
+      ]
+    },
+    "2.1.340#7e70510e": {
+      "kind": "changed",
+      "featureIds": [
+        "web"
+      ]
+    },
+    "2.1.340#f16b5456": {
+      "kind": "fixed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.340#8f47b79f": {
+      "kind": "fixed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.340#693fd8c7": {
+      "kind": "fixed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.340#79852e7b": {
+      "kind": "added",
+      "featureIds": [
+        "slack"
+      ]
+    },
+    "2.1.340#4be52552": {
+      "kind": "fixed",
+      "featureIds": [
+        "slack"
+      ]
+    },
+    "2.1.340#3f3e6641": {
+      "kind": "fixed",
+      "featureIds": [
+        "slack"
+      ]
+    },
+    "2.1.340#47560ba4": {
+      "kind": "changed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.340#ca134658": {
+      "kind": "changed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.340#17719755": {
+      "kind": "fixed",
+      "featureIds": [],
+      "minor": true
+    }
+  },
+  "status": "approved",
+  "model": "claude-opus-5-5",
+  "promptVersion": "draft-summary-v3",
+  "generatedAt": "2026-12-09T21:02:34.502Z",
+  "approvedAt": "2026-12-09T21:02:45.192Z"
+}
