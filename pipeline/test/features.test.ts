@@ -79,6 +79,7 @@ const base: Content = {
   features: [feature("old")],
   demos: [demo("old", "approved")],
   sections: [{ id: "core", label: "Core", blurb: "b", featureIds: ["old"] }],
+  notFeatures: ["guide"],
 };
 
 const withLink = (id: string, featureIds: string[], extra = {}): ReleaseSummary => ({
@@ -136,6 +137,7 @@ describe("checkFeatureRun", () => {
       features: [feature("old", [`${DOCS_PREFIX}old`, `${DOCS_PREFIX}old-setup`]), feature("new")],
       demos: [...base.demos, demo("new")],
       sections: [{ id: "core", label: "Core", blurb: "b", featureIds: ["new", "old"] }],
+      notFeatures: ["guide", "reference"],
     };
     expect(checkFeatureRun(base, after, 3)).toEqual({ errors: [], newFeatures: ["new"] });
   });
@@ -148,11 +150,13 @@ describe("checkFeatureRun", () => {
       features: [changed],
       demos: [],
       sections: [{ id: "core", label: "Renamed", blurb: "b", featureIds: ["old"] }],
+      notFeatures: [],
     };
     expect(checkFeatureRun(base, after, 3).errors).toEqual([
       "feature old was changed",
       "demo old was removed",
       "summary 1.0.0: only feature links may change",
+      "not-features.json may only gain entries at its end",
       "sections may only gain new features",
     ]);
   });
@@ -204,6 +208,8 @@ describe("describeFeature", () => {
     expect(md).toContain("- **Faster:** Less waiting.");
     expect(md).toContain("1. Do this.");
     expect(md).toContain("- 1.0.0 introduced: Added it.");
-    expect(md).toContain("**Demo (draft):** Try it");
+    expect(md).toContain("**Demo:** Try it (choose): Pick one.");
+    expect(md).toContain("- a → **A** (success): Picked a.");
+    expect(md).toContain("- Quiz: Which? → a");
   });
 });

@@ -1,6 +1,6 @@
 # 0019. A feature bot drafts missing feature pages from the docs
 
-Status: Accepted
+Status: Accepted (demo approval and skip list changed by 0020)
 Date: 2026-12-08
 
 ## Context
@@ -19,7 +19,8 @@ evals, Claude Approvals and PR Steward.
 - Candidates come from `pnpm features pending` (added items that link no feature, ADR 0017)
   and `pnpm features uncovered`: top-level pages of the docs index
   (`code.claude.com/docs/llms.txt`) that no feature lists in `docUrls`, minus the pages
-  reviewed as not being features (`notFeaturePages` in `pipeline/src/config.ts`).
+  reviewed as not being features (`notFeaturePages` in `pipeline/src/config.ts`, moved to
+  `content/not-features.json` by ADR 0020).
 - Claude Code (same pinned version, model and subscription token as ADR 0018) follows the
   `add-feature` and `write-demo` skills with `.github/feature-bot/prompt.md`. It may fetch
   pages on `code.claude.com` only, write only in `content/features`, `content/demos` and
