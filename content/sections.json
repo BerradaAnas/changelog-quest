@@ -40,7 +40,9 @@
       "worktrees",
       "mcp",
       "skills",
+      "skill-doctor",
       "artifacts",
+      "design",
       "hooks",
       "channels",
       "loop",
@@ -56,7 +58,8 @@
     "blurb": "Package and share extensions, or change Claude Code itself.",
     "featureIds": [
       "plugins",
-      "mods"
+      "mods",
+      "plugin-evals"
     ]
   },
   {
