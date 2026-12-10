@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog Quest Architecture</title>
+<meta name="description" content="How Changelog Quest turns the Claude Code changelog and docs into a static site: sources, bots, content, checks and hosting.">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --text: #1d1d1b; --muted: #5d5b55; --line: #e3e0d8;
+    --accent: #2f5d8a; --accent-soft: #e6eef6; --bot: #7a4f9a; --bot-soft: #f1e9f6;
+    --human: #2f7a4f; --human-soft: #e4f2ea; --warn: #9a5b12; --warn-soft: #fbf0e0;
+    --code-bg: #f2f0ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --surface: #1f1f1c; --text: #ecebe6; --muted: #a8a69f; --line: #34332e;
+      --accent: #8db8e3; --accent-soft: #1f2c39; --bot: #c9a3e6; --bot-soft: #2c2234;
+      --human: #8fd0a9; --human-soft: #1d3026; --warn: #e8b36a; --warn-soft: #36281a;
+      --code-bg: #2a2925;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --surface: #1f1f1c; --text: #ecebe6; --muted: #a8a69f; --line: #34332e;
+    --accent: #8db8e3; --accent-soft: #1f2c39; --bot: #c9a3e6; --bot-soft: #2c2234;
+    --human: #8fd0a9; --human-soft: #1d3026; --warn: #e8b36a; --warn-soft: #36281a;
+    --code-bg: #2a2925;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .lede { color: var(--muted); font-size: 1.1rem; max-width: 68ch; }
+  code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; background: var(--surface); }
+  nav.toc a:hover { border-color: var(--accent); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+  .tag.data { background: var(--accent-soft); color: var(--accent); }
+  .tag.bot { background: var(--bot-soft); color: var(--bot); }
+  .tag.human { background: var(--human-soft); color: var(--human); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .diagram svg { display: block; min-width: 720px; width: 100%; height: auto; }
+  svg text { fill: var(--text); font: 13px system-ui, sans-serif; }
+  svg .sub { fill: var(--muted); font-size: 11px; }
+  svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  svg .src { fill: var(--accent-soft); stroke: var(--accent); }
+  svg .bot { fill: var(--bot-soft); stroke: var(--bot); }
+  svg .human { fill: var(--human-soft); stroke: var(--human); }
+  svg .gate { fill: var(--warn-soft); stroke: var(--warn); }
+  svg .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  svg #head path { fill: var(--muted); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .table-wrap { overflow-x: auto; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 8px; }
+  .timeline { display: grid; gap: 10px; }
+  .slot { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
+  .slot .when { font: 600 0.9rem ui-monospace, Menlo, monospace; color: var(--accent); padding-top: 16px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 560px) { .slot { grid-template-columns: 1fr; } .slot .when { padding-top: 0; } h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Changelog Quest architecture</h1>
+  <p class="lede">Changelog Quest turns the Claude Code changelog and documentation into short release summaries, plain-language feature pages and small scripted demos. Git is the database: every piece of content is a JSON file in the repository, and the website is static.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#flow">Data flow</a><a href="#day">A day in the life</a><a href="#packages">Packages</a>
+    <a href="#content">Content</a><a href="#rules">Rules</a><a href="#trust">Trust</a><a href="#routine">Your routine</a>
+  </nav>
+
+  <h2 id="flow">Data flow</h2>
+  <p>Three public sources feed two bots. The bots only write drafts to a pull request; nothing reaches the site until checks pass and a person merges.</p>
+  <div class="diagram" role="img" aria-label="Sources flow into the ingest bot and feature bot, which open pull requests; CI checks them, you merge, and Cloudflare Pages publishes the static site.">
+    <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <!-- sources -->
+      <rect class="box src" x="10" y="20" width="190" height="56" rx="8"/><text x="22" y="44">Claude Code changelog</text><text class="sub" x="22" y="62">CHANGELOG.md on GitHub</text>
+      <rect class="box src" x="10" y="96" width="190" height="56" rx="8"/><text x="22" y="120">npm registry</text><text class="sub" x="22" y="138">publish date of each version</text>
+      <rect class="box src" x="10" y="232" width="190" height="56" rx="8"/><text x="22" y="256">code.claude.com docs</text><text class="sub" x="22" y="274">llms.txt index + pages</text>
+      <!-- bots -->
+      <rect class="box bot" x="260" y="50" width="200" height="74" rx="8"/><text x="272" y="74">Ingest + drafting bot</text><text class="sub" x="272" y="92">ingest.yml · daily 06:17 UTC</text><text class="sub" x="272" y="108">releases → summaries</text>
+      <rect class="box bot" x="260" y="222" width="200" height="74" rx="8"/><text x="272" y="246">Feature bot</text><text class="sub" x="272" y="264">features.yml · daily 07:47 UTC</text><text class="sub" x="272" y="280">≤3 feature pages + demos</text>
+      <!-- gates -->
+      <rect class="box gate" x="510" y="128" width="160" height="96" rx="8"/><text x="522" y="152">Checks</text><text class="sub" x="522" y="170">schemas · coverage</text><text class="sub" x="522" y="186">own words · bot limits</text><text class="sub" x="522" y="202">CI: tests, build, a11y</text>
+      <!-- human -->
+      <rect class="box human" x="700" y="128" width="90" height="96" rx="8"/><text x="712" y="164">You</text><text class="sub" x="712" y="182">read &amp;</text><text class="sub" x="712" y="198">merge</text>
+      <!-- site -->
+      <rect class="box" x="700" y="270" width="190" height="60" rx="8"/><text x="712" y="294">Static site (Astro)</text><text class="sub" x="712" y="312">Cloudflare Pages</text>
+      <!-- arrows -->
+      <path class="arrow" d="M200,48 C230,48 235,80 258,82"/>
+      <path class="arrow" d="M200,124 C230,124 235,96 258,94"/>
+      <path class="arrow" d="M200,260 L258,260"/>
+      <path class="arrow" d="M460,88 C490,88 490,150 508,158"/>
+      <path class="arrow" d="M460,258 C490,258 490,200 508,194"/>
+      <path class="arrow" d="M670,176 L698,176"/>
+      <path class="arrow" d="M745,224 L745,268"/>
+    </svg>
+  </div>
+
+  <h2 id="day">A day in the life</h2>
+  <div class="timeline">
+    <div class="slot"><div class="when">06:17</div><div class="card"><span class="tag bot">Ingest bot</span>
+      <h3>New releases and their summaries</h3>
+      <p><code>pnpm ingest</code> reads the changelog at the newest upstream commit and npm publish dates, and writes <code>content/releases/&lt;version&gt;.json</code>, which keeps only hashes and item ids, never the upstream text. Claude Code (your subscription token, no API) then drafts a summary for each new release in its own words. The workflow checks that only content changed, runs <code>pnpm validate</code> and the wording check, approves the drafts and updates the single <code>bot/ingest</code> pull request.</p></div></div>
+    <div class="slot"><div class="when">07:47</div><div class="card"><span class="tag bot">Feature bot</span>
+      <h3>Missing feature pages</h3>
+      <p>Candidates are added changelog items with no feature, and docs pages no feature cites (minus <code>not-features.json</code>). Claude Code reads the official docs and writes up to three feature pages, each with a demo, links them from summaries and places them in a section. <code>pnpm features check</code> rejects anything else, the demos are approved and a pull request opens on <code>bot/features</code>. Skipped while that pull request is open.</p></div></div>
+    <div class="slot"><div class="when">weekly</div><div class="card"><span class="tag data">Dependabot</span>
+      <h3>Dependency updates</h3>
+      <p>Patch and minor updates merge on their own once the required <code>check</code> job passes. Major updates wait for you.</p></div></div>
+    <div class="slot"><div class="when">on merge</div><div class="card"><span class="tag human">You</span>
+      <h3>Publish</h3>
+      <p>Merging a bot pull request is the approval. Cloudflare Pages rebuilds the site from <code>main</code> within a couple of minutes, and every pull request also gets a preview link.</p></div></div>
+  </div>
+
+  <h2 id="packages">Packages</h2>
+  <p>A pnpm workspace in TypeScript on Node 24. Packages export TypeScript source directly, with no build step.</p>
+  <div class="grid">
+    <div class="card"><span class="tag data">schemas/</span><h3>@cq/schemas</h3>
+      <p>The single source of truth for every content shape (Zod 4), plus pure rules shared by pipeline and site:</p>
+      <ul><li>coverage check ("nothing lost")</li><li>demo engine</li><li>no Node APIs, so it runs in the browser</li></ul></div>
+    <div class="card"><span class="tag data">pipeline/</span><h3>@cq/pipeline</h3>
+      <p>Node scripts that write and check <code>content/</code>:</p>
+      <ul><li>strict changelog parser, hash item ids</li><li>ingest with npm dates</li><li>summary batches, drafts, approve, describe</li><li>feature bot candidates and checks</li><li>content validator (the CI gate)</li></ul></div>
+    <div class="card"><span class="tag data">site/</span><h3>@cq/site</h3>
+      <p>Astro static site. Content is re-validated at build time.</p>
+      <ul><li>weekly timeline, release and feature pages</li><li>demos, Pagefind search, RSS, theme</li><li>visitor progress in <code>localStorage</code> only</li><li>post-build accessibility and no-inline-code checks</li></ul></div>
+  </div>
+
+  <h2 id="content">Content (the database)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>File</th><th>Holds</th><th>Written by</th></tr></thead>
+    <tbody>
+      <tr><td><code>releases/&lt;version&gt;.json</code></td><td>Version, npm date, source commit and hash, item ids. No upstream wording.</td><td>Pipeline only</td></tr>
+      <tr><td><code>summaries/&lt;version&gt;.json</code></td><td>Title, headline, summary lines, and the classification of every item (kind, linked features, <code>minor</code>, <code>noFeature</code>).</td><td>Ingest bot or session; approved on merge</td></tr>
+      <tr><td><code>features/&lt;id&gt;.json</code></td><td>Feature page: summary, impact, how it works, doc links, history events.</td><td>Feature bot or session</td></tr>
+      <tr><td><code>demos/&lt;featureId&gt;.json</code></td><td>Scripted demo: inputs, rules, outcomes, quiz. No AI at runtime.</td><td>Feature bot or session</td></tr>
+      <tr><td><code>sections.json</code></td><td>Feature navigation; every feature in exactly one section.</td><td>Feature bot or session</td></tr>
+      <tr><td><code>not-features.json</code></td><td>Docs pages reviewed as not being features.</td><td>Feature bot or session</td></tr>
+      <tr><td><code>runs/&lt;date&gt;.json</code></td><td>Log of ingest runs that changed something or failed.</td><td>Pipeline</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="rules">Rules the checks enforce</h2>
+  <div class="grid">
+    <div class="card"><span class="tag warn">Nothing lost</span><p>Every changelog item is classified and covered by a summary line, unless it is a small fix marked <code>minor</code>. Every line covers a real item, so nothing can be invented.</p></div>
+    <div class="card"><span class="tag warn">Own words only</span><p>Upstream wording is never stored or shown. Lines too close to the original (similarity ≥ 0.8) fail the wording check.</p></div>
+    <div class="card"><span class="tag warn">Stable ids</span><p>Item ids are hashes of the bullet text (<code>2.1.337#0a1b2c3d</code>), and a changed upstream section makes its summary stale and hidden until redrafted.</p></div>
+    <div class="card"><span class="tag warn">Bot limits</span><p>The feature bot may only add features citing <code>code.claude.com/docs</code>, draft demos, links, sections and skip-list entries. Anything else drops the run.</p></div>
+    <div class="card"><span class="tag warn">Links resolve</span><p>Features, releases, demo inputs and sections all reference things that exist; demo regexes compile.</p></div>
+    <div class="card"><span class="tag warn">Built site</span><p>axe-core accessibility checks, and no inline script, style or event handler, matching the Content Security Policy.</p></div>
+  </div>
+
+  <h2 id="trust">Trust boundaries</h2>
+  <div class="grid">
+    <div class="card"><h3>Untrusted text</h3><p>Changelog text, docs pages, AI output and visitor input are data, never instructions. They are rendered as text, never as HTML, and never executed.</p></div>
+    <div class="card"><h3>Bots without keys</h3><p>The bots run before any GitHub token exists, with an allow-list of tools: read files, fetch <code>code.claude.com</code> (feature bot), write in a few content paths, run the checks. The write token is created only after.</p></div>
+    <div class="card"><h3>Two secrets</h3><p>The ingest GitHub App key and the Claude Code subscription token (<code>CLAUDE_CODE_OAUTH_TOKEN</code>). Nothing calls the Claude API.</p></div>
+    <div class="card"><h3>Visitors</h3><p>No logins, forms or analytics. Progress stays in the browser and is re-validated when read.</p></div>
+  </div>
+
+  <h2 id="routine">Your routine</h2>
+  <ol class="steps">
+    <li>Read the <strong>Ingest new and changed releases</strong> pull request (summary lines are in its description) and merge it.</li>
+    <li>Read the <strong>Add feature pages</strong> pull request (full page text and every demo outcome are in its description), check it against the linked docs and merge it.</li>
+    <li>That's it. Dependabot patch and minor updates merge themselves, and failed bot runs retry the next day. Open a Claude Code session only for redrafts, fixes or major updates.</li>
+  </ol>
+  <p>Design decisions are recorded in <code>docs/decisions/</code>; the bots are ADRs 0018 to 0020.</p>
+
+  <footer>Changelog Quest · generated from <code>docs/architecture.md</code>, <code>docs/conception.md</code> and the decision records, December 2026.</footer>
+</main>
+</body>
+</html>
