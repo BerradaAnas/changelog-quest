@@ -105,6 +105,8 @@ jobs:
               "Bash(pnpm -s source show:*)" "Bash(pnpm -s validate)" \
               "Bash(pnpm -s features check)" \
             --disallowedTools "WebSearch" "NotebookEdit" "Agent" "Skill" \
+              "Read(//proc/**)" "Read(//sys/**)" "Read(//home/runner/.claude/**)" \
+              "Read(//home/runner/.config/**)" "Read(//home/runner/work/_temp/**)" \
             | tee "$RUNNER_TEMP/feature-report.txt"
       - name: Check the drafts
         id: check
@@ -161,6 +163,18 @@ jobs:
             echo '```'
           } > "$body"
           cat "$body"
+      # The subscription token must never reach the repository or the pull request text, even
+      # if the model were tricked into writing it: refuse to publish if it appears anywhere.
+      - name: Check for leaked secrets
+        if: steps.check.outputs.changed == 'true'
+        env:
+          SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          files="content $RUNNER_TEMP/pr-body.md"
+          if { [ -n "$SECRET" ] && grep -rqF -- "$SECRET" $files; } || grep -rqE 'sk-ant-[A-Za-z0-9_-]{8,}' $files; then
+            echo "::error::A secret appeared in the bot's output; nothing is published."
+            exit 1
+          fi
       # The write token is created only now, after the bot has finished.
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         if: steps.check.outputs.changed == 'true'

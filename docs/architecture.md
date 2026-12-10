@@ -76,6 +76,10 @@ none). The palette's contrast is tested in `site/test/contrast.test.ts`.
   `content/summaries`; `pnpm features check` rejects anything beyond new features, draft demos,
   links to them and extra doc pages for existing features.
 - The ingest GitHub App key exists only as an Actions secret. Nothing calls the Claude API.
+- `CLAUDE_CODE_OAUTH_TOKEN` is only given to the drafting steps of the two scheduled or manual
+  workflows, never to pull request workflows, so forks and outside pull requests can't reach it.
+  The bots can't read process memory, `/proc` or the runner's config, and a final step refuses
+  to publish if the token (or any `sk-ant-` key) appears in content or the pull request text.
 - Visitors never write anything; progress stays in `localStorage` and is re-validated when read.
 - Demo input is matched against rules and shown with `textContent`; search excerpts are parsed
   in an inert document and only `<mark>` is kept.
