@@ -36,5 +36,10 @@
   "tools-reference",
   "interactive-mode",
   "glossary",
-  "legal-and-compliance"
+  "legal-and-compliance",
+  "agents",
+  "large-codebases",
+  "network-config",
+  "corporate-launcher",
+  "sandbox-environments"
 ]
