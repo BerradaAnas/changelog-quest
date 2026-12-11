@@ -1,0 +1,45 @@
+{
+  "id": "ship",
+  "name": "/ship and /steward",
+  "area": "core",
+  "summary": "Hand a finished change to Claude and it opens the pull request, reviews it, and keeps working on feedback until it's ready for you to merge.",
+  "what": "Type /ship in a terminal session when your change is done. Claude Code can commit and push your work and open a GitHub pull request under your name, then reviews it with /code-review. After that a watch starts: from your session, Claude keeps an eye on the pull request, fixes failing checks and conflicts, and answers reviewers. When the pull request is ready, you merge it. /steward skips the first steps and starts the watch on a pull request that's already open.",
+  "impact": [
+    {
+      "title": "From change to pull request in one step",
+      "detail": "No separate commit, push and pull request steps for a simple change."
+    },
+    {
+      "title": "Feedback handled while you move on",
+      "detail": "Failing checks, merge conflicts and review comments are worked on during the watch."
+    },
+    {
+      "title": "You keep the merge",
+      "detail": "When Claude acts on its own during a watch, Claude Code blocks commands that would merge, approve, turn on auto-merge or force-push."
+    },
+    {
+      "title": "Guarded against obvious slips",
+      "detail": "/ship won't commit a file whose name suggests a secret, such as .env, in a repository that isn't public."
+    }
+  ],
+  "howItWorks": [
+    "Needs Claude Code v2.1.330 or later, run in a terminal in your local clone, plus a signed-in GitHub CLI for repositories on GitHub.",
+    "Type /ship: it opens a pull request if your branch has none, then reviews the change.",
+    "The watch then pushes fixes and replies on the pull request, and ends when it's merged or closed, after seven days, or when you type /ship stop.",
+    "Type /steward to start a watch on your own open pull request without a review.",
+    "Use auto mode to let it work unattended; in bypassPermissions mode no watch starts.",
+    "Admins can turn both commands off through skillOverrides in managed settings."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/ship-command",
+    "https://code.claude.com/docs/en/ship-command-troubleshooting"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.330",
+      "type": "introduced",
+      "note": "Added the /ship and /steward commands."
+    }
+  ]
+}
