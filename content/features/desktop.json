@@ -25,7 +25,10 @@
     "Review changes in the diff view and open a pull request from the app."
   ],
   "docUrls": [
-    "https://code.claude.com/docs/en/desktop"
+    "https://code.claude.com/docs/en/desktop",
+    "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+    "https://code.claude.com/docs/en/desktop-linux",
+    "https://code.claude.com/docs/en/desktop-wsl"
   ],
   "status": "active",
   "events": [

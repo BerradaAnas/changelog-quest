@@ -25,7 +25,9 @@
     "Runners take flags such as --capacity for how many sessions they run."
   ],
   "docUrls": [
-    "https://code.claude.com/docs/en/self-hosted-environments"
+    "https://code.claude.com/docs/en/self-hosted-environments",
+    "https://code.claude.com/docs/en/self-hosted-environments-quickstart",
+    "https://code.claude.com/docs/en/self-hosted-environments-reference"
   ],
   "status": "active",
   "events": [

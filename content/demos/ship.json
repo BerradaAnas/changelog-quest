@@ -1,0 +1,174 @@
+{
+  "featureId": "ship",
+  "title": "What does /ship do with your change?",
+  "intro": "Pick where your work stands and see what /ship does in a private GitHub repository.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "state",
+      "label": "Your change",
+      "options": [
+        "Finished, uncommitted, on a feature branch",
+        "Includes a new .env file",
+        "Already in my open pull request, skip the review",
+        "Session is in bypassPermissions mode",
+        "A watch is running and I want it to end"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "state",
+          "equals": "Finished, uncommitted, on a feature branch"
+        }
+      ],
+      "show": {
+        "title": "Pull request opened, review, then a watch",
+        "detail": "/ship commits your work, pushes the branch and opens the pull request as you. Claude reviews the change, then keeps working on checks and comments until you merge.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/ship",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Commits, pushes and opens the pull request; press Esc within a few seconds to cancel."
+          },
+          {
+            "who": "Claude",
+            "text": "Reviews the change with /code-review."
+          },
+          {
+            "who": "Claude",
+            "text": "Watches the pull request: fixes failing checks and answers reviewers."
+          },
+          {
+            "who": "You",
+            "text": "Merge when it's ready."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "state",
+          "equals": "Includes a new .env file"
+        }
+      ],
+      "show": {
+        "title": "Nothing committed or pushed",
+        "detail": "The file's name suggests it may hold secrets, so in a repository that isn't public /ship leaves the commit to you. Set the file aside, then run /ship again.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/ship",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "By its name, this file may hold secrets."
+          },
+          {
+            "who": "You",
+            "text": "git stash push -u -- .env",
+            "code": true
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "state",
+          "equals": "Already in my open pull request, skip the review"
+        }
+      ],
+      "show": {
+        "title": "Use /steward instead",
+        "detail": "/steward starts the watch right away on your own open pull request, with its branch checked out, and skips the review.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/steward",
+            "code": true
+          },
+          {
+            "who": "Claude",
+            "text": "Starts watching the pull request for checks, conflicts and comments."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "state",
+          "equals": "Session is in bypassPermissions mode"
+        }
+      ],
+      "show": {
+        "title": "No watch starts",
+        "detail": "A watch won't run in bypassPermissions mode. Switch to another mode, such as auto mode for unattended work, then type /steward.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "Shift+Tab to change the permission mode",
+            "code": true
+          },
+          {
+            "who": "You",
+            "text": "/steward",
+            "code": true
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "state",
+          "equals": "A watch is running and I want it to end"
+        }
+      ],
+      "show": {
+        "title": "Watch stopped",
+        "detail": "Type /ship stop in the session that runs it. If Claude is mid-turn, the watch ends when that turn does; press Esc to stop the turn too.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/ship stop",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Stopped watching the pull request."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the listed cases. Choose one to see what happens."
+  },
+  "quiz": {
+    "question": "After /ship has opened your pull request and the watch says it's ready, who merges it?",
+    "options": [
+      "Claude merges it automatically",
+      "You do",
+      "GitHub merges it as soon as the review ends"
+    ],
+    "answerIndex": 1,
+    "explanation": "When Claude acts on its own during a watch, Claude Code blocks merge, approve, auto-merge and force-push commands; you merge the pull request yourself."
+  },
+  "status": "approved"
+}

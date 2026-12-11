@@ -9,7 +9,8 @@
       "context",
       "checkpointing",
       "plan-mode",
-      "code-review"
+      "code-review",
+      "ship"
     ]
   },
   {

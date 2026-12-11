@@ -28,7 +28,12 @@
   "docUrls": [
     "https://code.claude.com/docs/en/code-review-local",
     "https://code.claude.com/docs/en/ultrareview",
-    "https://code.claude.com/docs/en/code-review"
+    "https://code.claude.com/docs/en/code-review",
+    "https://code.claude.com/docs/en/code-review-setup",
+    "https://code.claude.com/docs/en/code-review-customize",
+    "https://code.claude.com/docs/en/code-review-pull-requests",
+    "https://code.claude.com/docs/en/code-review-costs",
+    "https://code.claude.com/docs/en/code-review-troubleshooting"
   ],
   "status": "active",
   "events": [
