@@ -25,7 +25,12 @@
     "Works on macOS, Linux and WSL2; on Linux it needs bubblewrap and socat.",
     "Claude's own file tools, hooks and local MCP servers run outside the sandbox, so keep permission rules for them."
   ],
-  "docUrls": ["https://code.claude.com/docs/en/sandboxing"],
+  "docUrls": [
+    "https://code.claude.com/docs/en/sandboxing",
+    "https://code.claude.com/docs/en/sandbox-setup",
+    "https://code.claude.com/docs/en/sandbox-reference",
+    "https://code.claude.com/docs/en/sandbox-troubleshooting"
+  ],
   "status": "active",
   "events": [
     {
