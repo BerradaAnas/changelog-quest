@@ -1,0 +1,180 @@
+{
+  "featureId": "pr-steward",
+  "title": "What does PR Steward do next?",
+  "intro": "PR Steward is on for your repository and watching your pull request. Pick what just happened and see how it responds, with its default instructions.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "event",
+      "label": "What happened on the pull request",
+      "options": [
+        "A test of code I changed fails",
+        "The base branch now conflicts with mine",
+        "A reviewer asks to rename a function",
+        "A reviewer asks to redesign the whole module",
+        "Everything passes and is approved",
+        "I comment @claude stop"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "event",
+          "equals": "A test of code I changed fails"
+        }
+      ],
+      "show": {
+        "title": "Fix pushed",
+        "detail": "The failure is in code the pull request touches, so PR Steward looks for the cause, commits a fix to your branch and explains it in a progress comment that names the commit to revert if you disagree.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "PR Steward",
+            "text": "Adds the claude-pr-steward-is-working label and says what it plans to do."
+          },
+          {
+            "who": "PR Steward",
+            "text": "Pushes a commit by Claude <noreply@anthropic.com>."
+          },
+          {
+            "who": "PR Steward",
+            "text": "Comments what changed and how to undo it, then keeps watching."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "event",
+          "equals": "The base branch now conflicts with mine"
+        }
+      ],
+      "show": {
+        "title": "Base branch merged in",
+        "detail": "By default PR Steward merges the base branch into yours when there is a conflict and tries to resolve it, then pushes the result.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "PR Steward",
+            "text": "Merges the base branch and resolves the conflicts."
+          },
+          {
+            "who": "PR Steward",
+            "text": "Pushes the merge and posts a progress comment."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "event",
+          "equals": "A reviewer asks to rename a function"
+        }
+      ],
+      "show": {
+        "title": "Change pushed, thread resolved",
+        "detail": "Small, specific review requests are within its defaults: it makes the change, pushes it and resolves the thread.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Reviewer",
+            "text": "Please rename this function."
+          },
+          {
+            "who": "PR Steward",
+            "text": "Pushes the rename and replies on the thread."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "event",
+          "equals": "A reviewer asks to redesign the whole module"
+        }
+      ],
+      "show": {
+        "title": "Reply only, no push",
+        "detail": "For large or design-level requests it replies instead of pushing, and leaves the thread open, unless the reviewer says exactly which change to make.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Reviewer",
+            "text": "This module should be restructured."
+          },
+          {
+            "who": "PR Steward",
+            "text": "Replies on the thread and leaves the decision to you."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "event",
+          "equals": "Everything passes and is approved"
+        }
+      ],
+      "show": {
+        "title": "No merge from PR Steward",
+        "detail": "PR Steward is designed not to approve or merge pull requests. You, or whoever your branch rules allow, merge it.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "PR Steward",
+            "text": "Keeps watching; it doesn't merge."
+          },
+          {
+            "who": "You",
+            "text": "Merge the pull request."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "event",
+          "equals": "I comment @claude stop"
+        }
+      ],
+      "show": {
+        "title": "PR Steward stopped",
+        "detail": "It removes its labels and confirms in a comment. It stays stopped when you push or comment later; comment @claude steward or add the label again to restart it.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "You",
+            "text": "@claude stop",
+            "code": true
+          },
+          {
+            "who": "PR Steward",
+            "text": "Removes the claude-pr-steward-watching label and confirms."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the listed cases. Choose one to see what PR Steward does."
+  },
+  "quiz": {
+    "question": "Which of these does PR Steward never do on a pull request?",
+    "options": [
+      "Push a fix for a failing check",
+      "Merge the pull request",
+      "Reply to a review comment"
+    ],
+    "answerIndex": 1,
+    "explanation": "PR Steward fixes checks, conflicts and review feedback, but it is designed not to approve or merge. Branch protection decides what merges."
+  },
+  "status": "approved"
+}

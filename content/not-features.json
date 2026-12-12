@@ -41,5 +41,9 @@
   "large-codebases",
   "network-config",
   "corporate-launcher",
-  "sandbox-environments"
+  "sandbox-environments",
+  "github-enterprise-server",
+  "managed-settings",
+  "server-managed-settings",
+  "managed-mcp"
 ]

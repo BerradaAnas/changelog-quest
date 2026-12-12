@@ -10,7 +10,9 @@
       "checkpointing",
       "plan-mode",
       "code-review",
-      "ship"
+      "ship",
+      "pr-steward",
+      "approvals"
     ]
   },
   {
