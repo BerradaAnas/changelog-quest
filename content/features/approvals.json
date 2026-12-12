@@ -1,0 +1,46 @@
+{
+  "id": "approvals",
+  "name": "Claude Approvals",
+  "area": "anywhere",
+  "summary": "A GitHub pull request check that follows a policy file you write to say how many people must approve a change, and where Claude may approve.",
+  "what": "Claude Approvals is a Claude Ship agent in public beta for Team and Enterprise organizations. You commit a policy at .claude/approvals.yml with rules that match paths: risky code can need two people, routine files fewer, and a rule can let Claude approve, for example once Code Review passes. On each pull request a check named Claude Approvals reports what is still missing, and Claude comments with the reasons. The check only blocks a merge once you enforce the policy and make it a required check in GitHub.",
+  "impact": [
+    {
+      "title": "Review effort where it matters",
+      "detail": "Ask for more approvals on sensitive paths and fewer on low-risk ones."
+    },
+    {
+      "title": "A clear next step",
+      "detail": "The check's title says who or what the pull request is waiting for."
+    },
+    {
+      "title": "Try it safely first",
+      "detail": "Observe mode shows what the policy would decide without blocking anything."
+    }
+  ],
+  "howItWorks": [
+    "Install the Claude GitHub App and merge a policy file at .claude/approvals.yml on the default branch, starting with mode: observe.",
+    "Each rule names paths and a verdict: seats sets how many people approve, and claude: comments or claude: approves sets whether Claude may approve.",
+    "Rules can add conditions on facts about the pull request or on classifiers, such as claude/code_review; list it under advisory to keep automatic reviews.",
+    "Read the Claude Approvals check title, do what it asks, and comment @claude approvals rerun to evaluate the latest commit again.",
+    "When observe mode matches your reviewers, delete the mode line to enforce the policy and require the check in GitHub.",
+    "With Claude Code v2.1.331 or later, /claude-approvals can write or change the policy file for you."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/approvals",
+    "https://code.claude.com/docs/en/approvals-setup",
+    "https://code.claude.com/docs/en/approvals-pull-requests",
+    "https://code.claude.com/docs/en/approvals-github-rules",
+    "https://code.claude.com/docs/en/approvals-policy",
+    "https://code.claude.com/docs/en/approvals-classifiers",
+    "https://code.claude.com/docs/en/approvals-troubleshooting"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.331",
+      "type": "introduced",
+      "note": "No changelog entry names Claude Approvals; its /claude-approvals command needs Claude Code 2.1.331 or later."
+    }
+  ]
+}

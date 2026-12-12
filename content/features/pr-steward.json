@@ -1,0 +1,48 @@
+{
+  "id": "pr-steward",
+  "name": "PR Steward",
+  "area": "anywhere",
+  "summary": "An agent that looks after your team's open GitHub pull requests, pushing fixes for failing checks, merge conflicts and review comments.",
+  "what": "PR Steward is one of the Claude Ship agents for Team and Enterprise organizations, in public beta. Once an Owner turns it on for a repository, it watches pull requests from a cloud session: when a check fails in code the pull request touches, a conflict appears, or a reviewer asks for a small change, it commits a fix to the branch and says what it did in a comment. It never approves or merges; your branch rules decide that. Unlike the /steward command, which runs in your own session, it acts as the Claude GitHub App and bills the organization.",
+  "impact": [
+    {
+      "title": "Move on after opening a pull request",
+      "detail": "Routine follow-up work such as a broken test, a conflict with the base branch or a requested rename gets picked up without you."
+    },
+    {
+      "title": "Easy to stop or undo",
+      "detail": "Remove its label or comment @claude stop, and every push names the commits to revert."
+    },
+    {
+      "title": "Merging stays with people",
+      "detail": "It is designed not to approve or merge, so the approvals your branch rules require still apply."
+    },
+    {
+      "title": "Tunable per person and per repository",
+      "detail": "Each developer can limit it in their settings, and a repository can give it house rules in a skill file."
+    }
+  ],
+  "howItWorks": [
+    "An Owner adds the repository under Organization settings > Claude Ship, sets a spend limit and picks when it starts: Manual (@claude steward), On, On (including drafts) or Off.",
+    "It starts on an eligible pull request, or when someone with write access comments @claude steward or adds the claude-pr-steward-watching label; it skips forks and pull requests opened by bots.",
+    "While it works, it pushes commits as Claude <noreply@anthropic.com> and posts progress comments; larger or design-level review requests get a reply instead of a push.",
+    "Start a comment with @claude to steer it on one pull request, or save rules for everyone in .claude/skills/steward/SKILL.md.",
+    "To stop it, remove the claude-pr-steward-watching label or comment @claude stop; it stays stopped until restarted."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/pr-steward",
+    "https://code.claude.com/docs/en/pr-steward-setup",
+    "https://code.claude.com/docs/en/pr-steward-pull-requests",
+    "https://code.claude.com/docs/en/pr-steward-security",
+    "https://code.claude.com/docs/en/pr-steward-troubleshooting",
+    "https://code.claude.com/docs/en/claude-ship"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.317",
+      "type": "introduced",
+      "note": "PR Steward is a cloud agent with no changelog entry; 2.1.317 is the oldest Claude Code version its docs accept on self-hosted runners."
+    }
+  ]
+}

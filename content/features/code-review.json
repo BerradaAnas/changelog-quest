@@ -33,7 +33,8 @@
     "https://code.claude.com/docs/en/code-review-customize",
     "https://code.claude.com/docs/en/code-review-pull-requests",
     "https://code.claude.com/docs/en/code-review-costs",
-    "https://code.claude.com/docs/en/code-review-troubleshooting"
+    "https://code.claude.com/docs/en/code-review-troubleshooting",
+    "https://code.claude.com/docs/en/eval-builder"
   ],
   "status": "active",
   "events": [

@@ -27,7 +27,9 @@
   "docUrls": [
     "https://code.claude.com/docs/en/self-hosted-environments",
     "https://code.claude.com/docs/en/self-hosted-environments-quickstart",
-    "https://code.claude.com/docs/en/self-hosted-environments-reference"
+    "https://code.claude.com/docs/en/self-hosted-environments-reference",
+    "https://code.claude.com/docs/en/self-hosted-environments-deploy",
+    "https://code.claude.com/docs/en/self-hosted-environments-configuration"
   ],
   "status": "active",
   "events": [

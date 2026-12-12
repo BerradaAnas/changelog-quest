@@ -1,0 +1,178 @@
+{
+  "featureId": "approvals",
+  "title": "Read the Claude Approvals check",
+  "intro": "Your repository enforces a Claude Approvals policy. Pick the title shown on your pull request's Claude Approvals check and see what to do next.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "title",
+      "label": "Check title",
+      "options": [
+        "Waiting on human review from any person (1/2)",
+        "Waiting for Code Review",
+        "Held by Code Review's findings",
+        "No rule applies to a changed file",
+        "Passed; no approval from Claude",
+        "(observe mode) title"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "title",
+          "equals": "Waiting on human review from any person (1/2)"
+        }
+      ],
+      "show": {
+        "title": "Ask one more person to approve",
+        "detail": "The policy asks for two people and one has been counted, usually you as the author. Ask someone with write access to approve.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Claude Approvals",
+            "text": "Waiting on human review from any person (1/2)"
+          },
+          {
+            "who": "You",
+            "text": "Ask a teammate with write access for a review."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "title",
+          "equals": "Waiting for Code Review"
+        }
+      ],
+      "show": {
+        "title": "Wait for the result",
+        "detail": "A rule depends on Code Review's answer. The check updates once the review finishes.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Claude Approvals",
+            "text": "Waiting for Code Review"
+          },
+          {
+            "who": "Code Review",
+            "text": "Finishes its review; the check is evaluated again."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "title",
+          "equals": "Held by Code Review's findings"
+        }
+      ],
+      "show": {
+        "title": "Fix the findings, then push",
+        "detail": "Code Review posted findings that hold the pull request. Fix them and push; the check is evaluated again after the push.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Claude Approvals",
+            "text": "Held by Code Review's findings"
+          },
+          {
+            "who": "You",
+            "text": "Fix the findings and push."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "title",
+          "equals": "No rule applies to a changed file"
+        }
+      ],
+      "show": {
+        "title": "The policy needs a rule",
+        "detail": "A changed file isn't covered by any rule without a condition. Ask whoever maintains .claude/approvals.yml to add one, then rerun the check once it merges.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "Ask the policy maintainer for a rule that covers the file."
+          },
+          {
+            "who": "You",
+            "text": "@claude approvals rerun",
+            "code": true
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "title",
+          "equals": "Passed; no approval from Claude"
+        }
+      ],
+      "show": {
+        "title": "The check passed",
+        "detail": "The policy is satisfied, but Claude didn't post an approving review, for example because the rule says claude: comments. If GitHub itself requires an approval, ask a person.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Claude Approvals",
+            "text": "Passed; no approval from Claude"
+          },
+          {
+            "who": "You",
+            "text": "Merge as your GitHub rules allow."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "title",
+          "equals": "(observe mode) title"
+        }
+      ],
+      "show": {
+        "title": "Nothing enforced yet",
+        "detail": "In observe mode the check shows what the policy would decide and ends neutral, which GitHub normally counts as passing. Delete mode: observe from the policy to enforce it.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Policy",
+            "text": "mode: observe",
+            "code": true
+          },
+          {
+            "who": "Claude Approvals",
+            "text": "Reports what it would decide, without blocking."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick a title",
+    "detail": "This demo only scripts the listed titles. Choose one to see what it means."
+  },
+  "configPreview": "# .claude/approvals.yml\nversion: 1\nrules:\n  - purpose: \"Two people sign off on every change; Claude only comments.\"\n    paths: [\"**\"]\n    verdict: { claude: comments, seats: 2 }\n    advisory: [claude/code_review]",
+  "quiz": {
+    "question": "Your policy is enforced, but pull requests still merge while the Claude Approvals check waits. What is missing?",
+    "options": [
+      "A second policy file",
+      "Making Claude Approvals a required check in GitHub",
+      "Turning on observe mode"
+    ],
+    "answerIndex": 1,
+    "explanation": "The check only blocks a merge where GitHub requires it. Add Claude Approvals to the required status checks of the branch."
+  },
+  "status": "approved"
+}
