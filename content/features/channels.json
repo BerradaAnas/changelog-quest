@@ -26,7 +26,8 @@
     "Events arrive only while the session is open; Team and Enterprise admins must allow it."
   ],
   "docUrls": [
-    "https://code.claude.com/docs/en/channels"
+    "https://code.claude.com/docs/en/channels",
+    "https://code.claude.com/docs/en/channels-reference"
   ],
   "status": "active",
   "events": [

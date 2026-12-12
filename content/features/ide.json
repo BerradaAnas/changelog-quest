@@ -27,7 +27,10 @@
   ],
   "docUrls": [
     "https://code.claude.com/docs/en/vs-code",
-    "https://code.claude.com/docs/en/jetbrains"
+    "https://code.claude.com/docs/en/jetbrains",
+    "https://code.claude.com/docs/en/vs-code-guide",
+    "https://code.claude.com/docs/en/vs-code-settings",
+    "https://code.claude.com/docs/en/vs-code-troubleshooting"
   ],
   "status": "active",
   "events": [
