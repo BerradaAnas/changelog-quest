@@ -29,7 +29,8 @@
     "https://code.claude.com/docs/en/sandboxing",
     "https://code.claude.com/docs/en/sandbox-setup",
     "https://code.claude.com/docs/en/sandbox-reference",
-    "https://code.claude.com/docs/en/sandbox-troubleshooting"
+    "https://code.claude.com/docs/en/sandbox-troubleshooting",
+    "https://code.claude.com/docs/en/sandbox-admin-config"
   ],
   "status": "active",
   "events": [

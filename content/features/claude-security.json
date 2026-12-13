@@ -1,0 +1,39 @@
+{
+  "id": "claude-security",
+  "name": "Claude Security plugin",
+  "area": "extend",
+  "summary": "An official plugin that runs a multi-agent vulnerability scan of your code and drafts patches you choose to apply.",
+  "what": "The Claude Security plugin scans a whole repository, one area of it, or just a set of changes such as your branch or a commit. Agents look for vulnerabilities and other agents verify each finding before it goes into a report. You can then ask for patches, which another agent reviews; they are never applied for you. Scans can also run from your shell or on pull requests in GitHub Actions.",
+  "impact": [
+    {
+      "title": "Short, checked reports",
+      "detail": "Only findings that independent verifiers confirm make it into the report."
+    },
+    {
+      "title": "Patches you control",
+      "detail": "Each fix is a reviewed patch file you read and apply yourself with git apply."
+    },
+    {
+      "title": "Scan what matters",
+      "detail": "Pick the whole repository, one area, or only your branch's changes, at low, medium or high effort."
+    }
+  ],
+  "howItWorks": [
+    "Install it with /plugin install claude-security@claude-plugins-official; it needs python3 3.9 or later.",
+    "Run /claude-security and pick Scan codebase, or ask for a job directly, such as /claude-security scan my branch.",
+    "Confirm the run: scans can take a while and use many tokens, so Claude Code must stay open.",
+    "Read CLAUDE-SECURITY-RESULTS.md in the new CLAUDE-SECURITY-<timestamp> folder.",
+    "Pick Suggest patches, then apply the ones you accept with git apply, each in its own pull request."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/claude-security"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.292",
+      "type": "introduced",
+      "note": "No changelog entry names the Claude Security plugin; its live scan view needs Claude Code 2.1.292 or later."
+    }
+  ]
+}

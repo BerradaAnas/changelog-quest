@@ -1,0 +1,122 @@
+{
+  "featureId": "claude-security",
+  "title": "Scan, then patch",
+  "intro": "The Claude Security plugin is installed. Pick a step.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "s",
+      "label": "You",
+      "options": [
+        "Run /claude-security and pick Scan codebase",
+        "Run /claude-security scan my branch",
+        "Pick Suggest patches",
+        "Wait for patches to be applied for you"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "Run /claude-security and pick Scan codebase"
+        }
+      ],
+      "show": {
+        "title": "A full scan runs",
+        "detail": "After you choose a scope and confirm, agents hunt for vulnerabilities and others verify each finding before it reaches the report.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/claude-security",
+            "code": true
+          },
+          {
+            "who": "Claude Code",
+            "text": "Asks what to scan and waits for your confirmation."
+          },
+          {
+            "who": "Claude Code",
+            "text": "Writes CLAUDE-SECURITY-<timestamp>/CLAUDE-SECURITY-RESULTS.md."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "Run /claude-security scan my branch"
+        }
+      ],
+      "show": {
+        "title": "Only your changes are scanned",
+        "detail": "A change scan checks the commits your branch has that its base lacks. Commit what you want scanned and stash the rest first.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "/claude-security scan my branch",
+            "code": true
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "Pick Suggest patches"
+        }
+      ],
+      "show": {
+        "title": "Reviewed patches are written",
+        "detail": "For each finding you choose, a patch is drafted and checked by a separate agent. If it can't vouch for the patch, you get a note instead.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Claude Code",
+            "text": "Writes patches/F1.patch with a note in F1.md."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "Wait for patches to be applied for you"
+        }
+      ],
+      "show": {
+        "title": "That never happens",
+        "detail": "Patches are never applied automatically. Read the note, then apply each one yourself, in its own pull request.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "git apply CLAUDE-SECURITY-<timestamp>/patches/F1.patch",
+            "code": true
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "Choose one of the options to see what happens."
+  },
+  "quiz": {
+    "question": "What happens to a finding before it appears in the report?",
+    "options": [
+      "Nothing, every guess is listed",
+      "Independent verifier agents check it",
+      "It is applied as a fix"
+    ],
+    "answerIndex": 1,
+    "explanation": "Only findings that verifier agents confirm make it into the report, which keeps it short."
+  },
+  "status": "approved"
+}

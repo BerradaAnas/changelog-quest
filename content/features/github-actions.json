@@ -26,7 +26,8 @@
     "Runs use GitHub Actions minutes plus your API or plan usage."
   ],
   "docUrls": [
-    "https://code.claude.com/docs/en/github-actions"
+    "https://code.claude.com/docs/en/github-actions",
+    "https://code.claude.com/docs/en/github-actions-cloud-providers"
   ],
   "status": "active",
   "events": [

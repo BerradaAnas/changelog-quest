@@ -12,7 +12,9 @@
       "code-review",
       "ship",
       "pr-steward",
-      "approvals"
+      "approvals",
+      "security-guidance",
+      "claude-security"
     ]
   },
   {
@@ -27,7 +29,8 @@
       "chrome",
       "computer-use",
       "slack",
-      "github-actions"
+      "github-actions",
+      "gitlab-ci-cd"
     ]
   },
   {

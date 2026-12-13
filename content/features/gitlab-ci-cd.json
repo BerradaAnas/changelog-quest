@@ -1,0 +1,39 @@
+{
+  "id": "gitlab-ci-cd",
+  "name": "GitLab CI/CD",
+  "area": "anywhere",
+  "summary": "Run Claude Code as a job in your GitLab pipelines so it can turn issues and comments into merge requests.",
+  "what": "Claude Code for GitLab CI/CD (in beta, maintained by GitLab) adds a Claude job to your .gitlab-ci.yml. The job runs on your own GitLab runners, gathers context from the issue or merge request thread, and can write changes in a branch and open or update a merge request. It follows your CLAUDE.md and can use the Claude API, Amazon Bedrock or Google Cloud's Agent Platform.",
+  "impact": [
+    {
+      "title": "Issues become merge requests",
+      "detail": "Describe the change and get a branch with a proposed merge request to review."
+    },
+    {
+      "title": "Fixes from a comment",
+      "detail": "Mention @claude in an issue or merge request to ask for a fix or a follow-up change."
+    },
+    {
+      "title": "Stays in your infrastructure",
+      "detail": "Jobs run on your runners, under your branch protection and approvals, with the provider you choose."
+    }
+  ],
+  "howItWorks": [
+    "Add ANTHROPIC_API_KEY as a masked CI/CD variable, or set up OIDC access for Amazon Bedrock or Google Cloud.",
+    "Add a Claude job to .gitlab-ci.yml that installs Claude Code and runs claude -p with your task.",
+    "Run the job by hand or on merge request events; for @claude mentions, a webhook listener calls the pipeline trigger API.",
+    "Claude works in a branch and opens or updates a merge request for you to review.",
+    "Runs cost runner minutes plus model usage; limit them with --max-turns and a job timeout."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/gitlab-ci-cd"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.0.0",
+      "type": "introduced",
+      "note": "No changelog entry names the GitLab integration, which GitLab maintains; its docs build it on the Agent SDK, named in this release."
+    }
+  ]
+}
