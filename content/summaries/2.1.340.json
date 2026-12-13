@@ -531,7 +531,8 @@
       "kind": "fixed",
       "featureIds": [
         "sub-agents",
-        "plugins"
+        "plugins",
+        "security-guidance"
       ]
     },
     "2.1.340#fbcfce3f": {

@@ -1,0 +1,39 @@
+{
+  "id": "security-guidance",
+  "name": "Security guidance plugin",
+  "area": "extend",
+  "summary": "An official plugin that has Claude check the code it writes for common vulnerabilities and fix them in the same session.",
+  "what": "The security-guidance plugin reviews Claude's own changes while it works. It looks at each file edit for risky calls, reviews each turn's changes with a separate security-focused Claude call, and does a deeper review when Claude commits or pushes. Findings go back to Claude, which fixes them in the conversation. It never blocks an edit or a commit, so it is one layer of defense, not a guarantee.",
+  "impact": [
+    {
+      "title": "Fewer issues reach review",
+      "detail": "Problems like injection or unsafe DOM calls are caught and fixed before a pull request."
+    },
+    {
+      "title": "Fresh eyes on each change",
+      "detail": "The model reviews run separately from the Claude that wrote the code, starting from the diff."
+    },
+    {
+      "title": "Your own rules",
+      "detail": "Add a guidance file for the reviewer and extra patterns for the per-edit check."
+    }
+  ],
+  "howItWorks": [
+    "Install it with /plugin install security-guidance@claude-plugins-official; it needs Python and works best in a git repository.",
+    "On each edit, a quick pattern match (no model call) warns Claude about risky code.",
+    "After each turn, a background review of the turn's git diff sends any findings back to Claude.",
+    "When Claude runs git commit or git push, a deeper agentic review reads the surrounding code.",
+    "Add rules in .claude/claude-security-guidance.md and .claude/security-patterns.yaml; turn layers off with environment variables."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/security-guidance"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.340",
+      "type": "introduced",
+      "note": "Oldest changelog entry naming the plugin since summaries began (2.1.305): a fix for organizations that turn it on. The plugin ships outside Claude Code releases."
+    }
+  ]
+}
