@@ -1,0 +1,100 @@
+{
+  "featureId": "gitlab-ci-cd",
+  "title": "Ask @claude in GitLab",
+  "intro": "Your project has a Claude job in .gitlab-ci.yml. Pick what happens.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "c",
+      "label": "You",
+      "options": [
+        "Comment \"@claude implement this feature\" on an issue",
+        "Comment \"/claude fix this\" on a merge request",
+        "Run the job with no ANTHROPIC_API_KEY or provider set"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "c",
+          "equals": "Comment \"@claude implement this feature\" on an issue"
+        }
+      ],
+      "show": {
+        "title": "A merge request is proposed",
+        "detail": "Once your mention trigger starts the pipeline, Claude reads the issue and code, writes changes in a branch and opens a merge request for review.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "@claude implement this feature based on the issue description"
+          },
+          {
+            "who": "GitLab",
+            "text": "Starts the Claude job with the comment as its task."
+          },
+          {
+            "who": "Claude Code",
+            "text": "Commits to a branch and opens a merge request."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "c",
+          "equals": "Comment \"/claude fix this\" on a merge request"
+        }
+      ],
+      "show": {
+        "title": "Nothing happens",
+        "detail": "The trigger is a mention, @claude, not a /claude command.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "GitLab",
+            "text": "No @claude mention found, so no job starts."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "c",
+          "equals": "Run the job with no ANTHROPIC_API_KEY or provider set"
+        }
+      ],
+      "show": {
+        "title": "Authentication fails",
+        "detail": "The job needs ANTHROPIC_API_KEY as a masked CI/CD variable, or Amazon Bedrock or Google Cloud provider variables.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "Settings → CI/CD → Variables: add ANTHROPIC_API_KEY (masked)"
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "Choose one of the options to see what happens."
+  },
+  "configPreview": "claude:\n  stage: ai\n  script:\n    - claude -p \"Task: $AI_FLOW_INPUT\" --permission-mode acceptEdits",
+  "quiz": {
+    "question": "Where does the Claude job run?",
+    "options": [
+      "On Anthropic's servers",
+      "On your own GitLab runners",
+      "On your laptop"
+    ],
+    "answerIndex": 1,
+    "explanation": "The job runs on your GitLab runners, under your branch protection and approvals, and uses runner minutes."
+  },
+  "status": "approved"
+}

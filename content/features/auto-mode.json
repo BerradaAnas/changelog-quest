@@ -25,7 +25,10 @@
     "Blocked actions don't run, and you can review them later under /permissions.",
     "It needs a recent model, and admins can turn it off with permissions.disableAutoMode."
   ],
-  "docUrls": ["https://code.claude.com/docs/en/permission-modes"],
+  "docUrls": [
+    "https://code.claude.com/docs/en/permission-modes",
+    "https://code.claude.com/docs/en/auto-mode-config"
+  ],
   "status": "active",
   "events": [
     {

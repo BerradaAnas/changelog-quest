@@ -29,7 +29,9 @@
     "https://code.claude.com/docs/en/self-hosted-environments-quickstart",
     "https://code.claude.com/docs/en/self-hosted-environments-reference",
     "https://code.claude.com/docs/en/self-hosted-environments-deploy",
-    "https://code.claude.com/docs/en/self-hosted-environments-configuration"
+    "https://code.claude.com/docs/en/self-hosted-environments-configuration",
+    "https://code.claude.com/docs/en/self-hosted-environments-testing",
+    "https://code.claude.com/docs/en/self-hosted-environments-identity"
   ],
   "status": "active",
   "events": [

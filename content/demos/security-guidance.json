@@ -1,0 +1,130 @@
+{
+  "featureId": "security-guidance",
+  "title": "Which review catches it?",
+  "intro": "The security-guidance plugin is installed. Pick what Claude does.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "a",
+      "label": "Claude",
+      "options": [
+        "Writes element.innerHTML = userInput",
+        "Finishes a turn that adds a route without an access check",
+        "Runs git commit",
+        "You run git commit in your own shell"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "a",
+          "equals": "Writes element.innerHTML = userInput"
+        }
+      ],
+      "show": {
+        "title": "Per-edit warning",
+        "detail": "A quick pattern match flags the DOM injection right after the edit. No model call is made, and the edit is not blocked.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Claude",
+            "text": "element.innerHTML = userInput",
+            "code": true
+          },
+          {
+            "who": "Plugin",
+            "text": "Adds a warning about .innerHTML to Claude's context."
+          },
+          {
+            "who": "Claude",
+            "text": "Switches to a safe way of setting the text."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "a",
+          "equals": "Finishes a turn that adds a route without an access check"
+        }
+      ],
+      "show": {
+        "title": "End-of-turn review",
+        "detail": "A separate Claude review reads the turn's git diff in the background and sends findings such as an authorization bypass back to Claude.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Plugin",
+            "text": "Reviews the turn's diff with a security-focused prompt."
+          },
+          {
+            "who": "Claude",
+            "text": "Gets the finding and adds the missing check."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "a",
+          "equals": "Runs git commit"
+        }
+      ],
+      "show": {
+        "title": "Deeper commit review",
+        "detail": "When Claude commits or pushes through its Bash tool, an agentic review reads the surrounding code to confirm findings. It is capped at 20 per hour.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Claude",
+            "text": "git commit -m \"Add export\"",
+            "code": true
+          },
+          {
+            "who": "Plugin",
+            "text": "Reviews the commit in the background, reading callers and related files."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "a",
+          "equals": "You run git commit in your own shell"
+        }
+      ],
+      "show": {
+        "title": "Not reviewed",
+        "detail": "Only commits and pushes Claude makes through its Bash tool are reviewed, not ones you run yourself.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Plugin",
+            "text": "Not Claude's commit, so no commit review."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "Choose one of the options to see which review runs."
+  },
+  "configPreview": "{\n  \"enabledPlugins\": {\n    \"security-guidance@claude-plugins-official\": true\n  }\n}",
+  "quiz": {
+    "question": "What does the plugin do when it finds a problem?",
+    "options": [
+      "Blocks the edit or commit",
+      "Tells Claude, which fixes it in the conversation",
+      "Emails your security team"
+    ],
+    "answerIndex": 1,
+    "explanation": "None of its checks block anything: findings go back to Claude as instructions, and it fixes them in the session."
+  },
+  "status": "approved"
+}

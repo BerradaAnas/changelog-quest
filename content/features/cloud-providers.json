@@ -27,7 +27,12 @@
   ],
   "docUrls": [
     "https://code.claude.com/docs/en/third-party-integrations",
-    "https://code.claude.com/docs/en/llm-gateway"
+    "https://code.claude.com/docs/en/llm-gateway",
+    "https://code.claude.com/docs/en/amazon-bedrock",
+    "https://code.claude.com/docs/en/claude-platform-on-aws",
+    "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed",
+    "https://code.claude.com/docs/en/google-vertex-ai",
+    "https://code.claude.com/docs/en/microsoft-foundry"
   ],
   "status": "active",
   "events": [
