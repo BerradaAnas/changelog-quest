@@ -32,7 +32,10 @@
     "https://code.claude.com/docs/en/claude-platform-on-aws",
     "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed",
     "https://code.claude.com/docs/en/google-vertex-ai",
-    "https://code.claude.com/docs/en/microsoft-foundry"
+    "https://code.claude.com/docs/en/microsoft-foundry",
+    "https://code.claude.com/docs/en/llm-gateway-connect",
+    "https://code.claude.com/docs/en/llm-gateway-rollout",
+    "https://code.claude.com/docs/en/llm-gateway-protocol"
   ],
   "status": "active",
   "events": [

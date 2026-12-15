@@ -1,0 +1,44 @@
+{
+  "id": "claude-projects",
+  "name": "Projects",
+  "area": "anywhere",
+  "summary": "One ongoing conversation where Claude splits a stream of related work into parallel sessions and tells you which ones need you.",
+  "what": "A project is a long-running conversation at claude.ai/code or in the desktop app. You drop in work as it comes up, like a bug report or a list of tasks, and Claude acts as the coordinator: it answers quick questions itself and starts a separate session, called a thread, for each real piece of work. Threads run in parallel in the cloud by default, so they keep going with your laptop closed. Projects are in public beta on Pro, Max, Ultra, Team and Enterprise plans.",
+  "impact": [
+    {
+      "title": "One place to send work",
+      "detail": "Paste tasks as they arrive; Claude decides what becomes a thread."
+    },
+    {
+      "title": "Context set once",
+      "detail": "Project instructions and memory reach every new cloud thread."
+    },
+    {
+      "title": "See what needs you",
+      "detail": "The Overview pane shows finished threads, ready pull requests and threads waiting on you."
+    },
+    {
+      "title": "Runs without your machine",
+      "detail": "Cloud threads keep working after you close your laptop."
+    }
+  ],
+  "howItWorks": [
+    "Open Projects in the sidebar at claude.ai/code or in the desktop app's Code tab.",
+    "Send work into the project conversation; Claude starts a thread for each task.",
+    "Each cloud thread works on its own branch and opens a pull request when the work needs one.",
+    "Set rules in project instructions and ask Claude to remember decisions in project memory.",
+    "For a task that needs your own machine, ask for a thread on your computer through Remote Control (Claude Code v2.1.302 or later there).",
+    "On Team and Enterprise plans, an Owner turns Projects on for the organization."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/claude-projects"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.302",
+      "type": "introduced",
+      "note": "Earliest Claude Code version the docs name for Projects: running a project thread on your own computer needs it."
+    }
+  ]
+}

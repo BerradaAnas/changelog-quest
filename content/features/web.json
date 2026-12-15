@@ -25,7 +25,11 @@
     "Bring a session to your terminal with claude --teleport or /teleport.",
     "Needs a Pro, Max, Ultra, Team or eligible Enterprise plan; it isn't available through third-party cloud providers."
   ],
-  "docUrls": ["https://code.claude.com/docs/en/claude-code-on-the-web"],
+  "docUrls": [
+    "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "https://code.claude.com/docs/en/cloud-environments",
+    "https://code.claude.com/docs/en/share-sessions"
+  ],
   "status": "active",
   "events": [
     {

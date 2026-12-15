@@ -1,0 +1,161 @@
+{
+  "featureId": "claude-apps-gateway",
+  "title": "Which spend cap applies?",
+  "intro": "Pick the caps an admin set on the gateway and see which limit a developer actually gets.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "caps",
+      "label": "Caps that apply to the developer",
+      "options": [
+        "Organization default: $500 a month",
+        "Two groups: $200 a month and $50 a month",
+        "Per-user cap $1,000 a month, group cap $50 a month",
+        "Organization $500 a month, contractors group $100 a day",
+        "A cap with amount \"0\"",
+        "No caps at all"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "caps",
+          "equals": "Organization default: $500 a month"
+        }
+      ],
+      "show": {
+        "title": "$500 a month for this developer",
+        "detail": "An organization cap is a default each developer inherits, not one shared pool. Amounts go to the admin API in US cents.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Admin",
+            "text": "POST /v1/organizations/spend_limits {\"scope\": {\"type\": \"organization\"}, \"amount\": \"50000\", \"period\": \"monthly\"}",
+            "code": true
+          },
+          {
+            "who": "Gateway",
+            "text": "Each developer gets their own $500 monthly limit."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "caps",
+          "equals": "Two groups: $200 a month and $50 a month"
+        }
+      ],
+      "show": {
+        "title": "$50 a month",
+        "detail": "With several group caps for the same period, the most restrictive one wins by default. Setting admin.group_limit_mode to max picks the least restrictive instead.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Gateway",
+            "text": "Groups allow $200 and $50 a month; the lower one applies."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "caps",
+          "equals": "Per-user cap $1,000 a month, group cap $50 a month"
+        }
+      ],
+      "show": {
+        "title": "$1,000 a month",
+        "detail": "A per-user cap overrides group caps and the organization default for that period.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Gateway",
+            "text": "Order checked: per-user cap, then group caps, then organization default, then unlimited."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "caps",
+          "equals": "Organization $500 a month, contractors group $100 a day"
+        }
+      ],
+      "show": {
+        "title": "Both limits count",
+        "detail": "Caps for different periods are enforced separately: a contractor stops at $100 in a day or $500 in a month, whichever comes first.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Admin",
+            "text": "{\"scope\": {\"type\": \"rbac_group\", \"rbac_group_id\": \"contractors\"}, \"amount\": \"10000\", \"period\": \"daily\"}",
+            "code": true
+          },
+          {
+            "who": "Gateway",
+            "text": "Blocks a request when the developer is over any of their caps."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "caps",
+          "equals": "A cap with amount \"0\""
+        }
+      ],
+      "show": {
+        "title": "Every request blocked",
+        "detail": "A zero cap stops all requests in its scope. To remove a limit, the amount is null instead.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Gateway",
+            "text": "Cap is 0: request refused."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "caps",
+          "equals": "No caps at all"
+        }
+      ],
+      "show": {
+        "title": "Unlimited",
+        "detail": "With no per-user, group or organization cap, the gateway doesn't limit spend.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Gateway",
+            "text": "No cap found: request allowed."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the options in the list."
+  },
+  "quiz": {
+    "question": "A developer has a per-user cap and is also in a group with a lower cap. Which applies?",
+    "options": [
+      "The group cap, because it's lower",
+      "The per-user cap",
+      "The organization default"
+    ],
+    "answerIndex": 1,
+    "explanation": "A per-user cap overrides group caps and the organization default."
+  },
+  "status": "approved"
+}
