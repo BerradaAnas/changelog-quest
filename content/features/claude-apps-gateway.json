@@ -1,0 +1,49 @@
+{
+  "id": "claude-apps-gateway",
+  "name": "Claude apps gateway",
+  "area": "anywhere",
+  "summary": "Anthropic's self-hosted gateway that routes Claude Code through your own cloud account, with company sign-in, per-group rules and spend caps.",
+  "what": "The Claude apps gateway is a server your organization runs itself; it ships inside the claude binary. It sends model requests to Amazon Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry or the Anthropic API. Developers sign in with your company's identity provider, and the gateway decides which models and managed settings each group gets, enforces spend caps and sends usage metrics to your own monitoring. It suits organizations that must keep inference in their own cloud, for example for data residency.",
+  "impact": [
+    {
+      "title": "Company sign-in",
+      "detail": "Developers log in with single sign-on instead of handling cloud keys."
+    },
+    {
+      "title": "Rules per group",
+      "detail": "Identity provider groups decide which models and settings apply."
+    },
+    {
+      "title": "Spend caps",
+      "detail": "Set daily, weekly or monthly limits per developer, group or organization."
+    },
+    {
+      "title": "Always in step",
+      "detail": "It releases with Claude Code, so new request fields pass through without updating forwarding rules."
+    }
+  ],
+  "howItWorks": [
+    "Deploy the gateway, for example on AWS or Google Cloud, and point it at your cloud provider as the upstream.",
+    "Connect your identity provider; developers run /login and sign in in the browser.",
+    "In gateway.yaml, managed.policies match IdP groups to allowed models and settings; by default the first matching policy applies.",
+    "Set spend caps through the gateway's admin API; a per-user cap beats group caps, then the organization default.",
+    "The sign-in needs a person in a browser, so CI pipelines connect to the provider directly instead."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/claude-apps-gateway",
+    "https://code.claude.com/docs/en/claude-apps-gateway-config",
+    "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits",
+    "https://code.claude.com/docs/en/claude-apps-gateway-deploy",
+    "https://code.claude.com/docs/en/claude-apps-gateway-on-aws",
+    "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp",
+    "https://code.claude.com/docs/en/gateways"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.246",
+      "type": "introduced",
+      "note": "First release whose changelog mentions the Claude apps gateway."
+    }
+  ]
+}
