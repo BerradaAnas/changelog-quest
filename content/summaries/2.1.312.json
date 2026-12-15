@@ -228,7 +228,8 @@
     "2.1.312#dd91f149": {
       "kind": "added",
       "featureIds": [
-        "cloud-providers"
+        "cloud-providers",
+        "claude-apps-gateway"
       ]
     },
     "2.1.312#fe7941fd": {

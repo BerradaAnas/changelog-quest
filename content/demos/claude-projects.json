@@ -1,0 +1,160 @@
+{
+  "featureId": "claude-projects",
+  "title": "What does the project do with it?",
+  "intro": "Pick something to send to a project and see how Claude handles it.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "send",
+      "label": "You send",
+      "options": [
+        "A bug report from a user",
+        "A quick question about the project",
+        "A rule: always target the release branch",
+        "Remember why we dropped the old API",
+        "A task that needs my local database"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "send",
+          "equals": "A bug report from a user"
+        }
+      ],
+      "show": {
+        "title": "A new thread starts",
+        "detail": "Real work becomes a thread: a separate cloud session with its own context. It works on its own branch, opens a pull request if the fix needs one, and reports back. Overview shows when it's ready for review.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "{{send}}"
+          },
+          {
+            "who": "Claude",
+            "text": "Starts a cloud thread for the fix."
+          },
+          {
+            "who": "Thread",
+            "text": "Works on its own branch, opens a pull request and reports back."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "send",
+          "equals": "A quick question about the project"
+        }
+      ],
+      "show": {
+        "title": "Answered in place",
+        "detail": "Not everything needs a thread. The coordinator answers quick questions right in the project conversation.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "You",
+            "text": "{{send}}"
+          },
+          {
+            "who": "Claude",
+            "text": "Replies in the conversation; no thread started."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "send",
+          "equals": "A rule: always target the release branch"
+        }
+      ],
+      "show": {
+        "title": "Goes in the project instructions",
+        "detail": "State a rule once in the project's instructions and every new thread starts with it.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "{{send}}"
+          },
+          {
+            "who": "Claude Code",
+            "text": "Every new thread starts with the project's instructions."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "send",
+          "equals": "Remember why we dropped the old API"
+        }
+      ],
+      "show": {
+        "title": "Saved to project memory",
+        "detail": "Project memory is a set of files. Each cloud thread reads the MEMORY.md index when it starts and opens the other files when it needs them. You can read or delete them in Project settings > Memory.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "{{send}}"
+          },
+          {
+            "who": "Claude",
+            "text": "Writes a memory file for the project."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "send",
+          "equals": "A task that needs my local database"
+        }
+      ],
+      "show": {
+        "title": "A thread on your computer",
+        "detail": "Cloud threads can't reach your machine. Connect a folder through Remote Control (desktop app or claude remote-control, Claude Code v2.1.302 or later) and ask for the task to run there. It gets the project's instructions but not its memory files, and runs only while that computer is awake.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "You",
+            "text": "claude remote-control",
+            "code": true
+          },
+          {
+            "who": "You",
+            "text": "{{send}} (choose Work locally from the + menu)"
+          },
+          {
+            "who": "Claude",
+            "text": "Runs the thread in that folder on your computer."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the options in the list."
+  },
+  "quiz": {
+    "question": "Where does a project's thread run by default?",
+    "options": [
+      "In your terminal",
+      "In a cloud session, even with your laptop closed",
+      "Only inside the desktop app while it's open"
+    ],
+    "answerIndex": 1,
+    "explanation": "Threads are cloud sessions unless you ask for one on your computer through Remote Control."
+  },
+  "status": "approved"
+}

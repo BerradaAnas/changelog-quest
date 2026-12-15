@@ -55,7 +55,8 @@
       "cloud-scheduled-tasks",
       "goal",
       "headless",
-      "deep-links"
+      "deep-links",
+      "claude-projects"
     ]
   },
   {
@@ -96,7 +97,8 @@
     "featureIds": [
       "cloud-providers",
       "self-hosted-environments",
-      "monitoring"
+      "monitoring",
+      "claude-apps-gateway"
     ]
   },
   {

@@ -28,7 +28,8 @@
     "https://code.claude.com/docs/en/desktop",
     "https://code.claude.com/docs/en/desktop-scheduled-tasks",
     "https://code.claude.com/docs/en/desktop-linux",
-    "https://code.claude.com/docs/en/desktop-wsl"
+    "https://code.claude.com/docs/en/desktop-wsl",
+    "https://code.claude.com/docs/en/desktop-ios-simulator"
   ],
   "status": "active",
   "events": [

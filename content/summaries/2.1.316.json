@@ -308,19 +308,22 @@
     "2.1.316#c70bf090": {
       "kind": "added",
       "featureIds": [
-        "cloud-providers"
+        "cloud-providers",
+        "claude-apps-gateway"
       ]
     },
     "2.1.316#412694ab": {
       "kind": "added",
       "featureIds": [
-        "cloud-providers"
+        "cloud-providers",
+        "claude-apps-gateway"
       ]
     },
     "2.1.316#26766edd": {
       "kind": "added",
       "featureIds": [
-        "cloud-providers"
+        "cloud-providers",
+        "claude-apps-gateway"
       ]
     },
     "2.1.316#9d58a136": {
