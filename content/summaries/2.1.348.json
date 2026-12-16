@@ -1,0 +1,1180 @@
+{
+  "version": "2.1.348",
+  "sourceHash": "d1bd9409a236ffe6a5a59d980ff9e8c1f20a7720449b28d0ae34a6529c65decd",
+  "title": "Prompt attachments for hooks, fullscreen text selection and many fixes",
+  "headline": "Claude Code passes prompt attachments to UserPromptSubmit hooks, adds keyboard text selection in fullscreen, changes /code-review and self-hosted git reads, and fixes many bugs.",
+  "lines": [
+    {
+      "kind": "added",
+      "text": "UserPromptSubmit hooks now receive the images and documents attached to a prompt in their input, including a file path for every image.",
+      "covers": [
+        "2.1.348#89c2d241"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "In fullscreen mode you can now pick text with the keyboard: Shift+Left at an empty prompt brings up a cursor, and Ctrl+] follows the link beneath it.",
+      "covers": [
+        "2.1.348#dd33fa98"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "Setting CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP lets claude -p recover a corrupted ~/.claude.json from the latest healthy backup rather than quitting.",
+      "covers": [
+        "2.1.348#8a6c64f5"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "claude -p now prints a stderr warning when it carries on after a managed hook failed to start, timed out or gave back bad JSON (on Windows, only for text output in a terminal).",
+      "covers": [
+        "2.1.348#23e56c27"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "In screen reader mode, permission prompts gain a note field: choose an option, then reach the field with Tab.",
+      "covers": [
+        "2.1.348#64491796"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "On Windows, an rm on your home folder typed straight into a Git Bash command is now refused; scripts, bash -c and PowerShell aren't checked.",
+      "covers": [
+        "2.1.348#6dc33ba5"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "Self-hosted runner orchestrators report new metrics for when all spawn-runner hook slots are taken, and for failures they couldn't send to Anthropic.",
+      "covers": [
+        "2.1.348#12ec4704"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "In VS Code, Review Session Changes now lists files Claude altered through Bash in auto or bypass permissions mode (Git repositories only).",
+      "covers": [
+        "2.1.348#708277f1"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "On the web, some cloud and Remote Control sessions get a Copy conversation button when copying a long conversation would drop messages.",
+      "covers": [
+        "2.1.348#b637c763"
+      ]
+    },
+    {
+      "kind": "added",
+      "text": "/memory now works in some cloud sessions on the web, listing the CLAUDE.md files that session loaded.",
+      "covers": [
+        "2.1.348#d0e0ca15"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "/code-review on Opus 5.5 and Fable below max effort, in the terminal and in the cloud, now looks harder for missed bugs and hides small findings; add --include-nits or --include-pre-existing to see them.",
+      "covers": [
+        "2.1.348#a4783f79"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Auto memory's MEMORY.md is no longer handed to Claude as rules to obey to the letter; keep strict rules in CLAUDE.md.",
+      "covers": [
+        "2.1.348#4834af8b"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "When auto mode blocks a command that uses pipes or &&, you can now allow it for the whole session, not only this once.",
+      "covers": [
+        "2.1.348#ec278f71"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "In claude -p and dontAsk mode, if a rule allows a program but not when run through xargs, Claude calls the program directly rather than stopping.",
+      "covers": [
+        "2.1.348#321e8900"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Skills and commands with ! shell lines no longer run them ahead of time in claude -p or piped runs when the piped input goes beyond a single plain word; Claude decides instead, so pass trusted values in your prompt.",
+      "covers": [
+        "2.1.348#b7b6ffae"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "VS Code and claude -p now pause before a conversation on a Claude plan goes on with a Console API key; carry on with /fork in VS Code, or --fork-session or --allow-account-switch in claude -p.",
+      "covers": [
+        "2.1.348#7b4b284c"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "When you're signed in to Claude, OpenTelemetry cost, token and API request data now name third-party plugins and their skills; set OTEL_LOG_TOOL_DETAILS=0 to leave them out.",
+      "covers": [
+        "2.1.348#e1e76fd4"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Signing out inside a container that mounts .credentials.json now signs the host out too and wipes the host's saved plugin secrets.",
+      "covers": [
+        "2.1.348#62dd5860"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Sandboxed, cloud and Remote Control sessions show an empty diff for files that the repository's own git filters rewrite, such as notebooks cleaned by nbstripout.",
+      "covers": [
+        "2.1.348#b4f4dad6"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Artifacts get a single 23 MiB size cap for everything you publish, raised from 16 MiB (pages, text) and 15 MiB (other files).",
+      "covers": [
+        "2.1.348#15896a7b"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Mods: ui.offer also fires before a prompt suggestion is generated, so a mod can turn it down; match place: \"toast\" to receive toasts only.",
+      "covers": [
+        "2.1.348#a0c56f7d"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Sessions with lots of plugin skills start up faster, most noticeably on slow disks.",
+      "covers": [
+        "2.1.348#ab1d9ad4"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "On desktop and the web, Remote Control and cloud sessions now tell you when the branch has fallen behind its base, by how much, and when there are fresh pull request commits to bring in.",
+      "covers": [
+        "2.1.348#0a7c5dda"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "On slow Windows PCs where Git Bash takes over 10 seconds to start, Bash commands now run faster; ssh there needs an SSH agent for keys protected by a passphrase.",
+      "covers": [
+        "2.1.348#753ba459"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "In VS Code, signing out also switches off Remote Control in open chats; run /remote-control after signing back in to restore it.",
+      "covers": [
+        "2.1.348#0601449d"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "VS Code has a redesigned chat: what you send sits in right-aligned bubbles, and attached code selections, terminal output and browser tabs appear as small chips in them.",
+      "covers": [
+        "2.1.348#de8311dc"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Self-hosted runners (breaking): --nested-model-access is back to its 2.1.346 behavior, with no nested model access under server-managed settings or Anthropic-managed git.",
+      "covers": [
+        "2.1.348#f51cf4df"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Self-hosted runners (breaking): untrusted-workspace git reads now ignore most clone filters apart from plain Git LFS, so diffs may fail or show edits that aren't real, and partial clones may need a full fetch.",
+      "covers": [
+        "2.1.348#3f86071b"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "Self-hosted runners (breaking): those git reads stop on a symlinked .git/index or .git/objects entry, ask before git ls-remote after a prefix like timeout or on Windows, and need your git wrapper to accept --exec-path, rev-parse and config and to forward PATH and GIT_* variables.",
+      "covers": [
+        "2.1.348#5cd6d1dc",
+        "2.1.348#42e1a4b1"
+      ]
+    },
+    {
+      "kind": "changed",
+      "text": "A self-hosted environment's admin details now flag sessions that are queued with no runner connected, or that wait to retry after a failed start.",
+      "covers": [
+        "2.1.348#63237c2e"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Gateway and cloud proxy fixes for 2.1.347 regressions: newer models work again when the proxy rejects a new beta header with a 403, auto mode stops resending a message up to 13 times after a 400 or 422, and resumed sessions on non-Claude models that need earlier thinking no longer fail with a 400.",
+      "covers": [
+        "2.1.348#024b4c18",
+        "2.1.348#4a0c1ec7",
+        "2.1.348#e3a49c9d"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Auto mode no longer blocks steps of a plan you just approved, no longer refuses a first edit to files like package.json only because your PreToolUse or PermissionRequest hooks name them (2.1.346 regression), and no longer treats some harmless Bash commands as deletions.",
+      "covers": [
+        "2.1.348#57c99015",
+        "2.1.348#ec039b46",
+        "2.1.348#277f0664"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "HTTP MCP servers keep their tools after a brief network drop (2.1.347 regression), and connectors whose server rejected a setup message no longer end up with no tools.",
+      "covers": [
+        "2.1.348#5f7f6205",
+        "2.1.348#c6a27b35"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "A plugin's MCP server you hadn't signed in to no longer hides a claude.ai connector at the same address in interactive sessions.",
+      "covers": [
+        "2.1.348#617e1b8d"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "MCP server forms behave again: they aren't cancelled after a sign-in or reconnect, the first one closes when the server cancels it, and HTTP tool calls wait past 60 seconds while a form is open.",
+      "covers": [
+        "2.1.348#fb4be42d"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Background commands, agents, monitors and MCP calls you stopped stay stopped after the app restarts or the session is reopened.",
+      "covers": [
+        "2.1.348#bb5e0f56"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "The usage limit notice now appears once, instead of again whenever a background command, scheduled task, teammate or other notice wakes Claude.",
+      "covers": [
+        "2.1.348#bbe1721e"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Messages you type while /compact or a ! command is running are now sent together, not as one turn each.",
+      "covers": [
+        "2.1.348#1a07cec1"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Auto memory keeps the passwords and codes you asked Claude to remember; conversations begun on 2.1.341 to 2.1.346 had them stripped.",
+      "covers": [
+        "2.1.348#745ebb9c"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Claude no longer waits forever when asked to continue once a background subagent finishes.",
+      "covers": [
+        "2.1.348#ea6e51fe"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "A slow commit or push is no longer pushed to the background when a subagent reports in, which could let a failing commit hook wipe Claude's next edits.",
+      "covers": [
+        "2.1.348#5d224be7"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Rewind fixes: resuming right after a compaction no longer overwrites older file backups, a rewind past /compact in cloud and claude remote-control sessions survives a restart, and rewinds only show as done once the server has saved them.",
+      "covers": [
+        "2.1.348#85de0ad1",
+        "2.1.348#6859b3ae"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Stopping Claude while it reads a file no longer lets it overwrite that file unseen (notebooks, or any file on older models).",
+      "covers": [
+        "2.1.348#069f7caf"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Interrupting a gh call during a token refresh no longer signs you out of the GitHub CLI (gh 2.103+); on Linux with CLAUDE_CODE_SUBPROCESS_ENV_SCRUB you also need gh 2.104+.",
+      "covers": [
+        "2.1.348#604b6da8"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Session names stick: renames and automatic titles don't revert, and background sessions keep their name after the first turn.",
+      "covers": [
+        "2.1.348#901a91a7"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "In fullscreen mode on a slow link or busy container, moving the mouse no longer interrupts Claude or inserts stray escape characters into the prompt.",
+      "covers": [
+        "2.1.348#17c71d74"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Undo with Ctrl+_ now takes back only the paste, completion or history pick and not your typing, works after a dialog, and can bring back a draft that a recalled and sent prompt replaced.",
+      "covers": [
+        "2.1.348#aa7f0fa5"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "A half-typed prompt survives pressing ↑ and then opening a dialog or Ctrl+O, and a stopped prompt recalled with ↑ keeps its image.",
+      "covers": [
+        "2.1.348#f1e3699c"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "A stashed ! or / command stays stashed until you press Ctrl+S, instead of coming back and running with your next line.",
+      "covers": [
+        "2.1.348#9c13a2db"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Plugin fixes: marketplace updates move your unpushed changes in its folder to ~/.claude/plugins/.trash instead of deleting them, auto-updates no longer swap a working plugin for one whose npm packages failed, and git-subdir plugins from private repos install on macOS with keychain logins.",
+      "covers": [
+        "2.1.348#153d0bb7",
+        "2.1.348#8447fb7b",
+        "2.1.348#66ee4273"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Custom agents, commands and output styles in ~/.claude stay available in a running session even when reloading them takes over 3 seconds.",
+      "covers": [
+        "2.1.348#937c8599"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Messaging an earlier subagent after /branch, or after moving a session to another account, no longer fails with a missing transcript error.",
+      "covers": [
+        "2.1.348#938a0887"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Some workflows no longer stop right away with a parallel() error about getting promises instead of functions.",
+      "covers": [
+        "2.1.348#f36e2d5a"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "After /cd, subagents load the new folder's CLAUDE.md, and InstructionsLoaded hooks fire for its CLAUDE.md, AGENTS.md and rules.",
+      "covers": [
+        "2.1.348#1421be11"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Bash commands run in the right folder even when a shell startup file like .bash_profile switches directory.",
+      "covers": [
+        "2.1.348#0dd89ac9"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "After a sandboxed command on macOS or Linux, a symlinked .git/hooks or settings file is renamed, and Claude tells you, rather than sometimes being deleted.",
+      "covers": [
+        "2.1.348#d8189e07"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Stopping a status line, hook or shell command on macOS and Linux can no longer kill an unrelated process that reused its process ID.",
+      "covers": [
+        "2.1.348#1ef59a71"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Dated model IDs such as claude-haiku-4-5-20251001 work on Microsoft Foundry deployments that keep their default name.",
+      "covers": [
+        "2.1.348#6f285d46"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "On Amazon Bedrock, including through claude gateway, the anthropic-user-profile-id header now takes effect by sending the ID in the request body, for models that support it.",
+      "covers": [
+        "2.1.348#a7549310"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Sending OpenTelemetry data to a collector addressed by IP now works when you use gRPC with TLS.",
+      "covers": [
+        "2.1.348#5787b47d"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY now caps how many tool calls from one reply run at the same time.",
+      "covers": [
+        "2.1.348#b6f57d82"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "The Read tool decodes UTF-16 files without a byte-order mark correctly instead of showing garbled text.",
+      "covers": [
+        "2.1.348#ce795ccd"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "In cloud sessions with a newer GitHub CLI, /code-review <number> reviews that pull request rather than the checked-out branch.",
+      "covers": [
+        "2.1.348#0ebed901"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "If saving the settings file fails, /permissions and /config now say so instead of claiming the change went through.",
+      "covers": [
+        "2.1.348#c82a9bca"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "claude purge now warns about transcripts of git worktrees outside the project folder instead of silently keeping them.",
+      "covers": [
+        "2.1.348#15428f60"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "On macOS 27, Claude in Chrome setup no longer hangs and /chrome detects the installed extension.",
+      "covers": [
+        "2.1.348#59be0864"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "On Fedora without gettext, an unknown command no longer keeps starting shells until memory runs out.",
+      "covers": [
+        "2.1.348#e51873cf"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Screen reader mode reads out link addresses in replies and the security guide address in the folder trust prompt (also fixed in Terminal.app), and /tasks timers stop redrawing every second.",
+      "covers": [
+        "2.1.348#d312406f",
+        "2.1.348#07addc35",
+        "2.1.348#e0e43090"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Screen reader mode: word-delete keys work in menu text fields, and with CLAUDE_CODE_ACCESSIBILITY=1 the cursor follows the selected row in /diff and plugin panes so magnifiers track it.",
+      "covers": [
+        "2.1.348#b172cd0d",
+        "2.1.348#cc79af81"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "On Linux, pkill -f no longer kills the Bash command that ran it, and pgrep -f no longer matches its own shell.",
+      "covers": [
+        "2.1.348#50a84cc4"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "On Linux, a read-only folder around a writable ~/.claude.json (common in sandboxes) no longer stops it from saving or makes first-run setup come back each time.",
+      "covers": [
+        "2.1.348#4fab283c"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Remote Control: claude remote-control stops reopening an archived session on every start and runs once an admin allows it, and deleting a background session with an expired login no longer signs you out (2.1.347 regression).",
+      "covers": [
+        "2.1.348#1350a757",
+        "2.1.348#1d4def04"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "On Windows, editors and scripts can now, in most cases, save big files and move or rewrite files in a slow Git repository while Claude runs shell commands.",
+      "covers": [
+        "2.1.348#0ea2a1ca"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Self-hosted runners: failed repository downloads are cleaned up instead of filling the disk, git fetch waits up to ten minutes for Gerrit or older servers preparing a big repository, and auto mode turns behind a gateway that answers the safety check with a 403 authenticate again.",
+      "covers": [
+        "2.1.348#581ec077",
+        "2.1.348#7842a325",
+        "2.1.348#82f85b95"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "A self-hosted environment's admin details now show \"Runner not responding\" for sessions whose runner stopped answering, instead of Active.",
+      "covers": [
+        "2.1.348#2d1422a2"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "VS Code: a number in the message box, or Enter after clicking in the chat or in Find, no longer answers a permission prompt by accident.",
+      "covers": [
+        "2.1.348#c56d23d6"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "VS Code edit fixes: typing in the same file on a mapped or subst drive on Windows keeps Claude's edit, rewinding keeps text you typed while Claude edited, and saving a proposed diff after clicking the chat keeps your changes, with the diff now opening behind the chat.",
+      "covers": [
+        "2.1.348#a0a1b6ed",
+        "2.1.348#07e1b646"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "VS Code: sessions use the Python environment picked in the status bar, an unsent prompt in a Claude tab survives restarting VS Code, and sessions aren't titled after browser automation when Claude in Chrome is connected.",
+      "covers": [
+        "2.1.348#8c1becd2",
+        "2.1.348#d800e71a",
+        "2.1.348#0f4e51c4"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "VS Code: file links open the right file after Claude moves into a subfolder and work over Remote Control, and Claude no longer treats a partly edited or removed code selection as current.",
+      "covers": [
+        "2.1.348#878e64ed",
+        "2.1.348#07e5425a"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "text": "Claude in Slack links people's profiles instead of mentioning them when it posts elsewhere for them, and pull request descriptions name whoever tagged Claude in a thread a bot started.",
+      "covers": [
+        "2.1.348#ade7d6a2",
+        "2.1.348#1867cf49"
+      ]
+    }
+  ],
+  "classifications": {
+    "2.1.348#89c2d241": {
+      "kind": "added",
+      "featureIds": [
+        "hooks"
+      ]
+    },
+    "2.1.348#dd33fa98": {
+      "kind": "added",
+      "featureIds": [
+        "fullscreen"
+      ]
+    },
+    "2.1.348#8a6c64f5": {
+      "kind": "added",
+      "featureIds": [
+        "headless"
+      ]
+    },
+    "2.1.348#23e56c27": {
+      "kind": "added",
+      "featureIds": [
+        "headless",
+        "hooks"
+      ]
+    },
+    "2.1.348#64491796": {
+      "kind": "added",
+      "featureIds": [
+        "accessibility"
+      ]
+    },
+    "2.1.348#6dc33ba5": {
+      "kind": "added",
+      "featureIds": [],
+      "noFeature": true
+    },
+    "2.1.348#12ec4704": {
+      "kind": "added",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#708277f1": {
+      "kind": "added",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#b637c763": {
+      "kind": "added",
+      "featureIds": [
+        "web"
+      ]
+    },
+    "2.1.348#d0e0ca15": {
+      "kind": "added",
+      "featureIds": [
+        "web",
+        "memory"
+      ]
+    },
+    "2.1.348#a4783f79": {
+      "kind": "changed",
+      "featureIds": [
+        "code-review"
+      ]
+    },
+    "2.1.348#4834af8b": {
+      "kind": "changed",
+      "featureIds": [
+        "memory"
+      ]
+    },
+    "2.1.348#ec278f71": {
+      "kind": "changed",
+      "featureIds": [
+        "auto-mode"
+      ]
+    },
+    "2.1.348#321e8900": {
+      "kind": "changed",
+      "featureIds": [
+        "headless",
+        "permissions"
+      ]
+    },
+    "2.1.348#b7b6ffae": {
+      "kind": "changed",
+      "featureIds": [
+        "headless",
+        "skills"
+      ]
+    },
+    "2.1.348#7b4b284c": {
+      "kind": "changed",
+      "featureIds": [
+        "ide",
+        "headless"
+      ]
+    },
+    "2.1.348#e1e76fd4": {
+      "kind": "changed",
+      "featureIds": [
+        "monitoring"
+      ]
+    },
+    "2.1.348#62dd5860": {
+      "kind": "changed",
+      "featureIds": []
+    },
+    "2.1.348#b4f4dad6": {
+      "kind": "changed",
+      "featureIds": []
+    },
+    "2.1.348#15896a7b": {
+      "kind": "changed",
+      "featureIds": [
+        "artifacts"
+      ]
+    },
+    "2.1.348#a0c56f7d": {
+      "kind": "changed",
+      "featureIds": [
+        "mods"
+      ]
+    },
+    "2.1.348#ab1d9ad4": {
+      "kind": "changed",
+      "featureIds": [
+        "skills",
+        "plugins"
+      ]
+    },
+    "2.1.348#0a7c5dda": {
+      "kind": "changed",
+      "featureIds": [
+        "remote-control",
+        "web"
+      ]
+    },
+    "2.1.348#753ba459": {
+      "kind": "changed",
+      "featureIds": []
+    },
+    "2.1.348#0601449d": {
+      "kind": "changed",
+      "featureIds": [
+        "ide",
+        "remote-control"
+      ]
+    },
+    "2.1.348#de8311dc": {
+      "kind": "changed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#f51cf4df": {
+      "kind": "changed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#3f86071b": {
+      "kind": "changed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#5cd6d1dc": {
+      "kind": "changed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#42e1a4b1": {
+      "kind": "changed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#63237c2e": {
+      "kind": "changed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#024b4c18": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-providers"
+      ]
+    },
+    "2.1.348#4a0c1ec7": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-providers"
+      ]
+    },
+    "2.1.348#e3a49c9d": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-providers"
+      ]
+    },
+    "2.1.348#57c99015": {
+      "kind": "fixed",
+      "featureIds": [
+        "auto-mode"
+      ]
+    },
+    "2.1.348#ec039b46": {
+      "kind": "fixed",
+      "featureIds": [
+        "auto-mode"
+      ]
+    },
+    "2.1.348#277f0664": {
+      "kind": "fixed",
+      "featureIds": [
+        "auto-mode"
+      ]
+    },
+    "2.1.348#5f7f6205": {
+      "kind": "fixed",
+      "featureIds": [
+        "mcp"
+      ]
+    },
+    "2.1.348#c6a27b35": {
+      "kind": "fixed",
+      "featureIds": [
+        "mcp"
+      ]
+    },
+    "2.1.348#617e1b8d": {
+      "kind": "fixed",
+      "featureIds": [
+        "mcp"
+      ]
+    },
+    "2.1.348#fb4be42d": {
+      "kind": "fixed",
+      "featureIds": [
+        "mcp"
+      ]
+    },
+    "2.1.348#bb5e0f56": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#bbe1721e": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#1a07cec1": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#745ebb9c": {
+      "kind": "fixed",
+      "featureIds": [
+        "memory"
+      ]
+    },
+    "2.1.348#ea6e51fe": {
+      "kind": "fixed",
+      "featureIds": [
+        "sub-agents"
+      ]
+    },
+    "2.1.348#5d224be7": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#85de0ad1": {
+      "kind": "fixed",
+      "featureIds": [
+        "checkpointing"
+      ]
+    },
+    "2.1.348#6859b3ae": {
+      "kind": "fixed",
+      "featureIds": [
+        "checkpointing"
+      ]
+    },
+    "2.1.348#069f7caf": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#604b6da8": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#901a91a7": {
+      "kind": "fixed",
+      "featureIds": [
+        "sessions"
+      ]
+    },
+    "2.1.348#17c71d74": {
+      "kind": "fixed",
+      "featureIds": [
+        "fullscreen"
+      ]
+    },
+    "2.1.348#aa7f0fa5": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#f1e3699c": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#9c13a2db": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#153d0bb7": {
+      "kind": "fixed",
+      "featureIds": [
+        "plugins"
+      ]
+    },
+    "2.1.348#8447fb7b": {
+      "kind": "fixed",
+      "featureIds": [
+        "plugins"
+      ]
+    },
+    "2.1.348#66ee4273": {
+      "kind": "fixed",
+      "featureIds": [
+        "plugins"
+      ]
+    },
+    "2.1.348#937c8599": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#938a0887": {
+      "kind": "fixed",
+      "featureIds": [
+        "sub-agents"
+      ]
+    },
+    "2.1.348#f36e2d5a": {
+      "kind": "fixed",
+      "featureIds": [
+        "workflows"
+      ]
+    },
+    "2.1.348#1421be11": {
+      "kind": "fixed",
+      "featureIds": [
+        "memory",
+        "hooks"
+      ]
+    },
+    "2.1.348#0dd89ac9": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#d8189e07": {
+      "kind": "fixed",
+      "featureIds": [
+        "sandboxing"
+      ]
+    },
+    "2.1.348#1ef59a71": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#6f285d46": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-providers"
+      ]
+    },
+    "2.1.348#a7549310": {
+      "kind": "fixed",
+      "featureIds": [
+        "cloud-providers",
+        "claude-apps-gateway"
+      ]
+    },
+    "2.1.348#5787b47d": {
+      "kind": "fixed",
+      "featureIds": [
+        "monitoring"
+      ]
+    },
+    "2.1.348#b6f57d82": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#ce795ccd": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#0ebed901": {
+      "kind": "fixed",
+      "featureIds": [
+        "code-review"
+      ]
+    },
+    "2.1.348#c82a9bca": {
+      "kind": "fixed",
+      "featureIds": [
+        "settings"
+      ]
+    },
+    "2.1.348#15428f60": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#59be0864": {
+      "kind": "fixed",
+      "featureIds": [
+        "chrome"
+      ]
+    },
+    "2.1.348#e51873cf": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#d312406f": {
+      "kind": "fixed",
+      "featureIds": [
+        "accessibility"
+      ]
+    },
+    "2.1.348#07addc35": {
+      "kind": "fixed",
+      "featureIds": [
+        "accessibility"
+      ]
+    },
+    "2.1.348#e0e43090": {
+      "kind": "fixed",
+      "featureIds": [
+        "accessibility"
+      ]
+    },
+    "2.1.348#b172cd0d": {
+      "kind": "fixed",
+      "featureIds": [
+        "accessibility"
+      ]
+    },
+    "2.1.348#cc79af81": {
+      "kind": "fixed",
+      "featureIds": [
+        "accessibility"
+      ]
+    },
+    "2.1.348#50a84cc4": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#4fab283c": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#1350a757": {
+      "kind": "fixed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.348#1d4def04": {
+      "kind": "fixed",
+      "featureIds": [
+        "remote-control"
+      ]
+    },
+    "2.1.348#0ea2a1ca": {
+      "kind": "fixed",
+      "featureIds": []
+    },
+    "2.1.348#581ec077": {
+      "kind": "fixed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#7842a325": {
+      "kind": "fixed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#82f85b95": {
+      "kind": "fixed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#2d1422a2": {
+      "kind": "fixed",
+      "featureIds": [
+        "self-hosted-environments"
+      ]
+    },
+    "2.1.348#c56d23d6": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#a0a1b6ed": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#07e1b646": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#8c1becd2": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#d800e71a": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#0f4e51c4": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#878e64ed": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#07e5425a": {
+      "kind": "fixed",
+      "featureIds": [
+        "ide"
+      ]
+    },
+    "2.1.348#ade7d6a2": {
+      "kind": "fixed",
+      "featureIds": [
+        "slack"
+      ]
+    },
+    "2.1.348#1867cf49": {
+      "kind": "fixed",
+      "featureIds": [
+        "slack"
+      ]
+    },
+    "2.1.348#f225ae8f": {
+      "kind": "changed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.348#e896a273": {
+      "kind": "fixed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.348#d9272728": {
+      "kind": "fixed",
+      "featureIds": [],
+      "minor": true
+    },
+    "2.1.348#0cf68b62": {
+      "kind": "fixed",
+      "featureIds": [],
+      "minor": true
+    }
+  },
+  "status": "approved",
+  "model": "claude-opus-5-5",
+  "promptVersion": "draft-summary-v3",
+  "generatedAt": "2026-12-16T02:22:54.862Z",
+  "approvedAt": "2026-12-16T02:23:06.217Z"
+}

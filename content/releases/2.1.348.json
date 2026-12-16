@@ -1,0 +1,427 @@
+{
+  "version": "2.1.348",
+  "publishedAt": "2026-12-15T17:10:04.356Z",
+  "dateSource": "npm",
+  "sourceUrl": "https://github.com/anthropics/claude-code/blob/6db6a63d593b8ec418e01b68639f16b63ca2f21c/CHANGELOG.md#21348",
+  "sourceCommit": "6db6a63d593b8ec418e01b68639f16b63ca2f21c",
+  "sourceHash": "d1bd9409a236ffe6a5a59d980ff9e8c1f20a7720449b28d0ae34a6529c65decd",
+  "fetchedAt": "2026-12-16T02:20:16.522Z",
+  "items": [
+    {
+      "id": "2.1.348#89c2d241",
+      "position": 0
+    },
+    {
+      "id": "2.1.348#dd33fa98",
+      "position": 1
+    },
+    {
+      "id": "2.1.348#8a6c64f5",
+      "position": 2
+    },
+    {
+      "id": "2.1.348#23e56c27",
+      "position": 3
+    },
+    {
+      "id": "2.1.348#64491796",
+      "position": 4
+    },
+    {
+      "id": "2.1.348#6dc33ba5",
+      "position": 5
+    },
+    {
+      "id": "2.1.348#5f7f6205",
+      "position": 6
+    },
+    {
+      "id": "2.1.348#024b4c18",
+      "position": 7
+    },
+    {
+      "id": "2.1.348#bb5e0f56",
+      "position": 8
+    },
+    {
+      "id": "2.1.348#bbe1721e",
+      "position": 9
+    },
+    {
+      "id": "2.1.348#1a07cec1",
+      "position": 10
+    },
+    {
+      "id": "2.1.348#745ebb9c",
+      "position": 11
+    },
+    {
+      "id": "2.1.348#57c99015",
+      "position": 12
+    },
+    {
+      "id": "2.1.348#ec039b46",
+      "position": 13
+    },
+    {
+      "id": "2.1.348#277f0664",
+      "position": 14
+    },
+    {
+      "id": "2.1.348#ea6e51fe",
+      "position": 15
+    },
+    {
+      "id": "2.1.348#4a0c1ec7",
+      "position": 16
+    },
+    {
+      "id": "2.1.348#5d224be7",
+      "position": 17
+    },
+    {
+      "id": "2.1.348#e3a49c9d",
+      "position": 18
+    },
+    {
+      "id": "2.1.348#85de0ad1",
+      "position": 19
+    },
+    {
+      "id": "2.1.348#6859b3ae",
+      "position": 20
+    },
+    {
+      "id": "2.1.348#069f7caf",
+      "position": 21
+    },
+    {
+      "id": "2.1.348#604b6da8",
+      "position": 22
+    },
+    {
+      "id": "2.1.348#901a91a7",
+      "position": 23
+    },
+    {
+      "id": "2.1.348#17c71d74",
+      "position": 24
+    },
+    {
+      "id": "2.1.348#e896a273",
+      "position": 25
+    },
+    {
+      "id": "2.1.348#aa7f0fa5",
+      "position": 26
+    },
+    {
+      "id": "2.1.348#f1e3699c",
+      "position": 27
+    },
+    {
+      "id": "2.1.348#9c13a2db",
+      "position": 28
+    },
+    {
+      "id": "2.1.348#d9272728",
+      "position": 29
+    },
+    {
+      "id": "2.1.348#153d0bb7",
+      "position": 30
+    },
+    {
+      "id": "2.1.348#8447fb7b",
+      "position": 31
+    },
+    {
+      "id": "2.1.348#66ee4273",
+      "position": 32
+    },
+    {
+      "id": "2.1.348#937c8599",
+      "position": 33
+    },
+    {
+      "id": "2.1.348#938a0887",
+      "position": 34
+    },
+    {
+      "id": "2.1.348#f36e2d5a",
+      "position": 35
+    },
+    {
+      "id": "2.1.348#1421be11",
+      "position": 36
+    },
+    {
+      "id": "2.1.348#0dd89ac9",
+      "position": 37
+    },
+    {
+      "id": "2.1.348#d8189e07",
+      "position": 38
+    },
+    {
+      "id": "2.1.348#1ef59a71",
+      "position": 39
+    },
+    {
+      "id": "2.1.348#c6a27b35",
+      "position": 40
+    },
+    {
+      "id": "2.1.348#617e1b8d",
+      "position": 41
+    },
+    {
+      "id": "2.1.348#fb4be42d",
+      "position": 42
+    },
+    {
+      "id": "2.1.348#6f285d46",
+      "position": 43
+    },
+    {
+      "id": "2.1.348#a7549310",
+      "position": 44
+    },
+    {
+      "id": "2.1.348#5787b47d",
+      "position": 45
+    },
+    {
+      "id": "2.1.348#b6f57d82",
+      "position": 46
+    },
+    {
+      "id": "2.1.348#ce795ccd",
+      "position": 47
+    },
+    {
+      "id": "2.1.348#0ebed901",
+      "position": 48
+    },
+    {
+      "id": "2.1.348#c82a9bca",
+      "position": 49
+    },
+    {
+      "id": "2.1.348#15428f60",
+      "position": 50
+    },
+    {
+      "id": "2.1.348#59be0864",
+      "position": 51
+    },
+    {
+      "id": "2.1.348#e51873cf",
+      "position": 52
+    },
+    {
+      "id": "2.1.348#d312406f",
+      "position": 53
+    },
+    {
+      "id": "2.1.348#07addc35",
+      "position": 54
+    },
+    {
+      "id": "2.1.348#e0e43090",
+      "position": 55
+    },
+    {
+      "id": "2.1.348#b172cd0d",
+      "position": 56
+    },
+    {
+      "id": "2.1.348#cc79af81",
+      "position": 57
+    },
+    {
+      "id": "2.1.348#50a84cc4",
+      "position": 58
+    },
+    {
+      "id": "2.1.348#4fab283c",
+      "position": 59
+    },
+    {
+      "id": "2.1.348#1350a757",
+      "position": 60
+    },
+    {
+      "id": "2.1.348#1d4def04",
+      "position": 61
+    },
+    {
+      "id": "2.1.348#0ea2a1ca",
+      "position": 62
+    },
+    {
+      "id": "2.1.348#f225ae8f",
+      "position": 63
+    },
+    {
+      "id": "2.1.348#ec278f71",
+      "position": 64
+    },
+    {
+      "id": "2.1.348#321e8900",
+      "position": 65
+    },
+    {
+      "id": "2.1.348#ab1d9ad4",
+      "position": 66
+    },
+    {
+      "id": "2.1.348#0a7c5dda",
+      "position": 67
+    },
+    {
+      "id": "2.1.348#753ba459",
+      "position": 68
+    },
+    {
+      "id": "2.1.348#a4783f79",
+      "position": 69
+    },
+    {
+      "id": "2.1.348#4834af8b",
+      "position": 70
+    },
+    {
+      "id": "2.1.348#7b4b284c",
+      "position": 71
+    },
+    {
+      "id": "2.1.348#e1e76fd4",
+      "position": 72
+    },
+    {
+      "id": "2.1.348#62dd5860",
+      "position": 73
+    },
+    {
+      "id": "2.1.348#b7b6ffae",
+      "position": 74
+    },
+    {
+      "id": "2.1.348#b4f4dad6",
+      "position": 75
+    },
+    {
+      "id": "2.1.348#15896a7b",
+      "position": 76
+    },
+    {
+      "id": "2.1.348#a0c56f7d",
+      "position": 77
+    },
+    {
+      "id": "2.1.348#12ec4704",
+      "position": 78
+    },
+    {
+      "id": "2.1.348#581ec077",
+      "position": 79
+    },
+    {
+      "id": "2.1.348#7842a325",
+      "position": 80
+    },
+    {
+      "id": "2.1.348#82f85b95",
+      "position": 81
+    },
+    {
+      "id": "2.1.348#f51cf4df",
+      "position": 82
+    },
+    {
+      "id": "2.1.348#3f86071b",
+      "position": 83
+    },
+    {
+      "id": "2.1.348#5cd6d1dc",
+      "position": 84
+    },
+    {
+      "id": "2.1.348#42e1a4b1",
+      "position": 85
+    },
+    {
+      "id": "2.1.348#708277f1",
+      "position": 86
+    },
+    {
+      "id": "2.1.348#c56d23d6",
+      "position": 87
+    },
+    {
+      "id": "2.1.348#8c1becd2",
+      "position": 88
+    },
+    {
+      "id": "2.1.348#a0a1b6ed",
+      "position": 89
+    },
+    {
+      "id": "2.1.348#07e1b646",
+      "position": 90
+    },
+    {
+      "id": "2.1.348#d800e71a",
+      "position": 91
+    },
+    {
+      "id": "2.1.348#878e64ed",
+      "position": 92
+    },
+    {
+      "id": "2.1.348#07e5425a",
+      "position": 93
+    },
+    {
+      "id": "2.1.348#0f4e51c4",
+      "position": 94
+    },
+    {
+      "id": "2.1.348#0601449d",
+      "position": 95
+    },
+    {
+      "id": "2.1.348#de8311dc",
+      "position": 96
+    },
+    {
+      "id": "2.1.348#b637c763",
+      "position": 97
+    },
+    {
+      "id": "2.1.348#d0e0ca15",
+      "position": 98
+    },
+    {
+      "id": "2.1.348#2d1422a2",
+      "position": 99
+    },
+    {
+      "id": "2.1.348#63237c2e",
+      "position": 100
+    },
+    {
+      "id": "2.1.348#0cf68b62",
+      "position": 101
+    },
+    {
+      "id": "2.1.348#ade7d6a2",
+      "position": 102
+    },
+    {
+      "id": "2.1.348#1867cf49",
+      "position": 103
+    }
+  ]
+}
