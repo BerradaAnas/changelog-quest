@@ -98,7 +98,8 @@
       "cloud-providers",
       "self-hosted-environments",
       "monitoring",
-      "claude-apps-gateway"
+      "claude-apps-gateway",
+      "analytics"
     ]
   },
   {

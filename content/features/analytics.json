@@ -1,0 +1,44 @@
+{
+  "id": "analytics",
+  "name": "Usage analytics",
+  "area": "anywhere",
+  "summary": "A web dashboard where admins see how their organization uses Claude Code and how much code it helps ship.",
+  "what": "Organizations get a ready-made analytics dashboard for Claude Code, with no setup in the tool itself. Teams and Enterprise plans open it on claude.ai and see active users, sessions, accepted lines and the accept rate; after connecting GitHub they also see merged pull requests and lines that Claude Code helped write. API customers get a similar dashboard in the Claude Console, with spend per person instead of GitHub metrics.",
+  "impact": [
+    {
+      "title": "Follow adoption",
+      "detail": "Daily users and sessions show who uses Claude Code and where usage drops."
+    },
+    {
+      "title": "Measure shipped work",
+      "detail": "Contribution metrics compare merged pull requests and lines made with Claude Code to all of them."
+    },
+    {
+      "title": "Find helpers",
+      "detail": "A leaderboard of the top 10 contributors, with a CSV export of every user."
+    },
+    {
+      "title": "Track API spend",
+      "detail": "The Console dashboard shows estimated daily cost and spend per member."
+    }
+  ],
+  "howItWorks": [
+    "On Teams or Enterprise, an Admin or Owner opens claude.ai/analytics/claude-code; API customers with the UsageView permission open platform.claude.com/claude-code.",
+    "For contribution metrics (public beta), a GitHub admin installs the Claude GitHub app on the organization.",
+    "An Owner turns on Claude Code analytics and the GitHub analytics toggle in the admin settings, then signs in to GitHub and picks the organizations.",
+    "Data usually shows up within a day and refreshes daily.",
+    "A merged pull request counts lines matched to Claude Code sessions from 21 days before to 2 days after the merge; lock files, build output and heavily rewritten lines are left out.",
+    "Contribution metrics are off for Zero Data Retention organizations and GitHub Enterprise Server repositories, which see usage only."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/analytics"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "0.2.21",
+      "type": "introduced",
+      "note": "No changelog entry names the analytics dashboard, a web service with no Claude Code version requirement; this is the oldest listed release."
+    }
+  ]
+}

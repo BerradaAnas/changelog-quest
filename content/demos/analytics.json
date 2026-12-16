@@ -1,0 +1,135 @@
+{
+  "featureId": "analytics",
+  "title": "Who sees which analytics?",
+  "intro": "Pick an account setup and see what the Claude Code analytics dashboard offers it.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "setup",
+      "label": "Your setup",
+      "options": [
+        "Teams or Enterprise, GitHub analytics on",
+        "Teams or Enterprise, no GitHub connection",
+        "Enterprise with Zero Data Retention",
+        "API customer in the Claude Console"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "setup",
+          "equals": "Teams or Enterprise, GitHub analytics on"
+        }
+      ],
+      "show": {
+        "title": "Usage and contribution metrics",
+        "detail": "With the Claude GitHub app installed and GitHub analytics turned on, the dashboard adds merged pull requests and lines written with Claude Code, a top-10 leaderboard and a CSV export. Data usually arrives within a day.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "GitHub admin",
+            "text": "Installs the Claude GitHub app on the organization."
+          },
+          {
+            "who": "Owner",
+            "text": "Turns on Claude Code analytics and GitHub analytics in admin settings, then picks the GitHub organizations."
+          },
+          {
+            "who": "Admin",
+            "text": "claude.ai/analytics/claude-code",
+            "code": true
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "setup",
+          "equals": "Teams or Enterprise, no GitHub connection"
+        }
+      ],
+      "show": {
+        "title": "Usage metrics only",
+        "detail": "Active users, sessions, accepted lines and the accept rate are there for every Teams and Enterprise account. Pull request metrics need the GitHub setup first.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Admin",
+            "text": "claude.ai/analytics/claude-code",
+            "code": true
+          },
+          {
+            "who": "Dashboard",
+            "text": "Shows usage; contribution metrics stay empty until GitHub is connected."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "setup",
+          "equals": "Enterprise with Zero Data Retention"
+        }
+      ],
+      "show": {
+        "title": "No contribution metrics",
+        "detail": "Organizations with Zero Data Retention can't use contribution metrics, so the dashboard keeps to usage metrics.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Owner",
+            "text": "Tries to set up contribution metrics."
+          },
+          {
+            "who": "Dashboard",
+            "text": "Shows usage metrics only."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "setup",
+          "equals": "API customer in the Claude Console"
+        }
+      ],
+      "show": {
+        "title": "Usage and spend",
+        "detail": "Members with the UsageView permission see accepted lines, accept rate, users, sessions, estimated daily spend and a per-member table. GitHub contribution metrics aren't offered here.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Developer",
+            "text": "platform.claude.com/claude-code",
+            "code": true
+          },
+          {
+            "who": "Dashboard",
+            "text": "Team insights cover the last 30 days by default."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Not scripted",
+    "detail": "This demo only covers the four setups listed."
+  },
+  "quiz": {
+    "question": "What do you need before the Teams or Enterprise dashboard shows pull requests made with Claude Code?",
+    "options": [
+      "Nothing, it is always on",
+      "The Claude GitHub app plus GitHub analytics turned on by an Owner",
+      "OpenTelemetry export on every laptop",
+      "A Claude Console Admin API key"
+    ],
+    "answerIndex": 1,
+    "explanation": "Contribution metrics come from GitHub: a GitHub admin installs the Claude app and an Owner turns on GitHub analytics."
+  },
+  "status": "approved"
+}
