@@ -29,7 +29,10 @@
     "https://code.claude.com/docs/en/desktop-scheduled-tasks",
     "https://code.claude.com/docs/en/desktop-linux",
     "https://code.claude.com/docs/en/desktop-wsl",
-    "https://code.claude.com/docs/en/desktop-ios-simulator"
+    "https://code.claude.com/docs/en/desktop-ios-simulator",
+    "https://code.claude.com/docs/en/desktop-ssh",
+    "https://code.claude.com/docs/en/desktop-ssh-troubleshooting",
+    "https://code.claude.com/docs/en/desktop-ssh-admin"
   ],
   "status": "active",
   "events": [
