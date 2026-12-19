@@ -101,6 +101,13 @@ const badges = badgeList(catalog);
         <button type="button" class="cta" data-save-copy>Copy my save code</button>
         <p class="save-status" data-save-copy-status role="status"></p>
       </div>
+      <textarea
+        class="save-input"
+        data-save-output
+        rows="3"
+        readonly
+        aria-label="Your save code"
+        hidden></textarea>
       <label class="save-label" for="save-code-input">Restore from a save code</label>
       <textarea
         id="save-code-input"

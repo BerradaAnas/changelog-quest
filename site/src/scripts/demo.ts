@@ -2,7 +2,7 @@ import type { Demo, Outcome } from "@cq/schemas";
 import { fillOutcome, renderConfigPreview, runDemo } from "@cq/schemas/demo-engine";
 import { markTried } from "../lib/progress.ts";
 import { readCatalog, showGain, showPill } from "./quest-state.ts";
-import { loadProgress, saveProgress } from "./store.ts";
+import { keepStorage, loadProgress, saveProgress } from "./store.ts";
 
 /** The demo as sent to the browser: the quiz is not shown on the site. */
 type ClientDemo = Omit<Demo, "quiz">;
@@ -83,6 +83,7 @@ function setUp(root: HTMLElement) {
       const after = markTried(before, demo.featureId);
       if (after !== before) {
         saveProgress(after);
+        keepStorage();
         const catalog = readCatalog();
         showPill(after, catalog);
         showGain(before, after, catalog);
