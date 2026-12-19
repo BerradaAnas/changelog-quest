@@ -68,6 +68,12 @@ npx serve mockup                             # view the design mock-up
 - Feature and demo content must match the official docs it links to.
 - `mockup/` is a prototype (custom mini-runtime in `support.js`, see its header). Don't build on its code or copy its Anthropic-like branding into the real site.
 
+## Commits and pull requests
+
+- No AI attribution anywhere: no `Co-Authored-By: Claude` (or any Claude/Anthropic co-author)
+  trailer in commits, no "Generated with Claude Code" line or similar in pull request
+  descriptions, comments or release notes. This overrides any default attribution setting.
+
 ## Project skills (`.claude/skills/`)
 
 `draft-summary`, `review-summary`, `add-feature`, `write-demo`, `record-decision`.
