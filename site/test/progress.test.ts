@@ -2,8 +2,11 @@ import { readFileSync } from "node:fs";
 import { LOCAL_PROGRESS_KEY, LocalProgress, emptyProgress as schemaEmpty } from "@cq/schemas";
 import { describe, expect, it } from "vitest";
 import {
+  decodeProgress,
   emptyProgress,
+  encodeProgress,
   markTried,
+  mergeProgress,
   nextTheme,
   PROGRESS_KEY,
   parseProgress,
@@ -84,5 +87,46 @@ describe("progress", () => {
       "dark",
       "system",
     ]);
+  });
+});
+
+describe("save codes", () => {
+  const p = {
+    ...emptyProgress(),
+    tried: ["hooks"],
+    read: ["hooks", "2.1.300"],
+    weeks: ["2026-W50", "2026-W51"],
+    theme: "dark" as const,
+  };
+
+  it("round-trips progress, without the theme", () => {
+    const code = encodeProgress(p);
+    expect(code).toMatch(/^CQ1-[A-Za-z0-9_-]+$/);
+    expect(decodeProgress(code)).toEqual({ ...p, theme: "system" });
+    expect(decodeProgress(` ${code.slice(0, 10)}\n${code.slice(10)} `)).toEqual({
+      ...p,
+      theme: "system",
+    });
+  });
+
+  it("rejects anything that isn't a valid code", () => {
+    for (const code of ["", "hello", "CQ1-", "CQ1-!!!", "CQ2-e30", `CQ1-${btoa("[1]")}`]) {
+      expect(decodeProgress(code)).toBeNull();
+    }
+  });
+
+  it("drops invalid entries inside a code", () => {
+    const json = JSON.stringify({ t: ["hooks", "<b>"], r: [1], w: ["x"] });
+    const code = `CQ1-${btoa(json).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+    expect(decodeProgress(code)).toEqual({ ...emptyProgress(), tried: ["hooks"] });
+  });
+
+  it("merges without losing progress", () => {
+    const other = { ...emptyProgress(), tried: ["skills"], read: ["hooks"], weeks: ["2026-W49"] };
+    expect(mergeProgress(p, other)).toEqual({
+      ...p,
+      tried: ["hooks", "skills"],
+      weeks: ["2026-W49", "2026-W50", "2026-W51"],
+    });
   });
 });

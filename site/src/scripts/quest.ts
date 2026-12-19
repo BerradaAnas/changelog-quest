@@ -1,5 +1,5 @@
 import { badgesOf, bestStreakOf, levelOf, streakOf, xpOf } from "../lib/game.ts";
-import { resetProgress } from "../lib/progress.ts";
+import { decodeProgress, encodeProgress, mergeProgress, resetProgress } from "../lib/progress.ts";
 import { readCatalog, showPill } from "./quest-state.ts";
 import { loadProgress, saveProgress, storageAvailable } from "./store.ts";
 
@@ -69,6 +69,51 @@ if (root && storageAvailable()) {
     saveProgress(resetProgress(loadProgress()));
     render();
   });
+  setUpSaveCodes(root);
 } else if (blocked) {
   blocked.hidden = false;
+}
+
+function setUpSaveCodes(root: HTMLElement) {
+  const input = root.querySelector<HTMLTextAreaElement>("[data-save-input]");
+  const copyStatus = root.querySelector<HTMLElement>("[data-save-copy-status]");
+  const restoreStatus = root.querySelector<HTMLElement>("[data-save-restore-status]");
+  const say = (node: HTMLElement | null, text: string) => {
+    if (node) node.textContent = text;
+  };
+
+  root.querySelector("[data-save-copy]")?.addEventListener("click", async () => {
+    const code = encodeProgress(loadProgress());
+    try {
+      await navigator.clipboard.writeText(code);
+      say(copyStatus, "Save code copied. Paste it on the quest page of another browser.");
+    } catch {
+      // Clipboard blocked: show the code so it can be copied by hand.
+      if (input) {
+        input.value = code;
+        input.select();
+      }
+      say(copyStatus, "Copy the code from the box below.");
+    }
+  });
+
+  root.querySelector("[data-save-restore]")?.addEventListener("click", () => {
+    const restored = decodeProgress(input?.value ?? "");
+    if (!restored) {
+      say(restoreStatus, "That isn't a valid save code. Check that you copied all of it.");
+      return;
+    }
+    const before = loadProgress();
+    const after = mergeProgress(before, restored);
+    saveProgress(after);
+    render();
+    if (input) input.value = "";
+    const gained = xpOf(after, catalog) - xpOf(before, catalog);
+    say(
+      restoreStatus,
+      gained > 0
+        ? `Progress restored: +${gained} XP.`
+        : "Progress restored. You already had all of it.",
+    );
+  });
 }

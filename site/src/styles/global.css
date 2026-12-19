@@ -1653,3 +1653,41 @@ mark {
 .area-legend strong {
   color: var(--text2);
 }
+
+/* ---- Save codes on /quest/ ---- */
+
+.save-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 12px 0;
+}
+.save-status {
+  margin: 0;
+  color: var(--text2);
+  font-weight: 700;
+}
+.save-label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--text2);
+}
+.save-input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 14px / 1.5 var(--mono);
+  resize: vertical;
+}
+.save-note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
