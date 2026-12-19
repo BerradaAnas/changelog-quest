@@ -798,7 +798,8 @@
     "2.1.353#bc2c4f57": {
       "kind": "added",
       "featureIds": [
-        "self-hosted-environments"
+        "self-hosted-environments",
+        "self-hosted-agent-proxy"
       ]
     },
     "2.1.353#76ef34b5": {

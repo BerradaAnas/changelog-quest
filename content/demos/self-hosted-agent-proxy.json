@@ -1,0 +1,185 @@
+{
+  "featureId": "self-hosted-agent-proxy",
+  "title": "What happens to a request after your hook?",
+  "intro": "A request hook is one program named request that the proxy runs before it asks Anthropic about a request. Pick how the hook ends and see what the session gets.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "result",
+      "label": "How the request hook ends",
+      "options": [
+        "Exits 0",
+        "Exits 2 after writing a reason to standard error",
+        "Exits 3 after writing a full HTTP response",
+        "Exits 3 without writing anything",
+        "Exits 1",
+        "Still running when the timeout ends"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "result",
+          "equals": "Exits 0"
+        }
+      ],
+      "show": {
+        "title": "Passed on to Anthropic's check",
+        "detail": "Exit 0 lets the request go on as if there were no hook: Anthropic checks it against your bundles, and if it's allowed the proxy adds the credential and forwards it.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Hook",
+            "text": "exit 0",
+            "code": true
+          },
+          {
+            "who": "Agent Proxy",
+            "text": "Sends Anthropic a check describing the request."
+          },
+          {
+            "who": "Anthropic",
+            "text": "Answers whether to allow it."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "result",
+          "equals": "Exits 2 after writing a reason to standard error"
+        }
+      ],
+      "show": {
+        "title": "Blocked with a 403",
+        "detail": "Exit 2 blocks the request. The session gets a 403 whose body is what the hook wrote to standard error, and nothing is sent to Anthropic for that request.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Hook",
+            "text": "echo \"deletes are blocked here\" >&2; exit 2",
+            "code": true
+          },
+          {
+            "who": "Agent Proxy",
+            "text": "Answers the session with 403 and that text."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "result",
+          "equals": "Exits 3 after writing a full HTTP response"
+        }
+      ],
+      "show": {
+        "title": "Answered by the hook",
+        "detail": "Exit 3 makes the hook's standard output the whole response, sent byte for byte, then the connection closes. The proxy adds nothing, so the hook must write a complete HTTP/1.1 response.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Hook",
+            "text": "printf 'HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\n\\r\\nok'; exit 3",
+            "code": true
+          },
+          {
+            "who": "Agent Proxy",
+            "text": "Sends that output to the session and closes the connection."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "result",
+          "equals": "Exits 3 without writing anything"
+        }
+      ],
+      "show": {
+        "title": "503: no answer to send",
+        "detail": "The only thing the proxy checks on exit 3 is that the output isn't empty. Empty output counts as a failure, and the request doesn't fall back to Anthropic's check.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Hook",
+            "text": "exit 3",
+            "code": true
+          },
+          {
+            "who": "Agent Proxy",
+            "text": "Answers 503."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "result",
+          "equals": "Exits 1"
+        }
+      ],
+      "show": {
+        "title": "503: the hook failed",
+        "detail": "Any exit code other than 0, 2 or 3 answers 503. That is why the docs suggest ending failed reads and commands with || exit 1: the hook fails closed instead of passing the request.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Hook",
+            "text": "read -r method target _ || exit 1",
+            "code": true
+          },
+          {
+            "who": "Agent Proxy",
+            "text": "Answers 503 and logs agent_proxy_hook_failed."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "result",
+          "equals": "Still running when the timeout ends"
+        }
+      ],
+      "show": {
+        "title": "503 after the timeout",
+        "detail": "SELF_HOSTED_AGENT_PROXY_HOOK_TIMEOUT_SEC sets how long one run may take, 30 seconds by default. At the limit the proxy kills the hook's process group and answers 503.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Agent Proxy",
+            "text": "Waits up to the hook timeout."
+          },
+          {
+            "who": "Agent Proxy",
+            "text": "Kills the hook and answers 503."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick an option",
+    "detail": "This demo only scripts the hook results in the list."
+  },
+  "configPreview": "[Service]\nEnvironment=SELF_HOSTED_AGENT_PROXY_HOOKS_DIR=/etc/agent-proxy/hooks",
+  "quiz": {
+    "question": "Your request hook exits with code 2. What does the session receive?",
+    "options": [
+      "The request goes on to Anthropic's check",
+      "A 403 whose body is what the hook wrote to standard error",
+      "The hook's standard output as the response"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exit 2 blocks: the session gets a 403 with the hook's standard error as the body. Exit 0 passes the request on, and exit 3 sends the hook's own response."
+  },
+  "status": "approved"
+}
