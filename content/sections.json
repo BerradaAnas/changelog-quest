@@ -97,6 +97,7 @@
     "featureIds": [
       "cloud-providers",
       "self-hosted-environments",
+      "self-hosted-agent-proxy",
       "monitoring",
       "claude-apps-gateway",
       "analytics"
