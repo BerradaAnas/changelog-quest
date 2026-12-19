@@ -129,7 +129,11 @@ a:hover {
 .quest-pill[hidden],
 .xp-toast[hidden],
 .quest[hidden],
-.pending-note[hidden] {
+.pending-note[hidden],
+.feature-card[hidden],
+.area[hidden],
+.area-filter[hidden],
+.area-legend[hidden] {
   display: none;
 }
 
@@ -1570,4 +1574,82 @@ mark {
 }
 .kicker .tag.done {
   margin-left: 8px;
+}
+
+/* ---- Feature kind filter and colour key ---- */
+
+.area-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.area-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.area-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text2);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.area-chip:hover {
+  color: var(--text);
+  border-color: var(--area, var(--text2));
+}
+.area-chip[aria-pressed="true"] {
+  background: var(--chip);
+  color: var(--text);
+  border-color: var(--area, var(--text2));
+  box-shadow: inset 0 0 0 1px var(--area, var(--text2));
+}
+.area-chip-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.area-chip[aria-pressed="true"] .area-chip-count {
+  color: var(--text2);
+}
+.area-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--area, var(--accent));
+}
+.area-filter-status {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.area-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--muted);
+}
+.area-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.area-legend strong {
+  color: var(--text2);
 }

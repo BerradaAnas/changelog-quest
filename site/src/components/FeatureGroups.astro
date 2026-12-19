@@ -1,6 +1,6 @@
 ---
 import { demos, features, includeDrafts, releaseByVersion, summaries } from "../lib/content";
-import { featureView, freshness, freshnessReference, newFeatures } from "../lib/features";
+import { AREAS, featureView, freshness, freshnessReference, newFeatures } from "../lib/features";
 import { featuresBySection } from "../lib/sections";
 import FeatureCard from "./FeatureCard.astro";
 
@@ -15,7 +15,36 @@ const views = features.map((f) => featureView(f, ctx));
 const groups = featuresBySection(views);
 const reference = freshnessReference(releaseByVersion.values());
 const fresh = newFeatures(views, reference);
+const total = views.length;
+const countOf = (area: string) => views.filter((v) => v.feature.area === area).length;
 ---
+
+<div class="area-filter" data-area-filter hidden>
+  <div class="area-filter-buttons" role="group" aria-label="Show features by kind">
+    <button type="button" class="area-chip" data-area-choice="all" aria-pressed="true">
+      All <span class="area-chip-count">{total}</span>
+    </button>
+    {
+      AREAS.map((a) => (
+        <button type="button" class="area-chip" data-area={a.id} data-area-choice={a.id} aria-pressed="false" data-hint={a.hint}>
+          <span class="area-dot" aria-hidden="true" />
+          {a.label} <span class="area-chip-count">{countOf(a.id)}</span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="area-filter-status" data-area-status aria-live="polite"></p>
+</div>
+<ul class="area-legend" aria-label="Colour key" data-area-legend>
+  {
+    AREAS.map((a) => (
+      <li data-area={a.id}>
+        <span class="area-dot" aria-hidden="true" />
+        <strong>{a.label}</strong>: {a.hint}
+      </li>
+    ))
+  }
+</ul>
 
 {
   fresh.length > 0 && (
@@ -60,4 +89,5 @@ const fresh = newFeatures(views, reference);
 }
 <script>
   import "../scripts/progress-badges.ts";
+  import "../scripts/area-filter.ts";
 </script>
