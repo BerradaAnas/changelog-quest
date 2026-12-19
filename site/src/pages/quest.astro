@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import { catalog } from "../lib/catalog";
+import { featureById } from "../lib/content";
+import { badgeList, LEVELS, XP } from "../lib/game";
+
+const sections = catalog.sections
+  .filter((s) => s.demoIds.length > 0)
+  .map((s) => ({
+    ...s,
+    features: s.demoIds.flatMap((id) => {
+      const f = featureById.get(id);
+      return f ? [{ id, name: f.name }] : [];
+    }),
+  }));
+const badges = badgeList(catalog);
+---
+
+<Base
+  title="Your quest | Changelog Quest"
+  description="Earn XP, levels and badges as you read Claude Code features and releases and try the hands-on examples. Progress stays in your browser."
+>
+  <section class="hero">
+    <h1>Your quest</h1>
+    <p>
+      Read feature pages and releases, try the hands-on examples, and come back each week. Your
+      progress is kept only in this browser: no account, nothing is sent anywhere.
+    </p>
+  </section>
+
+  <noscript>
+    <p class="pending-note">The quest needs JavaScript and browser storage. Everything else on the site works without them.</p>
+  </noscript>
+  <p class="pending-note" data-quest-blocked hidden>
+    Your browser blocks storage for this site, so progress can't be kept. Everything else works.
+  </p>
+
+  <div class="quest" data-quest hidden>
+    <section class="quest-level" aria-labelledby="level">
+      <p class="kicker">Level <span data-quest-level-number>1</span></p>
+      <h2 id="level" data-quest-level-name>{LEVELS[0].name}</h2>
+      <label class="quest-xp-label" for="quest-xp" data-quest-xp-text>0 XP</label>
+      <progress id="quest-xp" class="quest-xp" data-quest-xp max="100" value="0"></progress>
+      <p class="quest-streak" data-quest-streak></p>
+    </section>
+
+    <section class="quest-block" aria-labelledby="earn">
+      <h2 id="earn">How to earn XP</h2>
+      <ul class="quest-rules">
+        <li><strong>+{XP.demo}</strong> run a hands-on example</li>
+        <li><strong>+{XP.feature}</strong> read a feature page</li>
+        <li><strong>+{XP.release}</strong> read a release page</li>
+        <li><strong>+{XP.section}</strong> try every example in a section</li>
+      </ul>
+    </section>
+
+    <section class="quest-block" aria-labelledby="badges">
+      <h2 id="badges">Badges</h2>
+      <ul class="badge-grid">
+        {
+          badges.map((b) => (
+            <li class="badge-card" data-badge={b.id}>
+              <strong>{b.name}</strong>
+              <span>{b.description}</span>
+              <span class="tag badge-state" data-badge-state>Locked</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="quest-block" aria-labelledby="sections">
+      <h2 id="sections">Hands-on examples by section</h2>
+      {
+        sections.map((s) => (
+          <section class="quest-section" aria-labelledby={`quest-${s.id}`}>
+            <h3 id={`quest-${s.id}`}>
+              {s.label} <span class="quest-count" data-section-count={s.id}>0 of {s.features.length} tried</span>
+            </h3>
+            <ul class="quest-features">
+              {s.features.map((f) => (
+                <li>
+                  <a href={`/features/${f.id}/#try`}>{f.name}</a>
+                  <span class="tag done" data-progress-for={f.id} hidden></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+
+    <section class="quest-block" aria-labelledby="reset">
+      <h2 id="reset">Start over</h2>
+      <p>Clears your XP, badges and streak in this browser. Your theme choice is kept.</p>
+      <button type="button" class="soft" data-quest-reset>Reset progress</button>
+    </section>
+  </div>
+</Base>
+<script>
+  import "../scripts/quest.ts";
+</script>

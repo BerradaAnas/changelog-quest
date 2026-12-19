@@ -17,3 +17,15 @@ export function saveProgress(progress: LocalProgress): void {
     // Nothing to do: progress simply isn't kept.
   }
 }
+
+/** False when the browser blocks storage, so progress can't be kept. */
+export function storageAvailable(): boolean {
+  try {
+    const probe = `${PROGRESS_KEY}:probe`;
+    localStorage.setItem(probe, "1");
+    localStorage.removeItem(probe);
+    return true;
+  } catch {
+    return false;
+  }
+}

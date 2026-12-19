@@ -139,16 +139,20 @@ IngestRun {                  // content/runs/<date>.json, only when something ch
 }
 ```
 
-### 4.5 Visitor side (browser only, never sent anywhere)
+### 4.5 Visitor side (browser only, never sent anywhere; ADR 0021)
 
 ```ts
 LocalProgress {              // localStorage key "changelog-quest:progress"
-  v: 1                       // schema version for migrations
-  tried: string[]
-  quiz: Record<string, boolean>
+  v: 2                       // schema version for migrations (v1 is migrated)
+  tried: string[]            // features whose demo was run
+  read: string[]             // feature ids and release versions whose page was opened
+  weeks: string[]            // ISO weeks with a visit, e.g. "2026-W51", last 52
   theme: "system" | "light" | "dark"
 }
 ```
+
+XP, levels, badges and the weekly streak are derived from these facts in the browser, never
+stored (section 5.4).
 
 ### 4.6 Relationships
 
@@ -189,6 +193,15 @@ Releases are grouped by calendar week (Monday to Sunday, UTC):
 - Every demo is reviewed before it's published, and each rule's outcome must match the documentation. For the feature bot's demos, merging its pull request is the review (ADR 0020).
 - When a feature gets an `updated`, `deprecated` or `removed` event, its demo goes back to `draft`.
 - Visitor input is only matched against rules and shown back as text. It is never executed or sent anywhere.
+
+### 5.4 Quest (ADR 0021)
+
+- No accounts: the game runs in the visitor's browser from `LocalProgress`.
+- XP: a release page read is 5, a feature page read 10, a demo run 25, and every demo of a
+  section tried is +50. Five levels at fixed thresholds (Newcomer to Expert).
+- Badges: first demo, each section completed, all demos, newest release read, 4- and 12-week
+  streaks. The streak counts consecutive weeks with a visit.
+- The header shows level and XP; `/quest/` shows the details and can reset progress.
 
 ## 6. Architecture
 
@@ -265,7 +278,7 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 - **Schema gate.** AI output that doesn't match the schema is rejected, never patched by hand.
 - **Repository hygiene.** Protected `main` branch, changes only through reviewed pull requests, pinned action versions, Dependabot updates.
 - **Site headers.** Content Security Policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
-- **Privacy.** No analytics cookies, no personal data. Visitor progress stays in their browser.
+- **Privacy.** No analytics cookies, no personal data, no accounts (ADR 0021). Visitor progress stays in their browser.
 
 ## 8. Cost
 

@@ -40,7 +40,7 @@ const docLabel = (url: string) =>
   new URL(url).pathname.replace(/^\/docs\/en\//, "").replace(/\/$/, "");
 ---
 
-<Base title={`${feature.name} in Claude Code | Changelog Quest`} description={feature.summary} wide>
+<Base title={`${feature.name} in Claude Code | Changelog Quest`} description={feature.summary} wide readId={feature.id}>
   <div class="doc-layout">
   <nav class="doc-nav" aria-label="All features">
     <details class="doc-nav-mobile">

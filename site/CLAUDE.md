@@ -7,7 +7,7 @@ also builds the Pagefind search index; `pnpm check:dist` then checks the built p
   with `@cq/schemas`. Do not redefine schemas or re-implement the coverage check or demo
   engine here.
 - Display logic lives in pure, tested modules in `src/lib/` (`timeline.ts`: weekly grouping,
-  summary visibility; `features.ts`: feature history; `rss.ts`; `progress.ts`). Keep `.astro`
+  summary visibility; `features.ts`: feature history; `rss.ts`; `progress.ts`; `game.ts`: quest XP, levels, badges, streak). Keep `.astro`
   files to markup; test new logic in `test/`.
 - Features are grouped like the official docs' sections (`content/sections.json`, read by
   `src/lib/sections.ts`; `pnpm validate` checks every feature sits in exactly one section); feature pages show that sidebar, an "On this page" list
@@ -16,8 +16,11 @@ also builds the Pagefind search index; `pnpm check:dist` then checks the built p
   a "New features" section; older ones updated in that window get "Updated". The window is
   measured from the newest release, not the build time, so builds stay reproducible.
 - Pages: `/` (features and timeline), `/features/`, `/features/<id>/`, `/releases/<version>/`,
-  `/search/`, `/rss.xml`. Only feature pages and summarized release pages carry
+  `/search/`, `/quest/`, `/rss.xml`. Only feature pages and summarized release pages carry
   `data-pagefind-body`, so only they are searchable.
+- Quest (ADR 0021): no accounts. `LocalProgress` stores only facts (tried, read, weeks); XP,
+  levels and badges are derived by `game.ts` from a catalog (`lib/catalog.ts`) that `Base.astro`
+  writes into the header pill's `data-catalog`. Pages pass `readId` to `Base` to count as read.
 - `pnpm dev:drafts` (`CQ_DRAFTS=1`) previews draft summaries and demos, labelled as drafts.
   Never set it for a real build.
 - Only our own words appear (ADR 0008). A summary is shown only when approved and its

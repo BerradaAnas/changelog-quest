@@ -7,13 +7,20 @@ import {
   nextTheme,
   PROGRESS_KEY,
   parseProgress,
+  resetProgress,
 } from "../src/lib/progress.ts";
 
 describe("progress", () => {
   it("stays in step with the LocalProgress schema", () => {
     expect(PROGRESS_KEY).toBe(LOCAL_PROGRESS_KEY);
     expect(emptyProgress()).toEqual(schemaEmpty());
-    const stored = JSON.stringify({ v: 1, tried: ["hooks"], quiz: { hooks: true }, theme: "dark" });
+    const stored = JSON.stringify({
+      v: 2,
+      tried: ["hooks"],
+      read: ["hooks", "2.1.300"],
+      weeks: ["2026-W50", "2026-W51"],
+      theme: "dark",
+    });
     expect(LocalProgress.parse(parseProgress(stored))).toEqual(JSON.parse(stored));
   });
 
@@ -23,6 +30,11 @@ describe("progress", () => {
     expect(script).toContain(`saved.v === ${emptyProgress().v}`);
   });
 
+  it("migrates version 1, dropping quiz answers", () => {
+    const v1 = JSON.stringify({ v: 1, tried: ["hooks"], quiz: { hooks: true }, theme: "dark" });
+    expect(parseProgress(v1)).toEqual({ ...emptyProgress(), tried: ["hooks"], theme: "dark" });
+  });
+
   it("starts fresh on unreadable data or another version", () => {
     for (const text of [
       null,
@@ -30,7 +42,8 @@ describe("progress", () => {
       "{",
       "[]",
       '"x"',
-      JSON.stringify({ v: 2, tried: [], quiz: {} }),
+      JSON.stringify({ v: 3, tried: [] }),
+      JSON.stringify({ v: 2, tried: "hooks" }),
     ]) {
       expect(parseProgress(text)).toEqual(emptyProgress());
     }
@@ -38,19 +51,31 @@ describe("progress", () => {
 
   it("drops entries that are not valid", () => {
     const text = JSON.stringify({
-      v: 1,
+      v: 2,
       tried: ["hooks", "hooks", "<script>", 3],
-      quiz: { hooks: "yes", skills: false, "Bad Id": true },
+      read: ["2.1.300", "Bad Id", "skills", null],
+      weeks: ["2026-W51", "2026-W50", "W51", "2026-W51"],
       theme: "pink",
     });
     const parsed = parseProgress(text);
-    expect(parsed).toEqual({ v: 1, tried: ["hooks"], quiz: { skills: false }, theme: "system" });
+    expect(parsed).toEqual({
+      v: 2,
+      tried: ["hooks"],
+      read: ["2.1.300", "skills"],
+      weeks: ["2026-W50", "2026-W51"],
+      theme: "system",
+    });
     expect(LocalProgress.safeParse(parsed).success).toBe(true);
   });
 
   it("records each try once", () => {
     const p = markTried(markTried(emptyProgress(), "hooks"), "hooks");
     expect(p.tried).toEqual(["hooks"]);
+  });
+
+  it("resets everything but the theme", () => {
+    const p = { ...markTried(emptyProgress(), "hooks"), read: ["hooks"], theme: "dark" as const };
+    expect(resetProgress(p)).toEqual({ ...emptyProgress(), theme: "dark" });
   });
 
   it("cycles themes", () => {
