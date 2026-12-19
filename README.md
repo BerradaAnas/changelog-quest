@@ -1,77 +1,56 @@
 # Changelog Quest
 
-**Every Claude Code update, summarized and playable.**
+**Keep up with Claude Code in minutes, not hours.**
 
-Changelog Quest is an open, no-login website that turns the official Claude Code changelog and documentation into something you can understand in a few minutes:
+👉 **[changelog-quest.pages.dev](https://changelog-quest.pages.dev)**
 
-- **Short summaries** of every release, in our own words, with nothing left out. Every release links to its section of the original changelog.
-- **Plain-language feature pages**: what a feature does, why it matters, and how it works.
-- **Hands-on examples**: small scripted JavaScript simulations. You type or pick something and see what the feature would do. No AI runs in your browser, and every outcome is written and reviewed in advance.
+Claude Code ships new versions several times a week, and its changelog and documentation keep
+growing. Changelog Quest turns all of it into short, plain-language pages you can read over a
+coffee, and small examples you can try right in your browser.
 
-## Why
+## What you get
 
-Documentation is long and sometimes tricky, and new features ship often. Developers and newcomers shouldn't have to read everything to stay current. Changelog Quest is the shortcut: the full picture of what changed and how to use it, quickly, in a clean and friendly interface.
+- **Every release, summarized.** One short card per release (or per week when several ship),
+  written in plain words. Nothing is left out: each summary covers every change and links to
+  the original changelog.
+- **Features explained simply.** 60+ feature pages that answer three questions: what is it, why
+  does it matter, and how does it work. Each one links to the official docs.
+- **Try it yourself.** Hands-on examples let you pick or type something and see what Claude Code
+  would do: when a hook blocks a command, how a permission rule applies, what a setting changes.
+  No setup, no AI running, nothing to install.
+- **See what's new at a glance.** New and recently updated features are flagged, and you can
+  filter features by kind: built in, extensions, or where you use Claude Code.
+- **Make it a quest.** Earn XP for reading pages and trying examples, level up, collect badges
+  and keep a weekly streak. Your progress stays in your browser: no account, no tracking.
+- **Search and RSS.** Find any feature or release instantly, or follow new releases from your
+  feed reader.
 
-## Status
+## Who it's for
 
-**Phase 1: Claude Code only.** We start with one source, stabilize it, and only then add the Claude Developer Platform changelog (phase 2).
+- **Developers using Claude Code** who want to know what changed this week without reading the
+  whole changelog.
+- **Newcomers** who want to understand what Claude Code can do before diving into the docs.
+- **Team leads** who need a quick way to share what a new release means for their team.
 
-Current stage: **built, filling in content before launch**.
+## Why trust it
 
-- [x] Interactive mock-up (`mockup/`)
-- [x] Data model and architecture (`docs/conception.md`)
-- [x] Workspace, schemas, content validator and CI
-- [x] Ingestion pipeline and daily workflow (the workflow needs a GitHub App, see `docs/operations.md`)
-- [x] Static website: timeline, feature pages, hands-on examples, search, RSS
-- [ ] Summaries for past releases (drafted in batches, each reviewed by a person)
-- [ ] Hosting and first public release
-
-## Repository layout
-
-```
-schemas/             Zod schemas and shared rules (@cq/schemas)
-pipeline/            Ingestion scripts and content validator (@cq/pipeline)
-content/             The content, as JSON (releases, summaries, features, demos)
-site/                Static website (@cq/site, Astro)
-mockup/              Interactive design mock-up
-docs/
-  conception.md      Data model, rules, security and build plan
-  architecture.md    How the parts fit together
-  operations.md      Drafting summaries, the daily ingest, hosting
-  decisions/         Decision records
-```
-
-## Develop
-
-Requires Node 24. pnpm comes through Corepack.
-
-```bash
-corepack enable
-pnpm install
-pnpm check      # lint, typecheck, tests, content validation, build and built-site checks
-pnpm dev        # the site, locally
-pnpm dev:drafts # the same, also showing draft summaries and examples
-```
-
-## View the mock-up
-
-Open `mockup/index.html` in a browser, or serve the folder locally:
-
-```bash
-npx serve mockup
-```
-
-The mock-up uses sample entries. Real content will come from the ingestion pipeline described in [`docs/conception.md`](docs/conception.md).
-
-## Principles
-
-- **Accurate first.** Every summary links to its source, and a release can't be published until every original changelog entry is covered.
-- **Simple and fast.** Static site, no accounts, no tracking. Progress is stored only in your browser.
-- **Secure by default.** No public write paths, secrets only in CI, AI output treated as untrusted text.
+- **Complete.** A release summary is only published once every change in the original
+  changelog is accounted for.
+- **Checked.** Feature pages and examples are matched against the official documentation and
+  reviewed before they go live.
+- **Current.** New releases and features are picked up daily.
+- **Private.** No sign-up, no cookies, no analytics.
 
 ## Disclaimer
 
-Changelog Quest is an independent, open-source project. It is **not affiliated with or endorsed by Anthropic**. Claude and Claude Code are products of Anthropic. Always check the [official documentation](https://docs.claude.com) for authoritative information.
+Changelog Quest is an independent, open-source project. It is **not affiliated with or endorsed
+by Anthropic**. Claude and Claude Code are products of Anthropic. For authoritative information,
+see the [official Claude Code documentation](https://code.claude.com/docs/en/overview).
+
+## Contributing
+
+Ideas and bug reports are welcome in [issues](https://github.com/BerradaAnas/changelog-quest/issues).
+To work on the project itself, start with the [docs](docs/).
 
 ## License
 
