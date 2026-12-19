@@ -28,7 +28,7 @@ env:
   # Keep in step with config.featureBranch in pipeline/src/config.ts.
   FEATURE_BRANCH: bot/features
   # Pinned Claude Code version and model, as in ingest.yml (ADR 0018).
-  CLAUDE_CODE_VERSION: 2.1.332
+  CLAUDE_CODE_VERSION: 2.1.353
   DRAFT_MODEL: claude-opus-5-5
 
 jobs:

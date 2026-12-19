@@ -27,3 +27,5 @@ model: sonnet
 6. If you added an `updated`, `deprecated` or `removed` event and the feature has a demo, set
    the demo's `status` to `draft` and say so (ADR 0007).
 7. Run `pnpm validate`. Warnings about events with no linked items mean step 5 is incomplete.
+   If the release truly has no item for it (cloud services, docs-only launches), set
+   `"noChangelogItem": true` on the event and say why in its `note` (ADR 0022).

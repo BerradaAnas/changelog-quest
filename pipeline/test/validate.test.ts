@@ -102,6 +102,29 @@ describe("validateContent", () => {
     expect(messages).toContain("no release 9.9.9");
   });
 
+  it("warns about events no item links, unless marked noChangelogItem", async () => {
+    const files = content();
+    const feature = files["features/hooks.json"] as { events: Record<string, unknown>[] };
+    (
+      files["summaries/2.0.14.json"] as {
+        classifications: Record<string, { featureIds: string[] }>;
+      }
+    ).classifications[hookId]!.featureIds = [];
+    const unlinked = "introduced event in 2.0.14, but no item of that release links to hooks";
+    expect((await run(files)).map((i) => i.message)).toContain(unlinked);
+    feature.events[0]!.noChangelogItem = true;
+    expect((await run(files)).map((i) => i.message)).not.toContain(unlinked);
+  });
+
+  it("flags noChangelogItem on an event an item links", async () => {
+    const files = content();
+    const feature = files["features/hooks.json"] as { events: Record<string, unknown>[] };
+    feature.events[0]!.noChangelogItem = true;
+    expect((await run(files)).map((i) => i.message)).toContain(
+      "introduced event in 2.0.14 is marked noChangelogItem, but an item links hooks",
+    );
+  });
+
   it("places every feature in exactly one section", async () => {
     const files = content();
     files["sections.json"] = [

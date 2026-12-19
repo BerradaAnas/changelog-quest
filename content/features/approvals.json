@@ -40,7 +40,8 @@
     {
       "version": "2.1.331",
       "type": "introduced",
-      "note": "No changelog entry names Claude Approvals; its /claude-approvals command needs Claude Code 2.1.331 or later."
+      "note": "No changelog entry names Claude Approvals; its /claude-approvals command needs Claude Code 2.1.331 or later.",
+      "noChangelogItem": true
     }
   ]
 }
