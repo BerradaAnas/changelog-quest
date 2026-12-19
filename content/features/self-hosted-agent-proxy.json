@@ -1,0 +1,51 @@
+{
+  "id": "self-hosted-agent-proxy",
+  "name": "Self-hosted Agent Proxy",
+  "area": "anywhere",
+  "summary": "A proxy you run in your own network that lets sessions on self-hosted runners call your services without ever holding their credentials.",
+  "what": "The self-hosted Agent Proxy sits between the Claude Code sessions on your self-hosted runners and every service they call, the Anthropic API included. Before it forwards a request, it asks Anthropic whether one of your Claude Tag bundles allows it; if so, it adds the right credential and sends the request on from your network. Hosts that no bundle allows are refused, apart from a few Anthropic hosts allowed by default. It is in public beta, runs on Linux with claude self-hosted-agent-proxy, needs Claude Tag set up, and isn't offered to organizations with restricted compliance settings such as HIPAA.",
+  "impact": [
+    {
+      "title": "No secrets in sessions",
+      "detail": "Sessions can call your internal APIs without being handed their credentials; the proxy adds them on the way out. Prefer narrow, short-lived tokens, since a service that echoes one back exposes it."
+    },
+    {
+      "title": "Keep values on your side",
+      "detail": "Secret references point to a secrets file on the proxy's machine, or to AWS or Google Cloud secret managers, instead of storing the value on claude.ai."
+    },
+    {
+      "title": "Your own rules first",
+      "detail": "An optional request hook can block or answer a request before Anthropic ever sees it."
+    },
+    {
+      "title": "Control what is shared",
+      "detail": "Checks carry request details but no bodies, and you can redact or strip header and query values."
+    }
+  ],
+  "howItWorks": [
+    "Update every runner in the environment, then issue an Agent Proxy key and set the proxy up on its own VM or Kubernetes pod.",
+    "Point the runners at the proxy, make them trust its certificate authorities, and apply an egress rule so they can reach only the proxy.",
+    "For each request, the proxy decrypts it, runs your request hook if you installed one, then sends Anthropic a check describing it.",
+    "When the check allows it, the proxy adds the host's credential from its secrets file, its own cloud identity or your bundle, and forwards it.",
+    "Health checks such as /readyz and claude self-hosted-agent-proxy doctor show whether the proxy works.",
+    "Git over SSH, GitHub's GraphQL API, gRPC and WebSockets to other hosts don't work through the proxy."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-setup",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-data",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-reference"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.353",
+      "type": "introduced",
+      "note": "Added claude self-hosted-agent-proxy, bringing Claude Tag configurations to self-hosted environments (public beta, Linux)."
+    }
+  ]
+}
