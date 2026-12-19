@@ -29,3 +29,11 @@ export function storageAvailable(): boolean {
     return false;
   }
 }
+
+/**
+ * Asks the browser not to clear the site's storage on its own (some clear it after weeks
+ * unused). Firefox may ask the visitor, so call it only after they earn or manage progress.
+ */
+export function keepStorage(): void {
+  navigator.storage?.persist?.().catch(() => undefined);
+}

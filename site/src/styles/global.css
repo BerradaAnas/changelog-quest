@@ -133,7 +133,8 @@ a:hover {
 .feature-card[hidden],
 .area[hidden],
 .area-filter[hidden],
-.area-legend[hidden] {
+.area-legend[hidden],
+.save-input[hidden] {
   display: none;
 }
 

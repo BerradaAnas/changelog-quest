@@ -1,7 +1,7 @@
 import { badgesOf, bestStreakOf, levelOf, streakOf, xpOf } from "../lib/game.ts";
 import { decodeProgress, encodeProgress, mergeProgress, resetProgress } from "../lib/progress.ts";
 import { readCatalog, showPill } from "./quest-state.ts";
-import { loadProgress, saveProgress, storageAvailable } from "./store.ts";
+import { keepStorage, loadProgress, saveProgress, storageAvailable } from "./store.ts";
 
 /** Fills the /quest/ page from local progress (ADR 0021). Text only, via textContent. */
 const root = document.querySelector<HTMLElement>("[data-quest]");
@@ -76,6 +76,7 @@ if (root && storageAvailable()) {
 
 function setUpSaveCodes(root: HTMLElement) {
   const input = root.querySelector<HTMLTextAreaElement>("[data-save-input]");
+  const output = root.querySelector<HTMLTextAreaElement>("[data-save-output]");
   const copyStatus = root.querySelector<HTMLElement>("[data-save-copy-status]");
   const restoreStatus = root.querySelector<HTMLElement>("[data-save-restore-status]");
   const say = (node: HTMLElement | null, text: string) => {
@@ -84,16 +85,18 @@ function setUpSaveCodes(root: HTMLElement) {
 
   root.querySelector("[data-save-copy]")?.addEventListener("click", async () => {
     const code = encodeProgress(loadProgress());
+    keepStorage();
     try {
       await navigator.clipboard.writeText(code);
       say(copyStatus, "Save code copied. Paste it on the quest page of another browser.");
     } catch {
       // Clipboard blocked: show the code so it can be copied by hand.
-      if (input) {
-        input.value = code;
-        input.select();
+      if (output) {
+        output.value = code;
+        output.hidden = false;
+        output.select();
       }
-      say(copyStatus, "Copy the code from the box below.");
+      say(copyStatus, "Your browser blocked copying. Copy the code from the box below.");
     }
   });
 
@@ -106,6 +109,7 @@ function setUpSaveCodes(root: HTMLElement) {
     const before = loadProgress();
     const after = mergeProgress(before, restored);
     saveProgress(after);
+    keepStorage();
     render();
     if (input) input.value = "";
     const gained = xpOf(after, catalog) - xpOf(before, catalog);
