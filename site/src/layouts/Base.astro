@@ -4,6 +4,7 @@ import "@fontsource/atkinson-hyperlegible-next/400-italic.css";
 import "@fontsource/atkinson-hyperlegible-next/700.css";
 import "@fontsource/source-serif-4/600.css";
 import "../styles/global.css";
+import { catalog } from "../lib/catalog";
 import { SITE_NAME } from "../lib/content";
 
 interface Props {
@@ -11,8 +12,10 @@ interface Props {
   description: string;
   /** Wider main column, for pages with side navigation. */
   wide?: boolean;
+  /** Feature id or release version this page counts as read in the quest (ADR 0021). */
+  readId?: string;
 }
-const { title, description, wide = false } = Astro.props;
+const { title, description, wide = false, readId } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const current = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined);
@@ -39,6 +42,9 @@ const current = (prefix: string) => (path.startsWith(prefix) ? "page" : undefine
           <a href="/#timeline">Releases</a>
           <a href="/features/" aria-current={current("/features/")}>Features</a>
           <a href="/search/" aria-current={current("/search/")}>Search</a>
+          <a class="quest-pill" href="/quest/" data-quest-pill data-catalog={JSON.stringify(catalog)} aria-current={current("/quest/")} hidden>
+            <span data-quest-pill-text>Your quest</span>
+          </a>
           <button type="button" class="theme-toggle" data-theme-toggle data-mode="system" aria-label="Theme: system" title="Theme: system" hidden>
             <svg class="icon icon-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
             <svg class="icon icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
@@ -47,9 +53,10 @@ const current = (prefix: string) => (path.startsWith(prefix) ? "page" : undefine
         </nav>
       </div>
     </header>
-    <main id="main" class:list={["wrap", { wide }]}>
+    <main id="main" class:list={["wrap", { wide }]} data-read-id={readId}>
       <slot />
     </main>
+    <p class="xp-toast" data-xp-toast role="status" hidden></p>
     <footer class="site-footer">
       <div class="wrap">
         <span>Independent open-source project, not affiliated with or endorsed by Anthropic.</span>
@@ -66,6 +73,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? "page" : undefine
     </footer>
     <script>
       import "../scripts/theme.ts";
+      import "../scripts/visit.ts";
     </script>
   </body>
 </html>

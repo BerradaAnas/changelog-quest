@@ -41,6 +41,7 @@ const linked = (summary?.featureIds ?? []).flatMap((id) => {
       <div>
         <span class="kicker">
           Version {entry.version} · {releaseDate(entry.publishedAt, entry.estimated)}
+          {permalink && <span class="tag done" data-read-for={entry.version} hidden></span>}
         </span>
         <Title class="version-title">{summary ? summary.title : "Summary coming"}</Title>
         {summary && <p class="headline">{summary.headline}</p>}
