@@ -98,6 +98,13 @@ export function featureView(feature: Feature, ctx: FeatureContext): FeatureView 
   };
 }
 
+/** Feature areas in display order, with the colour legend's labels. */
+export const AREAS = [
+  { id: "core", label: "Built in", hint: "part of Claude Code itself" },
+  { id: "extend", label: "Extensions", hint: "hooks, MCP, plugins, skills" },
+  { id: "anywhere", label: "Anywhere", hint: "IDEs, web, CI and other surfaces" },
+] as const satisfies readonly { id: Feature["area"]; label: string; hint: string }[];
+
 /** Features count as new or recently updated for this many days. */
 export const FRESH_DAYS = 7;
 const DAY_MS = 24 * 60 * 60 * 1000;
