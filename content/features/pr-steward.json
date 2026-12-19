@@ -42,7 +42,8 @@
     {
       "version": "2.1.317",
       "type": "introduced",
-      "note": "PR Steward is a cloud agent with no changelog entry; 2.1.317 is the oldest Claude Code version its docs accept on self-hosted runners."
+      "note": "PR Steward is a cloud agent with no changelog entry; 2.1.317 is the oldest Claude Code version its docs accept on self-hosted runners.",
+      "noChangelogItem": true
     }
   ]
 }

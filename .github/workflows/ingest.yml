@@ -22,7 +22,7 @@ env:
   # Keep in step with config.ingestBranch in pipeline/src/config.ts.
   INGEST_BRANCH: bot/ingest
   # Pinned Claude Code version and model for the drafting bot (ADR 0018).
-  CLAUDE_CODE_VERSION: 2.1.332
+  CLAUDE_CODE_VERSION: 2.1.353
   DRAFT_MODEL: claude-opus-5-5
   DRAFT_DIR: /tmp/cq-drafts
 

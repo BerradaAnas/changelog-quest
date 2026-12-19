@@ -102,6 +102,7 @@ FeatureEvent {               // powers "Update history" on a feature page
   version: string            // -> Release
   type: "introduced" | "updated" | "deprecated" | "removed"
   note: string               // related items are derived from summary classifications
+  noChangelogItem?: true     // the release has no changelog item for it (ADR 0022)
 }
 
 Demo {                       // content/demos/<featureId>.json, no AI at runtime

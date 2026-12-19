@@ -9,6 +9,11 @@ export const FeatureEvent = z.strictObject({
   version: Version,
   type: z.enum(["introduced", "updated", "deprecated", "removed"]),
   note: z.string().min(1),
+  /**
+   * Set when the release has no changelog item about this event (cloud services, docs-only
+   * launches), so no summary can link it (ADR 0022). Silences the validator's warning.
+   */
+  noChangelogItem: z.literal(true).optional(),
 });
 export type FeatureEvent = z.infer<typeof FeatureEvent>;
 

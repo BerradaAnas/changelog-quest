@@ -104,7 +104,11 @@ export async function validateContent(root: string): Promise<FileIssue[]> {
       if (!releaseByVersion.has(e.version))
         error(`event ${e.type} references unknown release ${e.version}`);
       const linked = linkedFeatures.get(e.version);
-      if (linked && !linked.has(f.id)) {
+      if (linked && e.noChangelogItem && linked.has(f.id)) {
+        warn(
+          `${e.type} event in ${e.version} is marked noChangelogItem, but an item links ${f.id}`,
+        );
+      } else if (linked && !linked.has(f.id) && !e.noChangelogItem) {
         warn(`${e.type} event in ${e.version}, but no item of that release links to ${f.id}`);
       }
     }

@@ -39,7 +39,8 @@
     {
       "version": "2.1.330",
       "type": "introduced",
-      "note": "Added the /ship and /steward commands."
+      "note": "Added the /ship and /steward commands.",
+      "noChangelogItem": true
     }
   ]
 }
