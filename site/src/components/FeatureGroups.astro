@@ -21,7 +21,7 @@ const fresh = newFeatures(views, reference);
   fresh.length > 0 && (
     <section class="area new-features" aria-labelledby="section-new">
       <Heading id="section-new">New features</Heading>
-      <p class="blurb">Introduced in the last 30 days of releases, newest first.</p>
+      <p class="blurb">Introduced in the last 7 days of releases, newest first.</p>
       <ul class="feature-grid">
         {fresh.map((v) => (
           <FeatureCard

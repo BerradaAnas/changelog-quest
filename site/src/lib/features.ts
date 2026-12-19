@@ -99,7 +99,7 @@ export function featureView(feature: Feature, ctx: FeatureContext): FeatureView 
 }
 
 /** Features count as new or recently updated for this many days. */
-export const FRESH_DAYS = 30;
+export const FRESH_DAYS = 7;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
