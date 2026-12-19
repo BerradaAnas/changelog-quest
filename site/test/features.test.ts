@@ -113,7 +113,7 @@ describe("featureView", () => {
 describe("freshness", () => {
   const dated = new Map([
     ["1.0.1", { ...release("1.0.1", "01"), publishedAt: "2026-01-01T00:00:00.000Z" }],
-    ["1.0.2", { ...release("1.0.2", "01"), publishedAt: "2026-02-20T00:00:00.000Z" }],
+    ["1.0.2", { ...release("1.0.2", "01"), publishedAt: "2026-02-25T00:00:00.000Z" }],
     ["1.0.3", { ...release("1.0.3", "01"), publishedAt: "2026-03-01T00:00:00.000Z" }],
   ]);
   const view = (events: Feature["events"], id = "hooks") =>
@@ -125,19 +125,31 @@ describe("freshness", () => {
     expect(freshnessReference([])).toBeUndefined();
   });
 
-  it("marks features introduced within 30 days as new", () => {
+  it("marks features introduced within 7 days as new", () => {
     const v = view([{ version: "1.0.2", type: "introduced", note: "N." }]);
-    expect(v.introducedAt).toBe("2026-02-20T00:00:00.000Z");
+    expect(v.introducedAt).toBe("2026-02-25T00:00:00.000Z");
     expect(freshness(v, reference)).toBe("new");
   });
 
-  it("marks older features updated within 30 days as updated", () => {
+  it("marks older features updated within 7 days as updated", () => {
     const v = view([
       { version: "1.0.1", type: "introduced", note: "N." },
       { version: "1.0.3", type: "updated", note: "U." },
     ]);
     expect(v.updatedAt).toBe("2026-03-01T00:00:00.000Z");
     expect(freshness(v, reference)).toBe("updated");
+  });
+
+  it("stops counting as new after 7 days", () => {
+    const releases = new Map([
+      ["1.0.1", { ...release("1.0.1", "01"), publishedAt: "2026-02-21T00:00:00.000Z" }],
+      ["1.0.3", { ...release("1.0.3", "01"), publishedAt: "2026-03-01T00:00:00.000Z" }],
+    ]);
+    const v = featureView(
+      feature({ events: [{ version: "1.0.1", type: "introduced", note: "N." }] }),
+      ctx({ releases }),
+    );
+    expect(freshness(v, freshnessReference(releases.values()))).toBeUndefined();
   });
 
   it("leaves older features unmarked", () => {
