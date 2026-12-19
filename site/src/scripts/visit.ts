@@ -12,6 +12,8 @@ if (storageAvailable()) {
   const readId = document.querySelector<HTMLElement>("main[data-read-id]")?.dataset.readId;
   const after = recordVisit(before, { readId, now: new Date() });
   if (after !== before) saveProgress(after);
+  // Ask the browser not to clear site storage on its own (some clear it after weeks unused).
+  navigator.storage?.persist?.().catch(() => undefined);
   showPill(after, catalog);
   showGain(before, after, catalog);
 }

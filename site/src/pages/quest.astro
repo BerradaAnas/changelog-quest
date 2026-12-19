@@ -90,6 +90,36 @@ const badges = badgeList(catalog);
       }
     </section>
 
+    <section class="quest-block" aria-labelledby="save">
+      <h2 id="save">Keep your progress</h2>
+      <p>
+        Your progress is saved in this browser and stays there when you come back. To carry it to
+        another browser or device, or keep a backup, copy your save code and paste it there. No
+        account needed.
+      </p>
+      <div class="save-code">
+        <button type="button" class="cta" data-save-copy>Copy my save code</button>
+        <p class="save-status" data-save-copy-status role="status"></p>
+      </div>
+      <label class="save-label" for="save-code-input">Restore from a save code</label>
+      <textarea
+        id="save-code-input"
+        class="save-input"
+        data-save-input
+        rows="3"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="CQ1-..."></textarea>
+      <div class="save-code">
+        <button type="button" class="soft" data-save-restore>Restore progress</button>
+        <p class="save-status" data-save-restore-status role="status"></p>
+      </div>
+      <p class="save-note">
+        Restoring adds the code's progress to what this browser already has; nothing is lost. A
+        save code only holds the pages you read, the examples you tried and the weeks you visited.
+      </p>
+    </section>
+
     <section class="quest-block" aria-labelledby="reset">
       <h2 id="reset">Start over</h2>
       <p>Clears your XP, badges and streak in this browser. Your theme choice is kept.</p>

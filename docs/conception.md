@@ -203,6 +203,9 @@ Releases are grouped by calendar week (Monday to Sunday, UTC):
 - Badges: first demo, each section completed, all demos, newest release read, 4- and 12-week
   streaks. The streak counts consecutive weeks with a visit.
 - The header shows level and XP; `/quest/` shows the details and can reset progress.
+- Progress stays without an account: the site asks the browser for persistent storage, and
+  `/quest/` offers a save code (the stored facts as text) to copy to another browser or keep
+  as a backup. Restoring merges the code into the current progress; it never removes anything.
 
 ## 6. Architecture
 

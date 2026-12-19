@@ -20,7 +20,9 @@ also builds the Pagefind search index; `pnpm check:dist` then checks the built p
   `data-pagefind-body`, so only they are searchable.
 - Quest (ADR 0021): no accounts. `LocalProgress` stores only facts (tried, read, weeks); XP,
   levels and badges are derived by `game.ts` from a catalog (`lib/catalog.ts`) that `Base.astro`
-  writes into the header pill's `data-catalog`. Pages pass `readId` to `Base` to count as read.
+  writes into the header pill's `data-catalog`. Pages pass `readId` to `Base` to count as read. Save codes (`encodeProgress`, `decodeProgress`,
+  `mergeProgress` in `progress.ts`) move progress between browsers; decoded codes are untrusted
+  and go through `parseProgress`.
 - `pnpm dev:drafts` (`CQ_DRAFTS=1`) previews draft summaries and demos, labelled as drafts.
   Never set it for a real build.
 - Only our own words appear (ADR 0008). A summary is shown only when approved and its

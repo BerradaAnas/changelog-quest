@@ -67,3 +67,46 @@ export const resetProgress = (p: LocalProgress): LocalProgress => ({
 
 export const nextTheme = (theme: LocalProgress["theme"]): LocalProgress["theme"] =>
   THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length] ?? "system";
+
+/**
+ * Save codes (ADR 0021): progress copied as text, to carry it to another browser or keep a
+ * backup, with no account and no server. A code is "CQ1-" and base64url JSON of the facts.
+ */
+const CODE_PREFIX = "CQ1-";
+export const MAX_CODE_LENGTH = 100_000;
+
+export function encodeProgress(p: LocalProgress): string {
+  const json = JSON.stringify({ t: p.tried, r: p.read, w: p.weeks });
+  return CODE_PREFIX + btoa(json).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Reads a save code; null when it isn't one. The content is validated like stored progress. */
+export function decodeProgress(code: string): LocalProgress | null {
+  const text = code.replace(/\s+/g, "");
+  if (!text.startsWith(CODE_PREFIX) || text.length > MAX_CODE_LENGTH) return null;
+  const body = text.slice(CODE_PREFIX.length);
+  if (!/^[A-Za-z0-9_-]+$/.test(body)) return null;
+  let data: unknown;
+  try {
+    data = JSON.parse(atob(body.replace(/-/g, "+").replace(/_/g, "/")));
+  } catch {
+    return null;
+  }
+  if (typeof data !== "object" || data === null || Array.isArray(data)) return null;
+  const d = data as Record<string, unknown>;
+  if (!Array.isArray(d.t)) return null;
+  return parseProgress(JSON.stringify({ v: 2, tried: d.t, read: d.r, weeks: d.w }));
+}
+
+/** Combines two progress records without losing anything; `into`'s theme is kept. */
+export function mergeProgress(into: LocalProgress, from: LocalProgress): LocalProgress {
+  const union = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+  return parseProgress(
+    JSON.stringify({
+      ...into,
+      tried: union(into.tried, from.tried),
+      read: union(into.read, from.read),
+      weeks: union(into.weeks, from.weeks),
+    }),
+  );
+}
