@@ -1,6 +1,7 @@
 import type { Demo, Outcome } from "@cq/schemas";
 import { fillOutcome, renderConfigPreview, runDemo } from "@cq/schemas/demo-engine";
 import { markTried } from "../lib/progress.ts";
+import { readCatalog, showGain, showPill } from "./quest-state.ts";
 import { loadProgress, saveProgress } from "./store.ts";
 
 /** The demo as sent to the browser: the quiz is not shown on the site. */
@@ -77,7 +78,16 @@ function setUp(root: HTMLElement) {
     const matched = runDemo(demo, values);
     renderOutcome(outcome, matched ? fillOutcome(matched, values) : null, demo);
     showConfig();
-    if (matched) saveProgress(markTried(loadProgress(), demo.featureId));
+    if (matched) {
+      const before = loadProgress();
+      const after = markTried(before, demo.featureId);
+      if (after !== before) {
+        saveProgress(after);
+        const catalog = readCatalog();
+        showPill(after, catalog);
+        showGain(before, after, catalog);
+      }
+    }
   });
 
   root.dataset.ready = "true";

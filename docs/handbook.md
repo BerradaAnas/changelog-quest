@@ -191,14 +191,14 @@ erDiagram
   }
 ```
 
-| File                               | Schema         | Written by                    | Notes                                                  |
-| ---------------------------------- | -------------- | ----------------------------- | ------------------------------------------------------ |
-| `content/releases/<version>.json`  | Release        | pipeline only                 | Ids and hashes, never the upstream text.               |
-| `content/summaries/<version>.json` | ReleaseSummary | session draft, human approval | Holds classifications, the only item-to-feature link.  |
-| `content/features/<id>.json`       | Feature        | by hand, from the docs        | Exactly one `introduced` event.                        |
-| `content/demos/<featureId>.json`   | Demo           | by hand                       | At most one per feature.                               |
-| `content/runs/<date>.json`         | IngestRun      | pipeline                      | Only when something changed or failed.                 |
-| browser `localStorage`             | LocalProgress  | visitor                       | Tried demos, quiz answers, theme. Never sent anywhere. |
+| File                               | Schema         | Written by                    | Notes                                                               |
+| ---------------------------------- | -------------- | ----------------------------- | ------------------------------------------------------------------- |
+| `content/releases/<version>.json`  | Release        | pipeline only                 | Ids and hashes, never the upstream text.                            |
+| `content/summaries/<version>.json` | ReleaseSummary | session draft, human approval | Holds classifications, the only item-to-feature link.               |
+| `content/features/<id>.json`       | Feature        | by hand, from the docs        | Exactly one `introduced` event.                                     |
+| `content/demos/<featureId>.json`   | Demo           | by hand                       | At most one per feature.                                            |
+| `content/runs/<date>.json`         | IngestRun      | pipeline                      | Only when something changed or failed.                              |
+| browser `localStorage`             | LocalProgress  | visitor                       | Tried demos, pages read, weeks visited, theme. Never sent anywhere. |
 
 **Why item ids are hashes.** An id is the version plus a short hash of the normalized bullet,
 for example `2.1.330#8d92bd8e`. If upstream inserts or reorders bullets, ids stay stable and
@@ -362,7 +362,7 @@ No logins, forms, database or API exposed to visitors.
   Claude API.
 - **Repository hygiene.** Protected `main`, required `check` job, pinned action versions,
   Dependabot.
-- **Privacy.** No analytics or cookies; visitor progress stays in the browser.
+- **Privacy.** No analytics, cookies or accounts; visitor progress (XP, badges) stays in the browser.
 
 Headers served by Cloudflare Pages (`site/public/_headers`):
 

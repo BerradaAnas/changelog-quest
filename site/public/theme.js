@@ -3,7 +3,11 @@
 (() => {
   try {
     const saved = JSON.parse(localStorage.getItem("changelog-quest:progress") || "null");
-    if (saved && saved.v === 1 && (saved.theme === "light" || saved.theme === "dark")) {
+    if (
+      saved &&
+      (saved.v === 2 || saved.v === 1) &&
+      (saved.theme === "light" || saved.theme === "dark")
+    ) {
       document.documentElement.dataset.theme = saved.theme;
     }
   } catch {

@@ -35,7 +35,7 @@ const headline = digest
   <summary>
     <span class="day">{day}</span>
     <span class="head">
-      <span class="kicker">{kicker}</span>
+      <span class="kicker">{kicker}{!digest && <span class="tag done" data-read-for={first.version} hidden></span>}</span>
       <span class:list={["title", { pending: summarized.length === 0 }]}>{title}</span>
       <span class="headline">{headline}</span>
     </span>
@@ -45,3 +45,6 @@ const headline = digest
     {card.entries.map((entry) => <VersionBlock entry={entry} showHead={digest} />)}
   </div>
 </details>
+<script>
+  import "../scripts/progress-badges.ts";
+</script>

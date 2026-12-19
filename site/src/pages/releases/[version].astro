@@ -22,7 +22,7 @@ const description =
   summary?.headline ?? `Claude Code ${entry.version}: ${changes}. Summary coming.`;
 ---
 
-<Base wide title={`Claude Code ${entry.version}${summary ? `: ${summary.title}` : ""} | Changelog Quest`} description={description}>
+<Base wide readId={entry.version} title={`Claude Code ${entry.version}${summary ? `: ${summary.title}` : ""} | Changelog Quest`} description={description}>
   <WithSidebar>
   <article class="release" data-pagefind-body={summary && !summary.draft ? "" : undefined}>
     <header class="hero">
