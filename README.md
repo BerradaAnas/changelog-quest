@@ -4,7 +4,7 @@
 
 👉 **[changelog-quest.pages.dev](https://changelog-quest.pages.dev)**
 
-[![The Changelog Quest home page: a headline reading "Every Claude Code update, in plain words", buttons to explore features and recent releases, and feature filters by kind](.github/readme/home.jpg)](https://changelog-quest.pages.dev)
+[![The Changelog Quest home page: a headline reading "Every Claude Code update, in plain words", buttons to explore features and recent releases, and feature filters by kind, in the dark theme](.github/readme/home.jpg)](https://changelog-quest.pages.dev)
 
 Claude Code ships new versions several times a week, and its changelog and documentation keep
 growing. Changelog Quest turns all of it into short, plain-language pages you can read over a
