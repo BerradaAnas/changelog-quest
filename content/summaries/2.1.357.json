@@ -1,0 +1,26 @@
+{
+  "version": "2.1.357",
+  "sourceHash": "f62b42fc8517b4bde8d683bde5fbcac6b96f3cdd156615b3083b1da063b90192",
+  "title": "Bug fixes and reliability work",
+  "headline": "This release lists only general bug fixes and reliability improvements, with no details.",
+  "lines": [
+    {
+      "kind": "fixed",
+      "text": "General bug fixes and reliability improvements; the changelog gives no specifics.",
+      "covers": [
+        "2.1.357#2433a529"
+      ]
+    }
+  ],
+  "classifications": {
+    "2.1.357#2433a529": {
+      "kind": "fixed",
+      "featureIds": []
+    }
+  },
+  "status": "approved",
+  "model": "claude-opus-5-5",
+  "promptVersion": "draft-summary-v3",
+  "generatedAt": "2026-12-23T13:53:35.616Z",
+  "approvedAt": "2026-12-23T13:54:13.646Z"
+}

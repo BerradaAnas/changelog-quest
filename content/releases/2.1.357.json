@@ -1,0 +1,15 @@
+{
+  "version": "2.1.357",
+  "publishedAt": "2026-12-23T02:55:03.622Z",
+  "dateSource": "npm",
+  "sourceUrl": "https://github.com/anthropics/claude-code/blob/c0b4966359f4063b7c3fbf190e8fa3aa31c10c60/CHANGELOG.md#21357",
+  "sourceCommit": "c0b4966359f4063b7c3fbf190e8fa3aa31c10c60",
+  "sourceHash": "f62b42fc8517b4bde8d683bde5fbcac6b96f3cdd156615b3083b1da063b90192",
+  "fetchedAt": "2026-12-23T13:49:57.851Z",
+  "items": [
+    {
+      "id": "2.1.357#2433a529",
+      "position": 0
+    }
+  ]
+}
