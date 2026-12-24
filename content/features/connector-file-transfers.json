@@ -1,0 +1,40 @@
+{
+  "id": "connector-file-transfers",
+  "name": "File transfers to connectors",
+  "area": "extend",
+  "summary": "Ask Claude to hand a file from your computer to a claude.ai connector, such as attaching a report to a ticket.",
+  "what": "Some connectors you add in claude.ai can receive files. In a local Claude Code session you name the file in your request and Claude passes it to the connector, so you don't have to upload it yourself. The feature is in beta, and the first file sent to each connector needs your approval.",
+  "impact": [
+    {
+      "title": "No manual uploads",
+      "detail": "Claude attaches the file for you while it works with the connected app."
+    },
+    {
+      "title": "You approve first",
+      "detail": "Before the first file goes to a connector you get a prompt, even in auto or bypassPermissions mode."
+    },
+    {
+      "title": "Organization control",
+      "detail": "On Team and Enterprise plans an Owner decides whether files may go to connectors."
+    }
+  ],
+  "howItWorks": [
+    "Add a connector from the Anthropic Directory in claude.ai; Google Drive, Gmail and Microsoft 365 use their own file tools instead.",
+    "Start an interactive local session in the terminal or VS Code (Claude Code v2.1.333 or later) and ask Claude to attach a file by its path.",
+    "Approve the prompt the first time a file goes to that connector; in dontAsk mode that first transfer fails instead.",
+    "Later files follow your permission mode and rules, also in later sessions on the same computer.",
+    "Files can be up to 499 MiB. Feature-flag fetching must be on, Code Mode off, and ANTHROPIC_BASE_URL not set to a custom value.",
+    "On Team and Enterprise plans an Owner turns on File uploads to connectors under Organization settings > Connectors."
+  ],
+  "docUrls": [
+    "https://code.claude.com/docs/en/mcp"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "version": "2.1.354",
+      "type": "introduced",
+      "note": "Claude can send local files to connectors that accept them, in beta, after asking once per connector."
+    }
+  ]
+}

@@ -45,6 +45,7 @@
       "workflows",
       "worktrees",
       "mcp",
+      "connector-file-transfers",
       "skills",
       "skill-doctor",
       "artifacts",

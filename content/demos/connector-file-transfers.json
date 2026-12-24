@@ -1,0 +1,167 @@
+{
+  "featureId": "connector-file-transfers",
+  "title": "Will the file reach the connector?",
+  "intro": "You ask Claude to attach ./notes/plan.pdf to a ticket in a connected app. Pick the situation and see what happens.",
+  "kind": "choose",
+  "inputs": [
+    {
+      "id": "s",
+      "label": "Situation",
+      "options": [
+        "First file to this connector, default mode",
+        "First file to this connector, bypassPermissions mode",
+        "First file to this connector, dontAsk mode",
+        "Another file to a connector you already approved",
+        "Team plan where File uploads to connectors is off",
+        "A non-interactive claude -p run"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "First file to this connector, default mode"
+        }
+      ],
+      "show": {
+        "title": "Approve, then it's sent",
+        "detail": "The first file going to each connector always needs your approval. Once you allow it, Claude passes the file to the connector.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "You",
+            "text": "Attach ./notes/plan.pdf to the ticket I opened today"
+          },
+          {
+            "who": "Claude Code",
+            "text": "Permission prompt: send this file to the connector?"
+          },
+          {
+            "who": "You",
+            "text": "Allow"
+          },
+          {
+            "who": "Claude Code",
+            "text": "The file goes to the connector and is attached."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "First file to this connector, bypassPermissions mode"
+        }
+      ],
+      "show": {
+        "title": "You're still asked",
+        "detail": "The first transfer to a connector prompts you even in bypassPermissions or auto mode, so a file never leaves your computer for a new connector unseen.",
+        "outcome": "info",
+        "trace": [
+          {
+            "who": "Claude Code",
+            "text": "Permission prompt: send this file to the connector?"
+          },
+          {
+            "who": "You",
+            "text": "Allow"
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "First file to this connector, dontAsk mode"
+        }
+      ],
+      "show": {
+        "title": "Transfer fails",
+        "detail": "dontAsk mode can't show the prompt the first transfer needs, so it fails. Switch to another permission mode and approve it there.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Claude Code",
+            "text": "The file was not sent: the first transfer needs your approval."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "Another file to a connector you already approved"
+        }
+      ],
+      "show": {
+        "title": "Sent as your rules allow",
+        "detail": "After the first approval, later files to that connector follow your permission mode and rules, even in later sessions on the same computer.",
+        "outcome": "success",
+        "trace": [
+          {
+            "who": "Claude Code",
+            "text": "The file goes to the connector without a new first-transfer prompt."
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "Team plan where File uploads to connectors is off"
+        }
+      ],
+      "show": {
+        "title": "Ask an Owner",
+        "detail": "On Team and Enterprise plans, an Owner has to turn on File uploads to connectors in Organization settings > Connectors before files can go to Directory connectors.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "Owner",
+            "text": "Organization settings > Connectors: turn on File uploads to connectors"
+          }
+        ]
+      }
+    },
+    {
+      "when": [
+        {
+          "input": "s",
+          "equals": "A non-interactive claude -p run"
+        }
+      ],
+      "show": {
+        "title": "Not supported here",
+        "detail": "File transfers need an interactive local session started in the terminal or VS Code.",
+        "outcome": "blocked",
+        "trace": [
+          {
+            "who": "You",
+            "text": "Start claude in the terminal or VS Code and ask there instead."
+          }
+        ]
+      }
+    }
+  ],
+  "fallback": {
+    "title": "Pick a situation",
+    "detail": "This demo only scripts the situations in the list."
+  },
+  "quiz": {
+    "question": "You're in bypassPermissions mode and Claude sends its first file to a new connector. What happens?",
+    "options": [
+      "The file is sent without asking",
+      "You still get a permission prompt first",
+      "The transfer always fails"
+    ],
+    "answerIndex": 1,
+    "explanation": "The first file to each connector always needs your approval, even in auto or bypassPermissions mode. Only dontAsk mode makes it fail."
+  },
+  "status": "approved"
+}
