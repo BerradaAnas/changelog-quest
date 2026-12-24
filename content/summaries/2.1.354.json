@@ -929,11 +929,15 @@
     },
     "2.1.354#6be6f963": {
       "kind": "added",
-      "featureIds": []
+      "featureIds": [
+        "connector-file-transfers"
+      ]
     },
     "2.1.354#64bc949b": {
       "kind": "added",
-      "featureIds": []
+      "featureIds": [
+        "connector-file-transfers"
+      ]
     },
     "2.1.354#94f4a61a": {
       "kind": "added",
