@@ -1,0 +1,28 @@
+{
+  "version": "2.1.358",
+  "sourceHash": "c028e470366257e31402632c143f13572904f4e6d74f6c3143713d0c089b92b1",
+  "title": "Auto mode reviews more Git Bash deletions on Windows",
+  "headline": "On Windows, auto mode can now judge Git Bash rm commands whose targets come from a wildcard or an earlier cd, rather than stopping to ask or declining.",
+  "lines": [
+    {
+      "kind": "changed",
+      "text": "On Windows, when a Git Bash rm command does not spell out its target, for example a wildcard after changing folders, auto mode now evaluates it itself instead of prompting you or refusing.",
+      "covers": [
+        "2.1.358#d837074c"
+      ]
+    }
+  ],
+  "classifications": {
+    "2.1.358#d837074c": {
+      "kind": "changed",
+      "featureIds": [
+        "auto-mode"
+      ]
+    }
+  },
+  "status": "approved",
+  "model": "claude-opus-5-5",
+  "promptVersion": "draft-summary-v3",
+  "generatedAt": "2026-12-25T13:48:04.097Z",
+  "approvedAt": "2026-12-25T13:48:14.691Z"
+}
