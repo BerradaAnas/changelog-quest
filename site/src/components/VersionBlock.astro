@@ -2,6 +2,7 @@
 import { featureById } from "../lib/content";
 import { plural, releaseDate } from "../lib/format";
 import type { VersionEntry } from "../lib/timeline";
+import LinkedFeatures from "./LinkedFeatures.astro";
 
 interface Props {
   entry: VersionEntry;
@@ -33,6 +34,8 @@ const linked = (summary?.featureIds ?? []).flatMap((id) => {
   const feature = featureById.get(id);
   return feature ? [feature] : [];
 });
+/** On a release page a longer list of fixes starts closed. */
+const LONG_LIST = 12;
 ---
 
 <section class="version" id={permalink ? `v${entry.version}` : undefined}>
@@ -57,16 +60,31 @@ const linked = (summary?.featureIds ?? []).flatMap((id) => {
     )
   }
   {
-    summary?.sections.map((s) => (
-      <div class="kind">
-        <Kind class="kind-title">{s.label}</Kind>
-        <ul>
-          {s.lines.map((line) => (
-            <li>{line}</li>
-          ))}
-        </ul>
-      </div>
-    ))
+    summary?.sections.map((s) =>
+      permalink ? (
+        <div class="kind">
+          <Kind class="kind-title">{s.label}</Kind>
+          <ul>
+            {s.lines.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <details class="kind kind-section" id={s.kind} open={s.kind !== "fixed" || s.lines.length <= LONG_LIST}>
+          <summary>
+            <Kind class="kind-title">{s.label}</Kind>
+            <span class="kind-count">{plural(s.lines.length, "line")}</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <ul>
+            {s.lines.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </details>
+      ),
+    )
   }
   {
     minorText && (
@@ -75,18 +93,7 @@ const linked = (summary?.featureIds ?? []).flatMap((id) => {
       </p>
     )
   }
-  {
-    linked.length > 0 && (
-      <p class="pills">
-        <span>Features in this release:</span>
-        {linked.map((f) => (
-          <a class="pill" href={`/features/${f.id}/`}>
-            {f.name}
-          </a>
-        ))}
-      </p>
-    )
-  }
+  <LinkedFeatures features={linked} />
   <footer>
     {
       summary && (

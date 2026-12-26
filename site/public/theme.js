@@ -1,6 +1,8 @@
 // Applies the saved theme before the first paint. Loaded as a file so the CSP needs no inline script.
 // The key and version must match src/lib/progress.ts; test/progress.test.ts checks both.
 (() => {
+  // Lets the stylesheet shorten lists only when a script can open them again.
+  document.documentElement.classList.add("js");
   try {
     const saved = JSON.parse(localStorage.getItem("changelog-quest:progress") || "null");
     if (

@@ -42,6 +42,10 @@ const badges = badgeList(catalog);
       <label class="quest-xp-label" for="quest-xp" data-quest-xp-text>0 XP</label>
       <progress id="quest-xp" class="quest-xp" data-quest-xp max="100" value="0"></progress>
       <p class="quest-streak" data-quest-streak></p>
+      <p class="quest-next" data-quest-next hidden>
+        <a class="cta" data-quest-next-link href="/features/">Try an example</a>
+        <span>+{XP.demo} XP</span>
+      </p>
     </section>
 
     <section class="quest-block" aria-labelledby="earn">
@@ -54,8 +58,30 @@ const badges = badgeList(catalog);
       </ul>
     </section>
 
+    <section class="quest-block" aria-labelledby="sections">
+      <h2 id="sections">Hands-on examples by section</h2>
+      {
+        sections.map((s) => (
+          <section class="quest-section" aria-labelledby={`quest-${s.id}`}>
+            <h3 id={`quest-${s.id}`}>
+              {s.label} <span class="quest-count" data-section-count={s.id}>0 of {s.features.length} tried</span>
+            </h3>
+            <progress class="quest-xp quest-section-bar" data-section-bar={s.id} max={s.features.length} value="0" aria-labelledby={`quest-${s.id}`}></progress>
+            <ul class="quest-features">
+              {s.features.map((f) => (
+                <li>
+                  <a href={`/features/${f.id}/#try`} data-example={f.id}>{f.name}</a>
+                  <span class="tag done" data-progress-for={f.id} hidden></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+
     <section class="quest-block" aria-labelledby="badges">
-      <h2 id="badges">Badges</h2>
+      <h2 id="badges">Badges <span class="quest-count" data-badge-count></span></h2>
       <ul class="badge-grid">
         {
           badges.map((b) => (
@@ -67,27 +93,6 @@ const badges = badgeList(catalog);
           ))
         }
       </ul>
-    </section>
-
-    <section class="quest-block" aria-labelledby="sections">
-      <h2 id="sections">Hands-on examples by section</h2>
-      {
-        sections.map((s) => (
-          <section class="quest-section" aria-labelledby={`quest-${s.id}`}>
-            <h3 id={`quest-${s.id}`}>
-              {s.label} <span class="quest-count" data-section-count={s.id}>0 of {s.features.length} tried</span>
-            </h3>
-            <ul class="quest-features">
-              {s.features.map((f) => (
-                <li>
-                  <a href={`/features/${f.id}/#try`}>{f.name}</a>
-                  <span class="tag done" data-progress-for={f.id} hidden></span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
     </section>
 
     <section class="quest-block" aria-labelledby="save">

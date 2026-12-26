@@ -22,8 +22,10 @@ export function showPill(progress: LocalProgress, catalog: Catalog): void {
   if (!pill) return;
   const xp = xpOf(progress, catalog);
   const level = levelOf(xp);
-  const text = pill.querySelector<HTMLElement>("[data-quest-pill-text]");
-  if (text) text.textContent = `Lv ${level.number} · ${xp} XP`;
+  const levelText = pill.querySelector<HTMLElement>("[data-quest-pill-level]");
+  const xpText = pill.querySelector<HTMLElement>("[data-quest-pill-xp]");
+  if (levelText) levelText.textContent = `Lv ${level.number}`;
+  if (xpText) xpText.textContent = ` · ${xp} XP`;
   pill.setAttribute("aria-label", `Your quest: level ${level.number}, ${level.name}, ${xp} XP`);
   pill.hidden = false;
 }

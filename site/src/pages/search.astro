@@ -12,7 +12,12 @@ import Base from "../layouts/Base.astro";
   </section>
   <section class="search">
     <label for="q">Search for</label>
-    <input type="search" id="q" data-search-input autocomplete="off" spellcheck="false" />
+    <input type="search" id="q" data-search-input placeholder="Try hooks or sandbox" autocomplete="off" spellcheck="false" />
+    <div class="pills" role="group" aria-label="Searches to try" data-search-ideas hidden>
+      {["hooks", "permissions", "MCP servers", "sandbox", "VS Code"].map((idea) => (
+        <button type="button" class="pill" data-idea={idea}>{idea}</button>
+      ))}
+    </div>
     <p class="stats" data-search-status role="status">Search needs JavaScript.</p>
     <ol class="results" data-search-results></ol>
   </section>

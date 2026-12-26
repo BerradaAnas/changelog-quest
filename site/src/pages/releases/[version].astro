@@ -1,4 +1,5 @@
 ---
+import Pager from "../../components/Pager.astro";
 import VersionBlock from "../../components/VersionBlock.astro";
 import WithSidebar from "../../components/WithSidebar.astro";
 import Base from "../../layouts/Base.astro";
@@ -33,13 +34,26 @@ const description =
       <p>{summary ? summary.title : "Summary coming"}</p>
       {summary && <p class="stats">{summary.headline}</p>}
     </header>
+    {summary && summary.sections.length > 1 && (
+      <nav class="jump" aria-label="Kinds of change" data-pagefind-ignore>
+        {summary.sections.map((s) => (
+          <a class="pill" href={`#${s.kind}`}>{s.label} <span>{s.lines.length}</span></a>
+        ))}
+      </nav>
+    )}
     <div class="card-static">
       <VersionBlock entry={entry} showHead={false} permalink={false} />
     </div>
-    <nav class="pager" aria-label="Other releases" data-pagefind-ignore>
-      {older ? <a href={`/releases/${older}/`}>← {older}</a> : <span />}
-      {newer ? <a href={`/releases/${newer}/`}>{newer} →</a> : <span />}
-    </nav>
+    <Pager
+      label="Other releases"
+      prevHint="Older"
+      nextHint="Newer"
+      prev={older ? { href: `/releases/${older}/`, label: older } : undefined}
+      next={newer ? { href: `/releases/${newer}/`, label: newer } : undefined}
+    />
   </article>
   </WithSidebar>
 </Base>
+<script>
+  import "../../scripts/release-page.ts";
+</script>

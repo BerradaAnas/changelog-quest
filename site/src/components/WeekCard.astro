@@ -19,11 +19,11 @@ const day = digest ? `Week of ${shortDate(card.week)}` : shortDate(first.publish
 const kicker = digest
   ? `${card.entries.length} releases · ${last.version} to ${first.version}`
   : `Version ${first.version} · ${releaseDate(first.publishedAt, first.estimated)}`;
-const title = digest
-  ? summarized.length > 0
-    ? summarized.map((e) => e.summary?.title).join(" · ")
-    : "Summaries coming"
-  : (first.summary?.title ?? "Summary coming");
+// A digest lists its newest releases by title; the rest are counted and shown when it opens.
+const TITLES_SHOWN = 3;
+const listed = digest ? summarized.slice(0, TITLES_SHOWN) : [];
+const more = summarized.length - listed.length;
+const title = digest ? "Summaries coming" : (first.summary?.title ?? "Summary coming");
 const headline = digest
   ? pending > 0
     ? `${pending} of ${card.entries.length} summaries coming · ${plural(changes, "change")}`
@@ -36,8 +36,20 @@ const headline = digest
     <span class="day">{day}</span>
     <span class="head">
       <span class="kicker">{kicker}{!digest && <span class="tag done" data-read-for={first.version} hidden></span>}</span>
-      <span class:list={["title", { pending: summarized.length === 0 }]}>{title}</span>
-      <span class="headline">{headline}</span>
+      {
+        listed.length > 0 ? (
+          <span class="week-titles">
+            {listed.map((e) => (
+              <span class="week-title">
+                <span class="week-version">{e.version}</span> <span>{e.summary?.title}</span>
+              </span>
+            ))}
+          </span>
+        ) : (
+          <span class:list={["title", { pending: summarized.length === 0 }]}>{title}</span>
+        )
+      }
+      <span class="headline">{more > 0 && `${plural(more, "more release")} · `}{headline}</span>
     </span>
     <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
   </summary>

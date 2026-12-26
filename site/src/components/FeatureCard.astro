@@ -11,6 +11,8 @@ interface Props {
   introducedAt?: string;
   introducedEstimated?: boolean;
   fresh?: "new" | "updated";
+  /** Hidden until the section is opened, on pages that show a few cards per section. */
+  extra?: boolean;
 }
 const {
   feature,
@@ -19,10 +21,11 @@ const {
   introducedAt,
   introducedEstimated = false,
   fresh,
+  extra = false,
 } = Astro.props;
 ---
 
-<li class="feature-card" data-area={feature.area}>
+<li class="feature-card" data-area={feature.area} data-area-item={feature.id} data-extra={extra ? "" : undefined}>
   <a href={`/features/${feature.id}/`}>{feature.name}</a>
   <p>{feature.summary}</p>
   <p class="meta">

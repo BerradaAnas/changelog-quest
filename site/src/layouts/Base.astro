@@ -43,7 +43,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? "page" : undefine
           <a href="/features/" aria-current={current("/features/")}>Features</a>
           <a href="/search/" aria-current={current("/search/")}>Search</a>
           <a class="quest-pill" href="/quest/" data-quest-pill data-catalog={JSON.stringify(catalog)} aria-current={current("/quest/")} hidden>
-            <span data-quest-pill-text>Your quest</span>
+            <span data-quest-pill-level>Your quest</span><span class="quest-pill-xp" data-quest-pill-xp></span>
           </a>
           <button type="button" class="theme-toggle" data-theme-toggle data-mode="system" aria-label="Theme: system" title="Theme: system" hidden>
             <svg class="icon icon-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>

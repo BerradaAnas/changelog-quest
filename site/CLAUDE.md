@@ -15,7 +15,11 @@ also builds the Pagefind search index; `pnpm check:dist` then checks the built p
 - Features introduced in the last 7 days (`FRESH_DAYS` in `features.ts`) get a "New" badge and
   a "New features" section; older ones updated in that window get "Updated". The window is
   measured from the newest release, not the build time, so builds stay reproducible.
-- Pages: `/` (features and timeline), `/features/`, `/features/<id>/`, `/releases/<version>/`,
+- Lists are shortened, never cut (ADR 0023): cards past the preview carry `data-extra` and are hidden
+  only under the `js` class from `public/theme.js`, so every card shows without JavaScript.
+  `area-filter.ts` (colour and text) sets `data-filtered`, which shows every match.
+- Demos have no run button: `demo.ts` answers on a choice, a suggestion, or a pause in typing.
+- Pages: `/` (features, then timeline), `/features/`, `/features/<id>/`, `/releases/<version>/`,
   `/search/`, `/quest/`, `/rss.xml`. Only feature pages and summarized release pages carry
   `data-pagefind-body`, so only they are searchable.
 - Quest (ADR 0021): no accounts. `LocalProgress` stores only facts (tried, read, weeks); XP,
