@@ -45,15 +45,16 @@ coffee, and small examples you can try right in your browser.
 
 ## Disclaimer
 
-Changelog Quest is an independent, open-source project. It is **not affiliated with or endorsed
+Changelog Quest is an independent project. It is **not affiliated with or endorsed
 by Anthropic**. Claude and Claude Code are products of Anthropic. For authoritative information,
 see the [official Claude Code documentation](https://code.claude.com/docs/en/overview).
 
 ## Contributing
 
 Ideas and bug reports are welcome in [issues](https://github.com/BerradaAnas/changelog-quest/issues).
-To work on the project itself, start with the [docs](docs/).
+Please open an issue before writing any code: the project is not open source.
 
 ## License
 
-[MIT](LICENSE)
+Copyright (c) 2026 Anas Berrada. All rights reserved. You can read the code here, but not reuse
+it without permission: see [LICENSE](LICENSE).

@@ -1,21 +1,20 @@
-MIT License
+Copyright (c) 2026 Anas Berrada. All rights reserved.
 
-Copyright (c) 2026 Anas Berrada
+This repository is public so that it can be read. No licence is granted: you may not copy,
+modify, publish, distribute, sublicense, sell or otherwise reuse any part of it, including
+the source code, release summaries, feature pages, hands-on examples and design, without
+prior written permission from the copyright holder.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Rights you have under applicable law, or under GitHub's Terms of Service for viewing and
+forking public repositories on GitHub, are not affected.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This notice does not cover:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- Third-party packages, fonts and other material, which stay under their own licences.
+- Claude, Claude Code, their changelog and their documentation, which belong to Anthropic.
+- Versions of this repository published earlier under the MIT License. Copies obtained under
+  that licence keep the rights it granted.
+
+THE SOFTWARE AND CONTENT ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THEM OR FROM THEIR USE.
