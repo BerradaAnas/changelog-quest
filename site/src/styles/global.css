@@ -1341,14 +1341,14 @@ mark {
   }
 }
 
-/* Room to read: space between feature groups, and an open demo gets the full width. */
+/* Room to read: space between feature groups, and an open demo fills the middle column. */
 .area + .area {
   margin-top: 20px;
 }
 .demo-body {
   container-type: inline-size;
 }
-@container (max-width: 860px) {
+@container (max-width: 700px) {
   .demo-split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1356,15 +1356,6 @@ mark {
     position: static;
   }
 }
-@media (min-width: 861px) {
-  .doc-layout:has(.demo[open]) {
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
-  .doc-layout:has(.demo[open]) .doc-toc {
-    display: none;
-  }
-}
-
 /* Feature pages: a clear way back to the home page, at the top and the bottom. */
 .feature .back-home {
   margin: 0 0 20px;
