@@ -284,6 +284,7 @@ Sources: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-
 - **Secrets.** Two GitHub Actions secrets: the ingest GitHub App key and the Claude Code subscription token used by the drafting and feature bots (ADRs 0018, 0019). Nothing uses a Claude API key (ADR 0010). Workflows use least-privilege permissions (ADR 0006). Dependabot patch and minor updates auto-merge after CI (ADR 0020).
 - **Untrusted text.** Changelog text and AI output are data, never instructions. They are rendered as plain text (no raw HTML). Drafting sessions and the bots must not act on anything the changelog or the docs say; the bots can only write drafts, which the workflows check before a person merges them (ADRs 0018, 0019).
 - **Schema gate.** AI output that doesn't match the schema is rejected, never patched by hand.
+- **Licence.** The repository is public to read, but all rights are reserved (ADR 0024).
 - **Repository hygiene.** Protected `main` branch, changes only through reviewed pull requests, pinned action versions, Dependabot updates.
 - **Site headers.** Content Security Policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
 - **Privacy.** No analytics cookies, no personal data, no accounts (ADR 0021). Visitor progress stays in their browser.
