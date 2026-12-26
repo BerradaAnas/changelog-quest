@@ -127,6 +127,8 @@ a:hover {
 .outcome[hidden],
 .theme-toggle[hidden],
 .quest-pill[hidden],
+.quest-level .quest-next[hidden],
+.search .pills[hidden],
 .xp-toast[hidden],
 .quest[hidden],
 .pending-note[hidden],
@@ -223,19 +225,6 @@ a:hover {
 .hero p.stats {
   margin-top: 20px;
   font-size: 15px;
-  color: var(--faint);
-}
-
-.month {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 36px;
-}
-.month h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
   color: var(--faint);
 }
 
@@ -943,16 +932,6 @@ mark {
 [data-area="anywhere"] {
   --area: var(--area-anywhere);
 }
-.area > h2::before,
-.area > h3::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 8px;
-  border-radius: 3px;
-  background: var(--area, var(--accent));
-}
 .feature-card {
   border-top: 3px solid var(--area, var(--border));
 }
@@ -1304,6 +1283,10 @@ mark {
   font-weight: 700;
   border-left-color: var(--accent);
 }
+#timeline,
+#features,
+.feature h2,
+[id^="week-"],
 .anchor {
   scroll-margin-top: 90px;
 }
@@ -1691,4 +1674,313 @@ mark {
   margin: 0;
   font-size: 15px;
   color: var(--muted);
+}
+
+/* ---- Home: a few cards per section, readable weeks, a shorter phone header ---- */
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+.headline,
+.week-title {
+  text-wrap: pretty;
+}
+.js .block:not([data-filtered]) .area:not([data-expanded]) [data-extra] {
+  display: none;
+}
+.show-more {
+  display: none;
+  margin-top: 16px;
+  font-size: 16px;
+}
+.js .block:not([data-filtered]) .show-more {
+  display: inline-block;
+}
+/* /features/ is the full list: only phones shorten it. */
+@media (min-width: 641px) {
+  .js .block:has(> .phones-only):not([data-filtered]) .area:not([data-expanded]) [data-extra] {
+    display: flex;
+  }
+  .js .block:has(> .phones-only) .show-more {
+    display: none;
+  }
+}
+.weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.week-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block: 2px 4px;
+}
+.week-title {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.week-version {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.earlier > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.earlier > summary::-webkit-details-marker {
+  display: none;
+}
+.earlier > summary:hover {
+  border-color: var(--accent);
+}
+.earlier[open] > summary {
+  margin-bottom: 16px;
+}
+.block > .older {
+  margin-top: 0;
+}
+/* The pill is a flex row, which would drop the space before the XP. */
+.quest-pill-xp {
+  white-space: pre;
+}
+/* Phones: two header rows, and only the navigation row stays while scrolling. */
+@media (max-width: 640px) {
+  .week-title {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .show-more {
+    width: 100%;
+  }
+  .site-header {
+    top: -40px;
+  }
+  .site-header .wrap {
+    gap: 0;
+    min-height: 0;
+    padding-block: 8px 6px;
+  }
+  .brand {
+    min-height: 32px;
+    align-items: center;
+  }
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .quest-pill-xp {
+    display: none;
+  }
+}
+
+/* ---- Inner pages: features, releases, search and quest ---- */
+
+/* Short pages keep the footer at the bottom of the window. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+.find {
+  flex: 1 1 100%;
+  max-width: 460px;
+  margin-bottom: 8px;
+}
+.find label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.find input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.search input {
+  min-height: 52px;
+  padding-inline: 16px;
+  background: var(--surface);
+  font: 18px var(--sans);
+}
+.search .pills {
+  margin-top: 14px;
+}
+.search .stats {
+  margin: 16px 0 8px;
+  color: var(--muted);
+}
+.pager {
+  gap: 16px;
+}
+.feature > .pager {
+  padding-top: 0;
+  border-top: 0;
+}
+.pager > a {
+  display: flex;
+  flex: 0 1 50%;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.pager > a:hover {
+  border-color: var(--accent);
+}
+.pager > a > span {
+  color: var(--muted);
+}
+.pager > a > strong {
+  font-size: 17px;
+}
+.pager-next {
+  align-items: flex-end;
+  text-align: right;
+}
+.release > .pager,
+.release > .card-static {
+  max-width: 900px;
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: -16px;
+}
+.jump .pill {
+  gap: 8px;
+  min-height: 40px;
+  font-weight: 700;
+}
+.jump .pill span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.kind-section {
+  scroll-margin-top: 90px;
+}
+.kind-section > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.kind-section > summary::-webkit-details-marker {
+  display: none;
+}
+.kind-section > summary:hover .chev {
+  color: var(--accent-text);
+}
+.kind-section .kind-title {
+  margin: 0;
+  font: 600 24px / 1.25 var(--serif);
+}
+.kind-section .kind-count {
+  color: var(--muted);
+  font-size: 15px;
+}
+.kind-section .chev {
+  align-self: center;
+  margin: 0 0 0 auto;
+}
+.kind-section[open] .chev {
+  transform: rotate(180deg);
+}
+.kind-section li + li {
+  margin-top: 8px;
+}
+.kind-section + .kind-section {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.doc-toc a[aria-current] {
+  border-left-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.quest-level > .kicker {
+  margin: 0;
+  font-size: 15px;
+}
+.quest-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+.quest-next .cta {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.quest-section-bar {
+  max-width: 320px;
+  height: 6px;
+  margin: 0 0 12px;
+}
+@media (max-width: 860px) {
+  .doc-layout .hero {
+    padding-top: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .badge-card {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+  .badge-card strong {
+    font-size: 16px;
+  }
+}
+/* Long setting names wrap instead of widening the page on phones. */
+.kind li,
+.card .title,
+.week-title {
+  overflow-wrap: anywhere;
+}
+.demo .demo-hint {
+  color: var(--muted);
+  font-size: 15px;
 }

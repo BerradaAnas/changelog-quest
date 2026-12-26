@@ -65,7 +65,9 @@ const { quiz: _quiz, ...clientDemo } = demo;
         ),
       )
     }
-    <button type="submit" class="cta">Run the example</button>
+    <p class="demo-hint">
+      {demo.inputs.some((i) => !i.options) ? "Type or pick one: the result appears by itself." : "Pick one to see what happens."}
+    </p>
   </form>
 
 

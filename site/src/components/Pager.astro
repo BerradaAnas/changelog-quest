@@ -1,0 +1,20 @@
+---
+interface Item {
+  href: string;
+  label: string;
+}
+interface Props {
+  /** Names the pair for screen readers, e.g. "Previous and next feature". */
+  label: string;
+  prev?: Item;
+  next?: Item;
+  prevHint: string;
+  nextHint: string;
+}
+const { label, prev, next, prevHint, nextHint } = Astro.props;
+---
+
+<nav class="pager" aria-label={label} data-pagefind-ignore>
+  {prev ? <a href={prev.href}><span>← {prevHint}</span><strong>{prev.label}</strong></a> : <span />}
+  {next ? <a class="pager-next" href={next.href}><span>{nextHint} →</span><strong>{next.label}</strong></a> : <span />}
+</nav>

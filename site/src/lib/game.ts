@@ -103,6 +103,14 @@ function weekStart(week: string): number | undefined {
   return jan4 - (jan4Day - 1) * 86_400_000 + (Number(m[2]) - 1) * WEEK_MS;
 }
 
+/** The next example to try: finish a started section first, then follow the sidebar order. */
+export function nextDemoOf(p: LocalProgress, catalog: Catalog): string | undefined {
+  const tried = new Set(p.tried);
+  const open = catalog.sections.filter((s) => s.demoIds.some((id) => !tried.has(id)));
+  const section = open.find((s) => s.demoIds.some((id) => tried.has(id))) ?? open[0];
+  return section?.demoIds.find((id) => !tried.has(id));
+}
+
 export interface Badge {
   id: string;
   name: string;

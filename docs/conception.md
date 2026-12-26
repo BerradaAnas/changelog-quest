@@ -186,11 +186,14 @@ Only our own words are published (ADR 0008). A release without an approved summa
 Releases are grouped by calendar week (Monday to Sunday, UTC):
 
 - **One version in a week:** shown as its own release card.
-- **Two or more versions in a week:** shown as one "Week of [date]" digest card. Inside it, every version is listed with its own summary. The digest's own title and list are built from data, not generated (ADR 0007).
+- **Two or more versions in a week:** shown as one "Week of [date]" digest card. Inside it, every version is listed with its own summary. The digest's own title and list are built from data, not generated (ADR 0007): its 3 newest releases by title, then a count of the rest.
+
+The home page shows features first (3 cards per section, then "Show more") and the timeline last: the 4 newest weeks, with the earlier ones behind a toggle (ADR 0023).
 
 ### 5.3 Demos
 
 - Demos are plain JavaScript rules. No AI runs in the browser.
+- A demo answers as soon as the visitor picks or types something; there is no run button (ADR 0023).
 - Every demo is reviewed before it's published, and each rule's outcome must match the documentation. For the feature bot's demos, merging its pull request is the review (ADR 0020).
 - When a feature gets an `updated`, `deprecated` or `removed` event, its demo goes back to `draft`.
 - Visitor input is only matched against rules and shown back as text. It is never executed or sent anywhere.
@@ -202,7 +205,8 @@ Releases are grouped by calendar week (Monday to Sunday, UTC):
   section tried is +50. Five levels at fixed thresholds (Newcomer to Expert).
 - Badges: first demo, each section completed, all demos, newest release read, 4- and 12-week
   streaks. The streak counts consecutive weeks with a visit.
-- The header shows level and XP; `/quest/` shows the details and can reset progress.
+- The header shows level and XP; `/quest/` shows the details, suggests the next example and can
+  reset progress.
 - Progress stays without an account: the site asks the browser for persistent storage, and
   `/quest/` offers a save code (the stored facts as text) to copy to another browser or keep
   as a backup. Restoring merges the code into the current progress; it never removes anything.

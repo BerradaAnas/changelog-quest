@@ -1,0 +1,21 @@
+---
+import type { Feature } from "@cq/schemas";
+
+interface Props {
+  features: Feature[];
+}
+const { features } = Astro.props;
+---
+
+{
+  features.length > 0 && (
+    <p class="pills">
+      <span>Features in this release:</span>
+      {features.map((f) => (
+        <a class="pill" href={`/features/${f.id}/`}>
+          {f.name}
+        </a>
+      ))}
+    </p>
+  )
+}

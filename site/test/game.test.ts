@@ -7,6 +7,7 @@ import {
   type Catalog,
   isoWeek,
   levelOf,
+  nextDemoOf,
   recordVisit,
   streakOf,
   XP,
@@ -23,6 +24,17 @@ const catalog: Catalog = {
   newest: "2.1.400",
 };
 const progress = (p: Partial<LocalProgress>): LocalProgress => ({ ...emptyProgress(), ...p });
+
+describe("next example", () => {
+  it("follows the sidebar order, finishing a started section first", () => {
+    expect(nextDemoOf(progress({}), catalog)).toBe("hooks");
+    expect(nextDemoOf(progress({ tried: ["hooks"] }), catalog)).toBe("skills");
+    expect(nextDemoOf(progress({ tried: ["memory"] }), catalog)).toBe("hooks");
+  });
+  it("is undefined once every example is tried", () => {
+    expect(nextDemoOf(progress({ tried: ["hooks", "skills", "memory"] }), catalog)).toBeUndefined();
+  });
+});
 
 describe("xp", () => {
   it("counts reads, demos and completed sections", () => {

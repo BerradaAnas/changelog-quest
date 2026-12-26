@@ -4,6 +4,9 @@ import { markTried } from "../lib/progress.ts";
 import { readCatalog, showGain, showPill } from "./quest-state.ts";
 import { keepStorage, loadProgress, saveProgress } from "./store.ts";
 
+/** Pause after the last keystroke before typed text is answered. */
+const TYPING_PAUSE_MS = 500;
+
 /** The demo as sent to the browser: the quiz is not shown on the site. */
 type ClientDemo = Omit<Demo, "quiz">;
 
@@ -71,9 +74,22 @@ function setUp(root: HTMLElement) {
       }
     });
   }
-  form.addEventListener("input", showConfig);
+  // There is no run button: a choice answers at once, typed text after a short pause or Enter.
+  let typing: ReturnType<typeof setTimeout> | undefined;
+  form.addEventListener("input", () => {
+    showConfig();
+    clearTimeout(typing);
+    const values = Object.values(inputs());
+    if (values.some((v) => v.trim() === "")) {
+      outcome.hidden = true;
+      return;
+    }
+    const wait = demo.inputs.some((i) => !i.options) ? TYPING_PAUSE_MS : 0;
+    typing = setTimeout(() => form.requestSubmit(), wait);
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    clearTimeout(typing);
     const values = inputs();
     const matched = runDemo(demo, values);
     renderOutcome(outcome, matched ? fillOutcome(matched, values) : null, demo);

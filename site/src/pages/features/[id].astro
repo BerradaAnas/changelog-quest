@@ -1,6 +1,7 @@
 ---
 import Demo from "../../components/Demo.astro";
 import DocNav from "../../components/DocNav.astro";
+import Pager from "../../components/Pager.astro";
 import Base from "../../layouts/Base.astro";
 import {
   demos,
@@ -60,6 +61,11 @@ const docLabel = (url: string) =>
       </p>
       <h1>{feature.name}</h1>
       <p>{feature.summary}</p>
+      {demo && (
+        <p class="hero-actions" data-pagefind-ignore>
+          <a class="cta" href="#try">Try the example</a>
+        </p>
+      )}
     </header>
 
     <section aria-labelledby="what">
@@ -96,7 +102,7 @@ const docLabel = (url: string) =>
       )
     }
 
-    <div id="try" class="anchor" />
+    <div id="try" class="anchor">
     {
       demo ? (
         <Demo demo={demo} />
@@ -107,6 +113,7 @@ const docLabel = (url: string) =>
         </section>
       )
     }
+    </div>
 
     <details class="history-box">
       <summary>
@@ -160,10 +167,13 @@ const docLabel = (url: string) =>
       </ul>
     </section>
 
-    <nav class="pager" aria-label="Previous and next feature">
-      {prev ? <a href={`/features/${prev.id}/`}>← {prev.name}</a> : <span />}
-      {next ? <a href={`/features/${next.id}/`}>{next.name} →</a> : <span />}
-    </nav>
+    <Pager
+      label="Previous and next feature"
+      prevHint="Previous"
+      nextHint="Next"
+      prev={prev && { href: `/features/${prev.id}/`, label: prev.name }}
+      next={next && { href: `/features/${next.id}/`, label: next.name }}
+    />
     <p class="back-home"><a href="/">← Back to home</a></p>
   </article>
   <nav class="doc-toc" aria-label="On this page">
@@ -178,3 +188,6 @@ const docLabel = (url: string) =>
   </nav>
   </div>
 </Base>
+<script>
+  import "../../scripts/feature-page.ts";
+</script>

@@ -1,4 +1,4 @@
-import { badgesOf, bestStreakOf, levelOf, streakOf, xpOf } from "../lib/game.ts";
+import { badgesOf, bestStreakOf, levelOf, nextDemoOf, streakOf, xpOf } from "../lib/game.ts";
 import { decodeProgress, encodeProgress, mergeProgress, resetProgress } from "../lib/progress.ts";
 import { readCatalog, showPill } from "./quest-state.ts";
 import { keepStorage, loadProgress, saveProgress, storageAvailable } from "./store.ts";
@@ -48,9 +48,26 @@ function render() {
     if (state) state.textContent = has ? "Earned" : "Locked";
   }
 
+  const cards = root.querySelectorAll("[data-badge]").length;
+  setText("[data-badge-count]", `${earned.size} of ${cards} earned`);
+
+  const next = nextDemoOf(progress, catalog);
+  const nextRow = root.querySelector<HTMLElement>("[data-quest-next]");
+  const nextLink = root.querySelector<HTMLAnchorElement>("[data-quest-next-link]");
+  const example = root.querySelector<HTMLAnchorElement>(`[data-example="${next ?? ""}"]`);
+  if (nextRow && nextLink) {
+    nextRow.hidden = !example;
+    if (example) {
+      nextLink.href = example.href;
+      nextLink.textContent = `Try next: ${example.textContent}`;
+    }
+  }
+
   const tried = new Set(progress.tried);
   for (const s of catalog.sections) {
     const done = s.demoIds.filter((id) => tried.has(id)).length;
+    const sectionBar = root.querySelector<HTMLProgressElement>(`[data-section-bar="${s.id}"]`);
+    if (sectionBar) sectionBar.value = done;
     setText(`[data-section-count="${s.id}"]`, `${done} of ${s.demoIds.length} tried`);
   }
   for (const badge of root.querySelectorAll<HTMLElement>("[data-progress-for]")) {

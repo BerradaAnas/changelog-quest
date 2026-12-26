@@ -7,8 +7,19 @@ import FeatureCard from "./FeatureCard.astro";
 interface Props {
   /** Heading level of each area title. */
   level: 2 | 3;
+  /** Cards shown per section before "Show more"; all of them when left out. */
+  preview?: number;
+  /** Shortens the sections on phones only. */
+  previewOnPhones?: boolean;
+  /** Adds a box that filters the cards by text. */
+  find?: boolean;
 }
-const { level } = Astro.props;
+const {
+  level,
+  preview = Number.POSITIVE_INFINITY,
+  previewOnPhones = false,
+  find = false,
+} = Astro.props;
 const Heading = `h${level}` as "h2" | "h3";
 const ctx = { releases: releaseByVersion, summaries, demos, includeDrafts };
 const views = features.map((f) => featureView(f, ctx));
@@ -19,7 +30,15 @@ const total = views.length;
 const countOf = (area: string) => views.filter((v) => v.feature.area === area).length;
 ---
 
-<div class="area-filter" data-area-filter hidden>
+<div class:list={["area-filter", { "phones-only": previewOnPhones }]} data-area-filter hidden>
+  {
+    find && (
+      <div class="find">
+        <label for="find-feature">Find a feature</label>
+        <input type="search" id="find-feature" data-find placeholder="hooks, voice, GitHub..." autocomplete="off" spellcheck="false" />
+      </div>
+    )
+  }
   <div class="area-filter-buttons" role="group" aria-label="Show features by kind">
     <button type="button" class="area-chip" data-area-choice="all" aria-pressed="true">
       All <span class="area-chip-count">{total}</span>
@@ -73,7 +92,7 @@ const countOf = (area: string) => views.filter((v) => v.feature.area === area).l
       <Heading id={`section-${g.id}`}>{g.label}</Heading>
       <p class="blurb">{g.blurb}</p>
       <ul class="feature-grid">
-        {g.features.map((v) => (
+        {g.features.map((v, i) => (
           <FeatureCard
             feature={v.feature}
             introducedIn={v.introducedIn}
@@ -81,13 +100,27 @@ const countOf = (area: string) => views.filter((v) => v.feature.area === area).l
             introducedEstimated={v.introducedEstimated}
             demo={v.demo?.status}
             fresh={freshness(v, reference)}
+            extra={i >= preview}
           />
         ))}
       </ul>
+      {g.features.length > preview && (
+        <button
+          type="button"
+          class="soft show-more"
+          data-show-more
+          data-more-label={`Show ${g.features.length - preview} more`}
+          aria-expanded="false"
+          aria-describedby={`section-${g.id}`}
+        >
+          Show {g.features.length - preview} more
+        </button>
+      )}
     </section>
   ))
 }
 <script>
   import "../scripts/progress-badges.ts";
   import "../scripts/area-filter.ts";
+  import "../scripts/show-more.ts";
 </script>

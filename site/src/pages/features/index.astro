@@ -16,12 +16,12 @@ import { plural } from "../../lib/format";
     <h1>Features, explained simply.</h1>
     <p>
       What each feature does, why it matters and how it works, checked against the official
-      documentation. Some come with a small hands-on example.
+      documentation, with hands-on examples to try.
     </p>
     <p class="stats">{plural(features.length, "feature")} so far · more are added over time</p>
   </section>
   <section class="block">
-    <FeatureGroups level={2} />
+    <FeatureGroups level={2} preview={3} previewOnPhones find />
   </section>
   </WithSidebar>
 </Base>
