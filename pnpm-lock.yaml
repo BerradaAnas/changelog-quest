@@ -50,8 +50,8 @@ importers:
         specifier: workspace:*
         version: link:../schemas
       '@fontsource/atkinson-hyperlegible-next':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/source-serif-4':
         specifier: ^5.3.2
         version: 5.3.2
@@ -568,8 +568,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/atkinson-hyperlegible-next@5.3.1':
-    resolution: {integrity: sha512-1rns40sm/+KEdu4BfW71d5UTU/+VzuilnIyPSs/kWNl0hzJs43MPhzD9FlUopzNWK+zLOILcYFauymy8tLJN/A==}
+  '@fontsource/atkinson-hyperlegible-next@6.0.0':
+    resolution: {integrity: sha512-8/LbQ+4CdxylbHtc16k/XmhUJg03ocktROUukB3yvCSZhtDPOAY1ZBP6diJ0NICBGJGI/g3eo/X4iRyTq+4VLg==}
 
   '@fontsource/source-serif-4@5.3.2':
     resolution: {integrity: sha512-HA1ODuOAOy/gNDqPIqzFA9R6d0zmqtpHVBnhZzDBfvWVodYSy57CD0V5hHdduZ+67YV6w10tZqJ2ngrUAwuWKQ==}
@@ -2702,7 +2702,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/atkinson-hyperlegible-next@5.3.1': {}
+  '@fontsource/atkinson-hyperlegible-next@6.0.0': {}
 
   '@fontsource/source-serif-4@5.3.2': {}
 
